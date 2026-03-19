@@ -43,10 +43,12 @@ modulo_expression   ::= unary ("%" unary)*
 unary               ::= "-"? primary
 
 primary             ::= literal
+                      | dynamic_call
                       | func_call
                       | method_call
                       | l_value
                       | "(" expression ")"
+dynamic_call        ::= "call" "(" expression "," argument_list ")"
 
 linq_query          ::= "from" identifier ("," identifier)? "in" expression where_statement? orderBy_statement? select_statement?
 where_statement     ::= "where" expression

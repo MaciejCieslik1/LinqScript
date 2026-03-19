@@ -26,7 +26,7 @@ assignment          ::= l_value "=" expression ";"
 expression_statement ::= expression ";"
 if_statement        ::= "if" "(" expression ")" block ("elif" "(" expression ")" block)* ("else" block)?
 while_statement     ::= "while" "(" expression ")" block
-try_catch_statement ::= "try" block "catch" "(" type identifier ")" block
+try_catch_statement ::= "try" block ("catch" "(" type identifier ")" block)+
 return_statement    ::= "return" expression? ";"
 throw_statement     ::= "throw" expression ";"
 break_statement     ::= "break" ";"

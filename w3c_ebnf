@@ -1,76 +1,77 @@
-program             ::= (func_definition | statement)*
-func_definition     ::= "func" type identifier "(" params_list ")" block
-block               ::= "{" statement* "}"
-params_list         ::= (param ("," param)*)?
-param               ::= type identifier
-type                ::= primitive_type | complex_type
-primitive_type      ::= "int" | "float" | "bool" | "char" | "funcid"
-complex_type        ::= "String" | pair | list | dict
-pair                ::= "Pair" "<" type "," type ">"
-list                ::= "List" "<" type ">"
-dict                ::= "Dict" "<" type "," type ">"
+program           ::= (func_definition | statement)*
+func_definition   ::= "func" type identifier "(" params_list ")" block
+block             ::= "{" statement* "}"
+params_list       ::= (param ("," param)*)?
+param             ::= type identifier
 
-statement           ::= var_declaration
-                      | assignment
-                      | if_statement
-                      | while_statement
-                      | try_catch_statement
-                      | return_statement
-                      | throw_statement
-                      | break_statement
-                      | continue_statement
-                      | expression_statement
+type              ::= primitive_type | complex_type
+primitive_type    ::= "int" | "float" | "bool" | "char" | "funcid"
+complex_type      ::= "String" | tuple | list | dict
+tuple             ::= "Tuple" "<" type ("," type)* ">"
+list              ::= "List" "<" type ">"
+dict              ::= "Dict" "<" type "," type ">"
 
-var_declaration     ::= type identifier ("=" expression)? ";"
-assignment          ::= l_value "=" expression ";"
+statement         ::= var_declaration 
+                    | assignment
+                    | if_statement
+                    | while_statement
+                    | try_catch_statement
+                    | return_statement
+                    | throw_statement
+                    | break_statement
+                    | continue_statement
+                    | expression_statement
+
+var_declaration   ::= type identifier ("=" expression)? ";"
+assignment        ::= l_value "=" expression ";"
 expression_statement ::= expression ";"
-if_statement        ::= "if" "(" expression ")" block ("elif" "(" expression ")" block)* ("else" block)?
-while_statement     ::= "while" "(" expression ")" block
-try_catch_statement ::= "try" block ("catch" "(" type identifier ")" block)+
-return_statement    ::= "return" expression? ";"
-throw_statement     ::= "throw" expression ";"
-break_statement     ::= "break" ";"
-continue_statement  ::= "continue" ";"
+if_statement      ::= "if" "(" expression ")" block ("elif" "(" expression ")" block)* ("else" block)?
+while_statement   ::= "while" "(" expression ")" block
+try_catch_statement ::= "try" block ("catch" "(" type identifier ")" block)*
+return_statement  ::= "return" expression? ";"
+throw_statement   ::= "throw" expression ";"
+break_statement   ::= "break" ";"
+continue_statement ::= "continue" ";"
 
-expression          ::= linq_query | logical_or
-logical_or          ::= logical_and ("or" logical_and)*
-logical_and         ::= equality ("and" equality)*
-equality            ::= relation (("==" | "!=") relation)*
-relation            ::= additive (("<" | ">" | "<=" | ">=") additive)*
-additive            ::= multiplicative (("+" | "-") multiplicative)*
-multiplicative      ::= modulo_expression (("*" | "/") modulo_expression)*
-modulo_expression   ::= unary ("%" unary)*
-unary               ::= "-"? primary
+expression        ::= linq_query | logical_or
+logical_or        ::= logical_and ("or" logical_and)*
+logical_and       ::= equality ("and" equality)*
+equality          ::= relation (("==" | "!=") relation)*
+relation          ::= additive (("<" | ">" | "<=" | ">=") additive)*
+additive          ::= multiplicative (("+" | "-") multiplicative)*
+multiplicative    ::= modulo_expression (("*" | "/") modulo_expression)*
+modulo_expression ::= unary ("%" unary)*
+unary             ::= "-"? primary
 
-primary             ::= literal
-                      | dynamic_call
-                      | func_call
-                      | method_call
-                      | l_value
-                      | "(" expression ")"
-dynamic_call        ::= "call" "(" expression "," argument_list ")"
+primary           ::= literal
+                    | dynamic_call
+                    | func_call 
+                    | method_call
+                    | l_value
+                    | "(" expression ")"
 
-linq_query          ::= "from" identifier ("," identifier)? "in" expression where_statement? orderBy_statement? select_statement?
-where_statement     ::= "where" expression
-orderBy_statement   ::= "orderBy" expression ("asc" | "desc")?
-select_statement    ::= "select" identifier ("," identifier)?
+dynamic_call      ::= "call" "(" expression "," argument_list ")"
+linq_query        ::= "from" identifier ("," identifier)? "in" expression where_statement? orderBy_statement? select_statement?
+where_statement   ::= "where" expression
+orderBy_statement ::= "orderBy" expression ("asc" | "desc")?
+select_statement  ::= "select" expression ("," expression)*
 
-func_call           ::= identifier "(" argument_list? ")"
-argument_list       ::= expression ("," expression)*
-method_call         ::= identifier "." identifier "(" argument_list? ")"
+func_call         ::= identifier "(" argument_list? ")"
+argument_list     ::= expression ("," expression)*
+method_call       ::= identifier "." identifier "(" argument_list? ")"
 
-l_value             ::= identifier access_suffix*
-access_suffix       ::= ("[" expression "]") | "." ("first" | "second")
+l_value           ::= identifier access_suffix*
+access_suffix     ::= "[" expression "]" | "." ("first" | "second")
 
-literal             ::= T_INT_LIT | T_FLOAT_LIT | T_BOOL_LIT | T_CHAR_LIT | T_STRING_LIT | pair_literal | list_literal | dict_literal
-pair_literal        ::= "(" expression "," expression ")"
-list_literal        ::= "[" argument_list? "]"
-dict_literal        ::= "{" (key_value_pair ("," key_value_pair)*)? "}"
-key_value_pair      ::= expression ":" expression
+literal           ::= T_INT_LIT | T_FLOAT_LIT | T_BOOL_LIT | T_CHAR_LIT | T_STRING_LIT | tuple_literal | list_literal | dict_literal
+tuple_literal     ::= "(" expression ("," expression)* ")"
+list_literal      ::= "[" argument_list? "]"
+dict_literal      ::= "{" (key_value_pair ("," key_value_pair)*)? "}"
+key_value_pair    ::= expression ":" expression
 
-identifier          ::= [a-zA-Z_] [a-zA-Z0-9_]*
-T_INT_LIT           ::= [0-9]+
-T_FLOAT_LIT         ::= [0-9]+ "." [0-9]+
-T_BOOL_LIT          ::= "true" | "false"
-T_CHAR_LIT          ::= "'" ([^'\\] | "\\" .) "'"
-T_STRING_LIT        ::= '"' ([^"\\] | "\\" .)* '"'
+identifier        ::= [a-zA-Z_] [a-zA-Z0-9_]*
+T_INT_LIT         ::= [0-9]+
+T_FLOAT_LIT       ::= [0-9]+ "." [0-9]+
+T_BOOL_LIT        ::= "true" | "false"
+T_CHAR_LIT        ::= "'" ([^'\\] | "\\" .) "'"
+T_STRING_LIT      ::= '"' ([^"\\] | "\\" .)* '"'

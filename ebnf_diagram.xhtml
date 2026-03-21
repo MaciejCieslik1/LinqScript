@@ -215,9 +215,9 @@
             <li><a href="#dict" title="dict">dict</a></li>
             <li><a href="#func_definition" title="func_definition">func_definition</a></li>
             <li><a href="#list" title="list">list</a></li>
-            <li><a href="#pair" title="pair">pair</a></li>
             <li><a href="#param" title="param">param</a></li>
             <li><a href="#try_catch_statement" title="try_catch_statement">try_catch_statement</a></li>
+            <li><a href="#tuple" title="tuple">tuple</a></li>
             <li><a href="#var_declaration" title="var_declaration">var_declaration</a></li>
          </ul>
       </p><br /><p style="font-size: 14px; font-weight:bold"><a name="primitive_type">primitive_type:</a></p><svg xmlns="http://www.w3.org/2000/svg" width="161" height="213">
@@ -258,22 +258,22 @@
          <polygon points="17 17 9 13 9 21"/>
          <rect x="51" y="3" width="60" height="32" rx="10"/>
          <rect x="49" y="1" width="60" height="32" class="terminal" rx="10"/>
-         <text class="terminal" x="59" y="21">String</text><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#pair" xlink:title="pair">
-            <rect x="51" y="47" width="44" height="32"/>
-            <rect x="49" y="45" width="44" height="32" class="nonterminal"/>
-            <text class="nonterminal" x="59" y="65">pair</text></a><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#list" xlink:title="list">
+         <text class="terminal" x="59" y="21">String</text><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#tuple" xlink:title="tuple">
+            <rect x="51" y="47" width="52" height="32"/>
+            <rect x="49" y="45" width="52" height="32" class="nonterminal"/>
+            <text class="nonterminal" x="59" y="65">tuple</text></a><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#list" xlink:title="list">
             <rect x="51" y="91" width="38" height="32"/>
             <rect x="49" y="89" width="38" height="32" class="nonterminal"/>
             <text class="nonterminal" x="59" y="109">list</text></a><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#dict" xlink:title="dict">
             <rect x="51" y="135" width="42" height="32"/>
             <rect x="49" y="133" width="42" height="32" class="nonterminal"/>
-            <text class="nonterminal" x="59" y="153">dict</text></a><path class="line" d="m17 17 h2 m20 0 h10 m60 0 h10 m-100 0 h20 m80 0 h20 m-120 0 q10 0 10 10 m100 0 q0 -10 10 -10 m-110 10 v24 m100 0 v-24 m-100 24 q0 10 10 10 m80 0 q10 0 10 -10 m-90 10 h10 m44 0 h10 m0 0 h16 m-90 -10 v20 m100 0 v-20 m-100 20 v24 m100 0 v-24 m-100 24 q0 10 10 10 m80 0 q10 0 10 -10 m-90 10 h10 m38 0 h10 m0 0 h22 m-90 -10 v20 m100 0 v-20 m-100 20 v24 m100 0 v-24 m-100 24 q0 10 10 10 m80 0 q10 0 10 -10 m-90 10 h10 m42 0 h10 m0 0 h18 m23 -132 h-3"/>
+            <text class="nonterminal" x="59" y="153">dict</text></a><path class="line" d="m17 17 h2 m20 0 h10 m60 0 h10 m-100 0 h20 m80 0 h20 m-120 0 q10 0 10 10 m100 0 q0 -10 10 -10 m-110 10 v24 m100 0 v-24 m-100 24 q0 10 10 10 m80 0 q10 0 10 -10 m-90 10 h10 m52 0 h10 m0 0 h8 m-90 -10 v20 m100 0 v-20 m-100 20 v24 m100 0 v-24 m-100 24 q0 10 10 10 m80 0 q10 0 10 -10 m-90 10 h10 m38 0 h10 m0 0 h22 m-90 -10 v20 m100 0 v-20 m-100 20 v24 m100 0 v-24 m-100 24 q0 10 10 10 m80 0 q10 0 10 -10 m-90 10 h10 m42 0 h10 m0 0 h18 m23 -132 h-3"/>
          <polygon points="149 17 157 13 157 21"/>
          <polygon points="149 17 141 13 141 21"/></svg><p>
          <div class="ebnf"><code>
                <div><a href="#complex_type" title="complex_type">complex_type</a></div>
                <div>         ::= 'String'</div>
-               <div>           | <a href="#pair" title="pair">pair</a></div>
+               <div>           | <a href="#tuple" title="tuple">tuple</a></div>
                <div>           | <a href="#list" title="list">list</a></div>
                <div>           | <a href="#dict" title="dict">dict</a></div></code></div>
       </p>
@@ -281,30 +281,28 @@
          <ul>
             <li><a href="#type" title="type">type</a></li>
          </ul>
-      </p><br /><p style="font-size: 14px; font-weight:bold"><a name="pair">pair:</a></p><svg xmlns="http://www.w3.org/2000/svg" width="385" height="37">
-         <polygon points="9 17 1 13 1 21"/>
-         <polygon points="17 17 9 13 9 21"/>
-         <rect x="31" y="3" width="46" height="32" rx="10"/>
-         <rect x="29" y="1" width="46" height="32" class="terminal" rx="10"/>
-         <text class="terminal" x="39" y="21">Pair</text>
-         <rect x="97" y="3" width="30" height="32" rx="10"/>
-         <rect x="95" y="1" width="30" height="32" class="terminal" rx="10"/>
-         <text class="terminal" x="105" y="21">&lt;</text><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#type" xlink:title="type">
-            <rect x="147" y="3" width="48" height="32"/>
-            <rect x="145" y="1" width="48" height="32" class="nonterminal"/>
-            <text class="nonterminal" x="155" y="21">type</text></a><rect x="215" y="3" width="24" height="32" rx="10"/>
-         <rect x="213" y="1" width="24" height="32" class="terminal" rx="10"/>
-         <text class="terminal" x="223" y="21">,</text><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#type" xlink:title="type">
-            <rect x="259" y="3" width="48" height="32"/>
-            <rect x="257" y="1" width="48" height="32" class="nonterminal"/>
-            <text class="nonterminal" x="267" y="21">type</text></a><rect x="327" y="3" width="30" height="32" rx="10"/>
-         <rect x="325" y="1" width="30" height="32" class="terminal" rx="10"/>
-         <text class="terminal" x="335" y="21">&gt;</text>
-         <path class="line" d="m17 17 h2 m0 0 h10 m46 0 h10 m0 0 h10 m30 0 h10 m0 0 h10 m48 0 h10 m0 0 h10 m24 0 h10 m0 0 h10 m48 0 h10 m0 0 h10 m30 0 h10 m3 0 h-3"/>
-         <polygon points="375 17 383 13 383 21"/>
-         <polygon points="375 17 367 13 367 21"/></svg><p>
+      </p><br /><p style="font-size: 14px; font-weight:bold"><a name="tuple">tuple:</a></p><svg xmlns="http://www.w3.org/2000/svg" width="323" height="81">
+         <polygon points="9 61 1 57 1 65"/>
+         <polygon points="17 61 9 57 9 65"/>
+         <rect x="31" y="47" width="56" height="32" rx="10"/>
+         <rect x="29" y="45" width="56" height="32" class="terminal" rx="10"/>
+         <text class="terminal" x="39" y="65">Tuple</text>
+         <rect x="107" y="47" width="30" height="32" rx="10"/>
+         <rect x="105" y="45" width="30" height="32" class="terminal" rx="10"/>
+         <text class="terminal" x="115" y="65">&lt;</text><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#type" xlink:title="type">
+            <rect x="177" y="47" width="48" height="32"/>
+            <rect x="175" y="45" width="48" height="32" class="nonterminal"/>
+            <text class="nonterminal" x="185" y="65">type</text></a><rect x="177" y="3" width="24" height="32" rx="10"/>
+         <rect x="175" y="1" width="24" height="32" class="terminal" rx="10"/>
+         <text class="terminal" x="185" y="21">,</text>
+         <rect x="265" y="47" width="30" height="32" rx="10"/>
+         <rect x="263" y="45" width="30" height="32" class="terminal" rx="10"/>
+         <text class="terminal" x="273" y="65">&gt;</text>
+         <path class="line" d="m17 61 h2 m0 0 h10 m56 0 h10 m0 0 h10 m30 0 h10 m20 0 h10 m48 0 h10 m-88 0 l20 0 m-1 0 q-9 0 -9 -10 l0 -24 q0 -10 10 -10 m68 44 l20 0 m-20 0 q10 0 10 -10 l0 -24 q0 -10 -10 -10 m-68 0 h10 m24 0 h10 m0 0 h24 m20 44 h10 m30 0 h10 m3 0 h-3"/>
+         <polygon points="313 61 321 57 321 65"/>
+         <polygon points="313 61 305 57 305 65"/></svg><p>
          <div class="ebnf"><code>
-               <div><a href="#pair" title="pair">pair</a>     ::= 'Pair' '&lt;' <a href="#type" title="type">type</a> ',' <a href="#type" title="type">type</a> '&gt;'</div></code></div>
+               <div><a href="#tuple" title="tuple">tuple</a>    ::= 'Tuple' '&lt;' <a href="#type" title="type">type</a> ( ',' <a href="#type" title="type">type</a> )* '&gt;'</div></code></div>
       </p>
       <p>referenced by:
          <ul>
@@ -548,36 +546,34 @@
          <ul>
             <li><a href="#statement" title="statement">statement</a></li>
          </ul>
-      </p><br /><p style="font-size: 14px; font-weight:bold"><a name="try_catch_statement">try_catch_statement:</a></p><svg xmlns="http://www.w3.org/2000/svg" width="613" height="53">
-         <polygon points="9 33 1 29 1 37"/>
-         <polygon points="17 33 9 29 9 37"/>
-         <rect x="31" y="19" width="38" height="32" rx="10"/>
-         <rect x="29" y="17" width="38" height="32" class="terminal" rx="10"/>
-         <text class="terminal" x="39" y="37">try</text><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#block" xlink:title="block">
-            <rect x="89" y="19" width="52" height="32"/>
-            <rect x="87" y="17" width="52" height="32" class="nonterminal"/>
-            <text class="nonterminal" x="97" y="37">block</text></a><rect x="181" y="19" width="56" height="32" rx="10"/>
-         <rect x="179" y="17" width="56" height="32" class="terminal" rx="10"/>
-         <text class="terminal" x="189" y="37">catch</text>
-         <rect x="257" y="19" width="26" height="32" rx="10"/>
-         <rect x="255" y="17" width="26" height="32" class="terminal" rx="10"/>
-         <text class="terminal" x="265" y="37">(</text><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#type" xlink:title="type">
-            <rect x="303" y="19" width="48" height="32"/>
-            <rect x="301" y="17" width="48" height="32" class="nonterminal"/>
-            <text class="nonterminal" x="311" y="37">type</text></a><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#identifier" xlink:title="identifier">
-            <rect x="371" y="19" width="76" height="32"/>
-            <rect x="369" y="17" width="76" height="32" class="nonterminal"/>
-            <text class="nonterminal" x="379" y="37">identifier</text></a><rect x="467" y="19" width="26" height="32" rx="10"/>
-         <rect x="465" y="17" width="26" height="32" class="terminal" rx="10"/>
-         <text class="terminal" x="475" y="37">)</text><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#block" xlink:title="block">
-            <rect x="513" y="19" width="52" height="32"/>
-            <rect x="511" y="17" width="52" height="32" class="nonterminal"/>
-            <text class="nonterminal" x="521" y="37">block</text></a><path class="line" d="m17 33 h2 m0 0 h10 m38 0 h10 m0 0 h10 m52 0 h10 m20 0 h10 m56 0 h10 m0 0 h10 m26 0 h10 m0 0 h10 m48 0 h10 m0 0 h10 m76 0 h10 m0 0 h10 m26 0 h10 m0 0 h10 m52 0 h10 m-424 0 l20 0 m-1 0 q-9 0 -9 -10 l0 -12 q0 -10 10 -10 m404 32 l20 0 m-20 0 q10 0 10 -10 l0 -12 q0 -10 -10 -10 m-404 0 h10 m0 0 h394 m23 32 h-3"/>
-         <polygon points="603 33 611 29 611 37"/>
-         <polygon points="603 33 595 29 595 37"/></svg><p>
+      </p><br /><p style="font-size: 14px; font-weight:bold"><a name="try_catch_statement">try_catch_statement:</a></p><svg xmlns="http://www.w3.org/2000/svg" width="469" height="81">
+         <polygon points="9 61 1 57 1 65"/>
+         <polygon points="17 61 9 57 9 65"/>
+         <rect x="31" y="47" width="38" height="32" rx="10"/>
+         <rect x="29" y="45" width="38" height="32" class="terminal" rx="10"/>
+         <text class="terminal" x="39" y="65">try</text><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#block" xlink:title="block">
+            <rect x="109" y="47" width="52" height="32"/>
+            <rect x="107" y="45" width="52" height="32" class="nonterminal"/>
+            <text class="nonterminal" x="117" y="65">block</text></a><rect x="109" y="3" width="26" height="32" rx="10"/>
+         <rect x="107" y="1" width="26" height="32" class="terminal" rx="10"/>
+         <text class="terminal" x="117" y="21">)</text><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#identifier" xlink:title="identifier">
+            <rect x="155" y="3" width="76" height="32"/>
+            <rect x="153" y="1" width="76" height="32" class="nonterminal"/>
+            <text class="nonterminal" x="163" y="21">identifier</text></a><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#type" xlink:title="type">
+            <rect x="251" y="3" width="48" height="32"/>
+            <rect x="249" y="1" width="48" height="32" class="nonterminal"/>
+            <text class="nonterminal" x="259" y="21">type</text></a><rect x="319" y="3" width="26" height="32" rx="10"/>
+         <rect x="317" y="1" width="26" height="32" class="terminal" rx="10"/>
+         <text class="terminal" x="327" y="21">(</text>
+         <rect x="365" y="3" width="56" height="32" rx="10"/>
+         <rect x="363" y="1" width="56" height="32" class="terminal" rx="10"/>
+         <text class="terminal" x="373" y="21">catch</text>
+         <path class="line" d="m17 61 h2 m0 0 h10 m38 0 h10 m20 0 h10 m52 0 h10 m0 0 h260 m-352 0 l20 0 m-1 0 q-9 0 -9 -10 l0 -24 q0 -10 10 -10 m332 44 l20 0 m-20 0 q10 0 10 -10 l0 -24 q0 -10 -10 -10 m-332 0 h10 m26 0 h10 m0 0 h10 m76 0 h10 m0 0 h10 m48 0 h10 m0 0 h10 m26 0 h10 m0 0 h10 m56 0 h10 m23 44 h-3"/>
+         <polygon points="459 61 467 57 467 65"/>
+         <polygon points="459 61 451 57 451 65"/></svg><p>
          <div class="ebnf"><code>
                <div><a href="#try_catch_statement" title="try_catch_statement">try_catch_statement</a></div>
-               <div>         ::= 'try' <a href="#block" title="block">block</a> ( 'catch' '(' <a href="#type" title="type">type</a> <a href="#identifier" title="identifier">identifier</a> ')' <a href="#block" title="block">block</a> )+</div></code></div>
+               <div>         ::= 'try' <a href="#block" title="block">block</a> ( 'catch' '(' <a href="#type" title="type">type</a> <a href="#identifier" title="identifier">identifier</a> ')' <a href="#block" title="block">block</a> )*</div></code></div>
       </p>
       <p>referenced by:
          <ul>
@@ -694,10 +690,11 @@
             <li><a href="#key_value_pair" title="key_value_pair">key_value_pair</a></li>
             <li><a href="#linq_query" title="linq_query">linq_query</a></li>
             <li><a href="#orderBy_statement" title="orderBy_statement">orderBy_statement</a></li>
-            <li><a href="#pair_literal" title="pair_literal">pair_literal</a></li>
             <li><a href="#primary" title="primary">primary</a></li>
             <li><a href="#return_statement" title="return_statement">return_statement</a></li>
+            <li><a href="#select_statement" title="select_statement">select_statement</a></li>
             <li><a href="#throw_statement" title="throw_statement">throw_statement</a></li>
+            <li><a href="#tuple_literal" title="tuple_literal">tuple_literal</a></li>
             <li><a href="#var_declaration" title="var_declaration">var_declaration</a></li>
             <li><a href="#where_statement" title="where_statement">where_statement</a></li>
             <li><a href="#while_statement" title="while_statement">while_statement</a></li>
@@ -1020,25 +1017,23 @@
          <ul>
             <li><a href="#linq_query" title="linq_query">linq_query</a></li>
          </ul>
-      </p><br /><p style="font-size: 14px; font-weight:bold"><a name="select_statement">select_statement:</a></p><svg xmlns="http://www.w3.org/2000/svg" width="395" height="69">
-         <polygon points="9 17 1 13 1 21"/>
-         <polygon points="17 17 9 13 9 21"/>
-         <rect x="31" y="3" width="60" height="32" rx="10"/>
-         <rect x="29" y="1" width="60" height="32" class="terminal" rx="10"/>
-         <text class="terminal" x="39" y="21">select</text><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#identifier" xlink:title="identifier">
-            <rect x="111" y="3" width="76" height="32"/>
-            <rect x="109" y="1" width="76" height="32" class="nonterminal"/>
-            <text class="nonterminal" x="119" y="21">identifier</text></a><rect x="227" y="35" width="24" height="32" rx="10"/>
-         <rect x="225" y="33" width="24" height="32" class="terminal" rx="10"/>
-         <text class="terminal" x="235" y="53">,</text><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#identifier" xlink:title="identifier">
-            <rect x="271" y="35" width="76" height="32"/>
-            <rect x="269" y="33" width="76" height="32" class="nonterminal"/>
-            <text class="nonterminal" x="279" y="53">identifier</text></a><path class="line" d="m17 17 h2 m0 0 h10 m60 0 h10 m0 0 h10 m76 0 h10 m20 0 h10 m0 0 h130 m-160 0 h20 m140 0 h20 m-180 0 q10 0 10 10 m160 0 q0 -10 10 -10 m-170 10 v12 m160 0 v-12 m-160 12 q0 10 10 10 m140 0 q10 0 10 -10 m-150 10 h10 m24 0 h10 m0 0 h10 m76 0 h10 m23 -32 h-3"/>
-         <polygon points="385 17 393 13 393 21"/>
-         <polygon points="385 17 377 13 377 21"/></svg><p>
+      </p><br /><p style="font-size: 14px; font-weight:bold"><a name="select_statement">select_statement:</a></p><svg xmlns="http://www.w3.org/2000/svg" width="269" height="81">
+         <polygon points="9 61 1 57 1 65"/>
+         <polygon points="17 61 9 57 9 65"/>
+         <rect x="31" y="47" width="60" height="32" rx="10"/>
+         <rect x="29" y="45" width="60" height="32" class="terminal" rx="10"/>
+         <text class="terminal" x="39" y="65">select</text><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#expression" xlink:title="expression">
+            <rect x="131" y="47" width="90" height="32"/>
+            <rect x="129" y="45" width="90" height="32" class="nonterminal"/>
+            <text class="nonterminal" x="139" y="65">expression</text></a><rect x="131" y="3" width="24" height="32" rx="10"/>
+         <rect x="129" y="1" width="24" height="32" class="terminal" rx="10"/>
+         <text class="terminal" x="139" y="21">,</text>
+         <path class="line" d="m17 61 h2 m0 0 h10 m60 0 h10 m20 0 h10 m90 0 h10 m-130 0 l20 0 m-1 0 q-9 0 -9 -10 l0 -24 q0 -10 10 -10 m110 44 l20 0 m-20 0 q10 0 10 -10 l0 -24 q0 -10 -10 -10 m-110 0 h10 m24 0 h10 m0 0 h66 m23 44 h-3"/>
+         <polygon points="259 61 267 57 267 65"/>
+         <polygon points="259 61 251 57 251 65"/></svg><p>
          <div class="ebnf"><code>
                <div><a href="#select_statement" title="select_statement">select_statement</a></div>
-               <div>         ::= 'select' <a href="#identifier" title="identifier">identifier</a> ( ',' <a href="#identifier" title="identifier">identifier</a> )?</div></code></div>
+               <div>         ::= 'select' <a href="#expression" title="expression">expression</a> ( ',' <a href="#expression" title="expression">expression</a> )*</div></code></div>
       </p>
       <p>referenced by:
          <ul>
@@ -1187,16 +1182,16 @@
             <text class="nonterminal" x="59" y="153">T_CHAR_LIT</text></a><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#T_STRING_LIT" xlink:title="T_STRING_LIT">
             <rect x="51" y="179" width="108" height="32"/>
             <rect x="49" y="177" width="108" height="32" class="nonterminal"/>
-            <text class="nonterminal" x="59" y="197">T_STRING_LIT</text></a><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#pair_literal" xlink:title="pair_literal">
-            <rect x="51" y="223" width="88" height="32"/>
-            <rect x="49" y="221" width="88" height="32" class="nonterminal"/>
-            <text class="nonterminal" x="59" y="241">pair_literal</text></a><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#list_literal" xlink:title="list_literal">
+            <text class="nonterminal" x="59" y="197">T_STRING_LIT</text></a><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#tuple_literal" xlink:title="tuple_literal">
+            <rect x="51" y="223" width="96" height="32"/>
+            <rect x="49" y="221" width="96" height="32" class="nonterminal"/>
+            <text class="nonterminal" x="59" y="241">tuple_literal</text></a><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#list_literal" xlink:title="list_literal">
             <rect x="51" y="267" width="82" height="32"/>
             <rect x="49" y="265" width="82" height="32" class="nonterminal"/>
             <text class="nonterminal" x="59" y="285">list_literal</text></a><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#dict_literal" xlink:title="dict_literal">
             <rect x="51" y="311" width="86" height="32"/>
             <rect x="49" y="309" width="86" height="32" class="nonterminal"/>
-            <text class="nonterminal" x="59" y="329">dict_literal</text></a><path class="line" d="m17 17 h2 m20 0 h10 m82 0 h10 m0 0 h26 m-148 0 h20 m128 0 h20 m-168 0 q10 0 10 10 m148 0 q0 -10 10 -10 m-158 10 v24 m148 0 v-24 m-148 24 q0 10 10 10 m128 0 q10 0 10 -10 m-138 10 h10 m100 0 h10 m0 0 h8 m-138 -10 v20 m148 0 v-20 m-148 20 v24 m148 0 v-24 m-148 24 q0 10 10 10 m128 0 q10 0 10 -10 m-138 10 h10 m96 0 h10 m0 0 h12 m-138 -10 v20 m148 0 v-20 m-148 20 v24 m148 0 v-24 m-148 24 q0 10 10 10 m128 0 q10 0 10 -10 m-138 10 h10 m96 0 h10 m0 0 h12 m-138 -10 v20 m148 0 v-20 m-148 20 v24 m148 0 v-24 m-148 24 q0 10 10 10 m128 0 q10 0 10 -10 m-138 10 h10 m108 0 h10 m-138 -10 v20 m148 0 v-20 m-148 20 v24 m148 0 v-24 m-148 24 q0 10 10 10 m128 0 q10 0 10 -10 m-138 10 h10 m88 0 h10 m0 0 h20 m-138 -10 v20 m148 0 v-20 m-148 20 v24 m148 0 v-24 m-148 24 q0 10 10 10 m128 0 q10 0 10 -10 m-138 10 h10 m82 0 h10 m0 0 h26 m-138 -10 v20 m148 0 v-20 m-148 20 v24 m148 0 v-24 m-148 24 q0 10 10 10 m128 0 q10 0 10 -10 m-138 10 h10 m86 0 h10 m0 0 h22 m23 -308 h-3"/>
+            <text class="nonterminal" x="59" y="329">dict_literal</text></a><path class="line" d="m17 17 h2 m20 0 h10 m82 0 h10 m0 0 h26 m-148 0 h20 m128 0 h20 m-168 0 q10 0 10 10 m148 0 q0 -10 10 -10 m-158 10 v24 m148 0 v-24 m-148 24 q0 10 10 10 m128 0 q10 0 10 -10 m-138 10 h10 m100 0 h10 m0 0 h8 m-138 -10 v20 m148 0 v-20 m-148 20 v24 m148 0 v-24 m-148 24 q0 10 10 10 m128 0 q10 0 10 -10 m-138 10 h10 m96 0 h10 m0 0 h12 m-138 -10 v20 m148 0 v-20 m-148 20 v24 m148 0 v-24 m-148 24 q0 10 10 10 m128 0 q10 0 10 -10 m-138 10 h10 m96 0 h10 m0 0 h12 m-138 -10 v20 m148 0 v-20 m-148 20 v24 m148 0 v-24 m-148 24 q0 10 10 10 m128 0 q10 0 10 -10 m-138 10 h10 m108 0 h10 m-138 -10 v20 m148 0 v-20 m-148 20 v24 m148 0 v-24 m-148 24 q0 10 10 10 m128 0 q10 0 10 -10 m-138 10 h10 m96 0 h10 m0 0 h12 m-138 -10 v20 m148 0 v-20 m-148 20 v24 m148 0 v-24 m-148 24 q0 10 10 10 m128 0 q10 0 10 -10 m-138 10 h10 m82 0 h10 m0 0 h26 m-138 -10 v20 m148 0 v-20 m-148 20 v24 m148 0 v-24 m-148 24 q0 10 10 10 m128 0 q10 0 10 -10 m-138 10 h10 m86 0 h10 m0 0 h22 m23 -308 h-3"/>
          <polygon points="197 17 205 13 205 21"/>
          <polygon points="197 17 189 13 189 21"/></svg><p>
          <div class="ebnf"><code>
@@ -1205,7 +1200,7 @@
                <div>           | <a href="#T_BOOL_LIT" title="T_BOOL_LIT">T_BOOL_LIT</a></div>
                <div>           | <a href="#T_CHAR_LIT" title="T_CHAR_LIT">T_CHAR_LIT</a></div>
                <div>           | <a href="#T_STRING_LIT" title="T_STRING_LIT">T_STRING_LIT</a></div>
-               <div>           | <a href="#pair_literal" title="pair_literal">pair_literal</a></div>
+               <div>           | <a href="#tuple_literal" title="tuple_literal">tuple_literal</a></div>
                <div>           | <a href="#list_literal" title="list_literal">list_literal</a></div>
                <div>           | <a href="#dict_literal" title="dict_literal">dict_literal</a></div></code></div>
       </p>
@@ -1213,28 +1208,26 @@
          <ul>
             <li><a href="#primary" title="primary">primary</a></li>
          </ul>
-      </p><br /><p style="font-size: 14px; font-weight:bold"><a name="pair_literal">pair_literal:</a></p><svg xmlns="http://www.w3.org/2000/svg" width="395" height="37">
-         <polygon points="9 17 1 13 1 21"/>
-         <polygon points="17 17 9 13 9 21"/>
-         <rect x="31" y="3" width="26" height="32" rx="10"/>
-         <rect x="29" y="1" width="26" height="32" class="terminal" rx="10"/>
-         <text class="terminal" x="39" y="21">(</text><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#expression" xlink:title="expression">
-            <rect x="77" y="3" width="90" height="32"/>
-            <rect x="75" y="1" width="90" height="32" class="nonterminal"/>
-            <text class="nonterminal" x="85" y="21">expression</text></a><rect x="187" y="3" width="24" height="32" rx="10"/>
-         <rect x="185" y="1" width="24" height="32" class="terminal" rx="10"/>
-         <text class="terminal" x="195" y="21">,</text><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#expression" xlink:title="expression">
-            <rect x="231" y="3" width="90" height="32"/>
-            <rect x="229" y="1" width="90" height="32" class="nonterminal"/>
-            <text class="nonterminal" x="239" y="21">expression</text></a><rect x="341" y="3" width="26" height="32" rx="10"/>
-         <rect x="339" y="1" width="26" height="32" class="terminal" rx="10"/>
-         <text class="terminal" x="349" y="21">)</text>
-         <path class="line" d="m17 17 h2 m0 0 h10 m26 0 h10 m0 0 h10 m90 0 h10 m0 0 h10 m24 0 h10 m0 0 h10 m90 0 h10 m0 0 h10 m26 0 h10 m3 0 h-3"/>
-         <polygon points="385 17 393 13 393 21"/>
-         <polygon points="385 17 377 13 377 21"/></svg><p>
+      </p><br /><p style="font-size: 14px; font-weight:bold"><a name="tuple_literal">tuple_literal:</a></p><svg xmlns="http://www.w3.org/2000/svg" width="281" height="81">
+         <polygon points="9 61 1 57 1 65"/>
+         <polygon points="17 61 9 57 9 65"/>
+         <rect x="31" y="47" width="26" height="32" rx="10"/>
+         <rect x="29" y="45" width="26" height="32" class="terminal" rx="10"/>
+         <text class="terminal" x="39" y="65">(</text><a xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#expression" xlink:title="expression">
+            <rect x="97" y="47" width="90" height="32"/>
+            <rect x="95" y="45" width="90" height="32" class="nonterminal"/>
+            <text class="nonterminal" x="105" y="65">expression</text></a><rect x="97" y="3" width="24" height="32" rx="10"/>
+         <rect x="95" y="1" width="24" height="32" class="terminal" rx="10"/>
+         <text class="terminal" x="105" y="21">,</text>
+         <rect x="227" y="47" width="26" height="32" rx="10"/>
+         <rect x="225" y="45" width="26" height="32" class="terminal" rx="10"/>
+         <text class="terminal" x="235" y="65">)</text>
+         <path class="line" d="m17 61 h2 m0 0 h10 m26 0 h10 m20 0 h10 m90 0 h10 m-130 0 l20 0 m-1 0 q-9 0 -9 -10 l0 -24 q0 -10 10 -10 m110 44 l20 0 m-20 0 q10 0 10 -10 l0 -24 q0 -10 -10 -10 m-110 0 h10 m24 0 h10 m0 0 h66 m20 44 h10 m26 0 h10 m3 0 h-3"/>
+         <polygon points="271 61 279 57 279 65"/>
+         <polygon points="271 61 263 57 263 65"/></svg><p>
          <div class="ebnf"><code>
-               <div><a href="#pair_literal" title="pair_literal">pair_literal</a></div>
-               <div>         ::= '(' <a href="#expression" title="expression">expression</a> ',' <a href="#expression" title="expression">expression</a> ')'</div></code></div>
+               <div><a href="#tuple_literal" title="tuple_literal">tuple_literal</a></div>
+               <div>         ::= '(' <a href="#expression" title="expression">expression</a> ( ',' <a href="#expression" title="expression">expression</a> )* ')'</div></code></div>
       </p>
       <p>referenced by:
          <ul>
@@ -1347,7 +1340,6 @@
             <li><a href="#linq_query" title="linq_query">linq_query</a></li>
             <li><a href="#method_call" title="method_call">method_call</a></li>
             <li><a href="#param" title="param">param</a></li>
-            <li><a href="#select_statement" title="select_statement">select_statement</a></li>
             <li><a href="#try_catch_statement" title="try_catch_statement">try_catch_statement</a></li>
             <li><a href="#var_declaration" title="var_declaration">var_declaration</a></li>
          </ul>

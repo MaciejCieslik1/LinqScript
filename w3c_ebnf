@@ -1,5 +1,5 @@
 program              ::= (func_definition | statement)*
-func_definition      ::= "func" type identifier "(" params_list ")" block
+func_definition      ::= "func" (type | "void") identifier "(" params_list ")" block
 block                ::= "{" statement* "}"
 params_list          ::= (param ("," param)*)?
 param                ::= type identifier

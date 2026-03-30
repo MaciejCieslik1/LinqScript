@@ -1,9 +1,8 @@
-program              ::= (func_definition | statement)*
+program              ::= func_definition (func_definition)*
 func_definition      ::= "func" (type | "void") identifier "(" params_list ")" block
 block                ::= "{" statement* "}"
 params_list          ::= (param ("," param)*)?
 param                ::= type identifier
-
 type                 ::= primitive_type | complex_type
 primitive_type       ::= "int" | "float" | "bool" | "char" | "funcid"
 complex_type         ::= "String" | tuple | list | dict
@@ -12,26 +11,25 @@ list                 ::= "List" "<" type ">"
 dict                 ::= "Dict" "<" type "," type ">"
 
 statement            ::= var_declaration
-                       | assignment
-                       | if_statement
-                       | while_statement
-                       | try_catch_statement
-                       | return_statement
-                       | throw_statement
-                       | break_statement
-                       | continue_statement
-                       | expression_statement
+                     | assignment
+                     | if_statement
+                     | while_statement
+                     | forEach_statement
+                     | return_statement
+                     | expression_statement
 
 var_declaration      ::= type identifier ("=" expression)? ";"
 assignment           ::= l_value "=" expression ";"
-expression_statement ::= expression ";"
+l_value              ::= identifier func_params? ("[" expression "]" | method_call)*
+method_call          ::= "." identifier "(" argument_list ")"
+argument_list        ::= (expression ("," expression)*)?
+func_params          ::= "(" argument_list ")"
+
 if_statement         ::= "if" "(" expression ")" block ("elif" "(" expression ")" block)* ("else" block)?
 while_statement      ::= "while" "(" expression ")" block
-try_catch_statement  ::= "try" block "catch" "(" type identifier ")" block ("catch" "(" type identifier ")" block)*
+forEach_statement    ::= "forEach" "(" type identifier "in" expression ")" block
 return_statement     ::= "return" expression? ";"
-throw_statement      ::= "throw" expression ";"
-break_statement      ::= "break" ";"
-continue_statement   ::= "continue" ";"
+expression_statement ::= expression ";"
 
 expression           ::= linq_query | logical_or
 logical_or           ::= logical_and ("or" logical_and)*
@@ -39,29 +37,26 @@ logical_and          ::= equality ("and" equality)*
 equality             ::= relation (("==" | "!=") relation)*
 relation             ::= additive (("<" | ">" | "<=" | ">=") additive)*
 additive             ::= multiplicative (("+" | "-") multiplicative)*
-multiplicative       ::= modulo_expression (("*" | "/") modulo_expression)*
-modulo_expression    ::= unary ("%" unary)*
-unary                ::= "-"? primary
-primary              ::= literal
-                       | dynamic_call
-                       | func_call
-                       | method_call
-                       | l_value
-                       | "(" expression ")"
+multiplicative       ::= unary (("*" | "/") unary)*
+unary                ::= "-"? (primary | l_value)
+primary              ::= literal | "(" expression ")"
 
-linq_query           ::= "from" identifier ("," identifier)? "in" expression where_statement? orderBy_statement? select_statement
+linq_query           ::= "from" identifier ("," identifier)? "in" expression where_statement? orderBy_statement? take_statement? select_statement
 where_statement      ::= "where" expression
 orderBy_statement    ::= "orderBy" expression ("asc" | "desc")?
-select_statement     ::= "select" expression ("," expression)*
-dynamic_call         ::= "call" "(" expression "," argument_list ")"
-func_call            ::= identifier "(" argument_list? ")"
-method_call          ::= identifier "." identifier "(" argument_list? ")"
-argument_list        ::= expression ("," expression)*
-l_value              ::= identifier ("[" expression "]")?
+take_statement       ::= "take" T_INT_LIT
+select_statement     ::= "select" (expression_list | aggregate_func)
+expression_list      ::= expression ("," expression)*
+
+aggregate_func       ::= count_func | sum_func | max_func | min_func
+count_func           ::= "count" "(" ")"
+sum_func             ::= "sum" "(" identifier ")"
+max_func             ::= "max" "(" identifier ")"
+min_func             ::= "min" "(" identifier ")"
 
 literal              ::= T_INT_LIT | T_FLOAT_LIT | T_BOOL_LIT | T_CHAR_LIT | T_STRING_LIT | tuple_literal | list_literal | dict_literal
-tuple_literal        ::= "(" expression "," (expression ("," expression)*)? ")"
-list_literal         ::= "[" argument_list? "]"
+tuple_literal        ::= "<" expression ("," expression)* ">"
+list_literal         ::= "[" argument_list "]"
 dict_literal         ::= "{" (key_value_pair ("," key_value_pair)*)? "}"
 key_value_pair       ::= expression ":" expression
 
@@ -69,5 +64,5 @@ identifier           ::= [a-zA-Z_] [a-zA-Z0-9_]*
 T_INT_LIT            ::= [0-9]+
 T_FLOAT_LIT          ::= [0-9]+ "." [0-9]+
 T_BOOL_LIT           ::= "true" | "false"
-T_CHAR_LIT           ::= "'" ([^'\\] | "\\" .) "'"
-T_STRING_LIT         ::= '"' ([^"\\] | "\\" .)* '"'
+T_CHAR_LIT           ::= "'" ([^'\] | "\\" .) "'"
+T_STRING_LIT         ::= '"' ([^"\] | "\\" .)* '"'

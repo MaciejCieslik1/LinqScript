@@ -1,0 +1,5 @@
+5. Język z wbudowanym typem słownika, którego zawartość można sortować. Możliwe są
+podstawowe operacje na słowniku (dodawanie, usuwanie, wyszukiwanie elementów wg
+klucza, sprawdzanie, czy dany klucz znajduje się w słowniku itd.), iterowanie po elementach
+oraz wykonywanie na słowniku zapytań w stylu LINQ. Metoda sortująca elementy słownika
+przyjmuje jako argument funkcję określającą kolejność elementów

@@ -63,4 +63,5 @@ public enum TokenType {
     T_CHAR_LIT,
     T_STRING_LIT,
     T_IDENTIFIER,
+    T_EOF,
 }

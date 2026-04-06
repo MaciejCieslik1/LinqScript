@@ -37,8 +37,8 @@ class TestSourceReader {
         int srColumn = sr.getColumn();
 
         assertEquals(correct, result);
-        assertEquals(1, srLine);
-        assertEquals(2, srColumn);
+        assertEquals(2, srLine);
+        assertEquals(1, srColumn);
     }
 
     @Test

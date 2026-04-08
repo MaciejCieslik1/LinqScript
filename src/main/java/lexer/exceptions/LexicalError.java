@@ -1,0 +1,20 @@
+package lexer.exceptions;
+
+public abstract class LexicalError extends Exception {
+    protected final String filename;
+    protected final int line;
+    protected final int column;
+    protected final String communicate;
+
+    public LexicalError(String filename, int line, int column, String communicate) {
+        this.filename = filename;
+        this.line = line;
+        this.column = column;
+        this.communicate = communicate;
+    }
+
+    @Override
+    public String getMessage() {
+        return filename + " line: " + line + " column: " + column + " communicate: " + communicate;
+    }
+}

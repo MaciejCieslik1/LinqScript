@@ -2025,4 +2025,20 @@ public class TestLexer {
 
         assertEquals(correct, result);
     }
+
+    @Test
+    void nextTokenTestMultipleTokensInRow() throws IOException {
+        String input = "x=5";
+        SourceReader sr = new SourceReader(new StringReader(input));
+        Lexer lexer = new Lexer(sr, "test.ls");
+
+        lexer.nextToken();
+        lexer.nextToken();
+        lexer.nextToken();
+        Token result = lexer.nextToken();
+        Token correct = new Token(TokenType.T_INT_LIT, "5",
+                new Position(1, 3));
+
+        assertEquals(correct, result);
+    }
 }

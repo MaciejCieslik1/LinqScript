@@ -1389,7 +1389,7 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_INT_LIT, 1, new Position(1, 4));
+        Token correct = new Token(TokenType.T_INT_LIT, "1", new Position(1, 4));
 
         assertEquals(correct, result);
     }
@@ -1401,7 +1401,7 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_INT_LIT, 123, new Position(1, 1));
+        Token correct = new Token(TokenType.T_INT_LIT, "123", new Position(1, 1));
 
         assertEquals(correct, result);
     }
@@ -1413,7 +1413,7 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_INT_LIT, 2147483647,
+        Token correct = new Token(TokenType.T_INT_LIT, "2147483647",
                 new Position(1, 1));
 
         assertEquals(correct, result);
@@ -1426,7 +1426,7 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_INT_LIT, 0, new Position(1, 1));
+        Token correct = new Token(TokenType.T_INT_LIT, "0", new Position(1, 1));
 
         assertEquals(correct, result);
     }
@@ -1438,7 +1438,7 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_FLOAT_LIT, 0.0f, new Position(1, 1));
+        Token correct = new Token(TokenType.T_FLOAT_LIT, "0.0", new Position(1, 1));
 
         assertEquals(correct, result);
     }
@@ -1450,7 +1450,7 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_FLOAT_LIT, 0.0f, new Position(1, 4));
+        Token correct = new Token(TokenType.T_FLOAT_LIT, "0.0", new Position(1, 4));
 
         assertEquals(correct, result);
     }
@@ -1462,7 +1462,7 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_FLOAT_LIT, 1.0f, new Position(1, 1));
+        Token correct = new Token(TokenType.T_FLOAT_LIT, "1.0", new Position(1, 1));
 
         assertEquals(correct, result);
     }
@@ -1474,7 +1474,7 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_FLOAT_LIT, 10.0f, new Position(1, 1));
+        Token correct = new Token(TokenType.T_FLOAT_LIT, "10.0", new Position(1, 1));
 
         assertEquals(correct, result);
     }
@@ -1486,7 +1486,7 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_FLOAT_LIT, 1.024f, new Position(1, 1));
+        Token correct = new Token(TokenType.T_FLOAT_LIT, "1.024", new Position(1, 1));
 
         assertEquals(correct, result);
     }
@@ -1498,7 +1498,7 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_FLOAT_LIT, 103.024f, new Position(1, 1));
+        Token correct = new Token(TokenType.T_FLOAT_LIT, "103.024", new Position(1, 1));
 
         assertEquals(correct, result);
     }
@@ -1510,7 +1510,7 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_FLOAT_LIT, 0.0, new Position(1, 1));
+        Token correct = new Token(TokenType.T_FLOAT_LIT, "0.0", new Position(1, 1));
 
         assertEquals(correct, result);
     }
@@ -1522,7 +1522,7 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_FLOAT_LIT, 0.00000000,
+        Token correct = new Token(TokenType.T_FLOAT_LIT, "0.00000000",
                 new Position(1, 1));
 
         assertEquals(correct, result);
@@ -1536,7 +1536,7 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_FLOAT_LIT, 0.00000001,
+        Token correct = new Token(TokenType.T_FLOAT_LIT, "0.00000001",
                 new Position(1, 1));
 
         assertEquals(correct, result);
@@ -1549,7 +1549,8 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_BOOL_LIT_TRUE, true, new Position(1, 1));
+        Token correct = new Token(TokenType.T_BOOL_LIT_TRUE, "true",
+                new Position(1, 1));
 
         assertEquals(correct, result);
     }
@@ -1561,7 +1562,8 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_BOOL_LIT_TRUE, true, new Position(1, 4));
+        Token correct = new Token(TokenType.T_BOOL_LIT_TRUE, "true",
+                new Position(1, 4));
 
         assertEquals(correct, result);
     }
@@ -1573,7 +1575,8 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_BOOL_LIT_FALSE, false, new Position(1, 1));
+        Token correct = new Token(TokenType.T_BOOL_LIT_FALSE, "false",
+                new Position(1, 1));
 
         assertEquals(correct, result);
     }
@@ -1585,7 +1588,8 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_BOOL_LIT_FALSE, false, new Position(1, 4));
+        Token correct = new Token(TokenType.T_BOOL_LIT_FALSE, "false",
+                new Position(1, 4));
 
         assertEquals(correct, result);
     }
@@ -1597,7 +1601,8 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_CHAR_LIT, 'a', new Position(1, 1));
+        Token correct = new Token(TokenType.T_CHAR_LIT, "a",
+                new Position(1, 1));
 
         assertEquals(correct, result);
     }
@@ -1609,7 +1614,8 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_CHAR_LIT, 'a', new Position(1, 4));
+        Token correct = new Token(TokenType.T_CHAR_LIT, "a",
+                new Position(1, 4));
 
         assertEquals(correct, result);
     }
@@ -1621,7 +1627,8 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_CHAR_LIT, '\n', new Position(1, 1));
+        Token correct = new Token(TokenType.T_CHAR_LIT, "\n",
+                new Position(1, 1));
 
         assertEquals(correct, result);
     }
@@ -1633,7 +1640,8 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_CHAR_LIT, '\r', new Position(1, 1));
+        Token correct = new Token(TokenType.T_CHAR_LIT, "\r",
+                new Position(1, 1));
 
         assertEquals(correct, result);
     }
@@ -1645,7 +1653,8 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_CHAR_LIT, '\t', new Position(1, 1));
+        Token correct = new Token(TokenType.T_CHAR_LIT, "\t",
+                new Position(1, 1));
 
         assertEquals(correct, result);
     }
@@ -1657,7 +1666,8 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_CHAR_LIT, '\'', new Position(1, 1));
+        Token correct = new Token(TokenType.T_CHAR_LIT, "\'",
+                new Position(1, 1));
 
         assertEquals(correct, result);
     }
@@ -1669,7 +1679,8 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_CHAR_LIT, '"', new Position(1, 1));
+        Token correct = new Token(TokenType.T_CHAR_LIT, "\"",
+                new Position(1, 1));
 
         assertEquals(correct, result);
     }
@@ -1681,7 +1692,7 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_CHAR_LIT, '\\', new Position(1, 1));
+        Token correct = new Token(TokenType.T_CHAR_LIT, "\\", new Position(1, 1));
 
         assertEquals(correct, result);
     }

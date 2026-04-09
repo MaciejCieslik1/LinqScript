@@ -1726,7 +1726,7 @@ public class TestLexer {
 
     @Test
     void nextTokenStringLitSpecialChars() throws IOException, LexicalError {
-        String input = "\"a\"b\\c\"";
+        String input = "\"a\\\"b\\\\c\"";
         SourceReader sr = new SourceReader(new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 

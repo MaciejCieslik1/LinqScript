@@ -1,7 +1,9 @@
 package lexer;
 
+import lexer.exceptions.IdentifierTooLongError;
 import lexer.exceptions.NumberOverflowError;
 import lexer.exceptions.NumberStructureError;
+import lexer.exceptions.StringTooLongError;
 import lombok.RequiredArgsConstructor;
 import source_reader.Position;
 import source_reader.SourceChar;
@@ -15,7 +17,7 @@ public class Lexer {
     private final String filename;
     private SourceChar lastChar = null;
 
-    public Token nextToken() throws IOException, NumberOverflowError, NumberStructureError {
+    public Token nextToken() throws IOException, NumberOverflowError, NumberStructureError, IdentifierTooLongError, StringTooLongError {
         SourceChar currentChar = getFirstChar();
 
         int charValue = currentChar.value();
@@ -31,10 +33,10 @@ public class Lexer {
             return buildNumber(charValue, position);
         }
         else if (charValue == '"') {
-            return buildString(charValue, position);
+            return buildString(position);
         }
         else if (charValue == '\'') {
-            return buildChar(charValue, position);
+            return buildChar(position);
         }
         else {
             return buildSymbol(charValue, position);
@@ -60,7 +62,7 @@ public class Lexer {
         return sourceReader.nextChar();
     }
 
-    private Token buildIdentifierOrKeyword(int charValue, Position position) throws IOException {
+    private Token buildIdentifierOrKeyword(int charValue, Position position) throws IOException, IdentifierTooLongError {
         StringBuilder label = new StringBuilder();
 
         while(Character.isLetter(charValue) || Character.isDigit(charValue) || charValue == '_') {
@@ -70,10 +72,16 @@ public class Lexer {
         }
 
         String labelValue = label.toString();
+
+        if (labelValue.length() > 128) {
+            throw new IdentifierTooLongError(filename, position.line(), position.column(),
+                    "Identifier cannot be longer than 128 chars");
+        }
+
         TokenType keywordType = KeywordsConfig.KEYWORDS.get(labelValue);
 
         return new Token(keywordType == null ? TokenType.T_IDENTIFIER : keywordType,
-                label.toString(), position);
+                labelValue, position);
     }
 
     private Token buildNumber(int charValue, Position position) throws IOException,
@@ -104,7 +112,7 @@ public class Lexer {
         }
     }
 
-    private Token buildLeadingZeroNumber(Position position) throws IOException, NumberStructureError {
+    private Token buildLeadingZeroNumber(Position position) throws IOException, NumberStructureError, NumberOverflowError {
         StringBuilder label = new StringBuilder();
         label.append(0);
 
@@ -137,7 +145,7 @@ public class Lexer {
 
         if (charValue == '.') {
             throw new NumberStructureError(filename, position.line(), position.column(),
-                    "multiple dots are forbidden");
+                    "Multiple dots are forbidden");
         }
 
         try {
@@ -148,5 +156,30 @@ public class Lexer {
             throw new NumberOverflowError(filename, position.line(), position.column(),
                     "float overflow, value of the number is too big");
         }
+    }
+
+    private Token buildString(Position position) throws IOException, StringTooLongError {
+        StringBuilder label = new StringBuilder();
+
+        lastChar = sourceReader.nextChar();
+        int charValue = lastChar.value();
+
+        if (charValue == '"') {
+            return new Token(TokenType.T_STRING_LIT, "", position);
+        }
+
+        while(!(charValue == '"')) {
+            label.append((char) charValue);
+            lastChar = sourceReader.nextChar();
+            charValue = lastChar.value();
+        }
+
+        String labelValue = label.toString();
+        if (labelValue.length() > 1024) {
+            throw new StringTooLongError(filename, position.line(), position.column(),
+                    "String cannot be longer than 1024 chars");
+        }
+
+        return new Token(TokenType.T_STRING_LIT, labelValue, position);
     }
 }

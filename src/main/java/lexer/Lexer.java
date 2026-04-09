@@ -171,8 +171,32 @@ public class Lexer {
                 throw new UnterminatedElementError(filename, position.line(), position.column(),
                         "Missing \" symbol as String ending");
             }
-
-            label.append((char) charValue);
+            else if (charValue == '\\') {
+                lastChar = sourceReader.nextChar();
+                charValue = lastChar.value();
+                if (charValue == -1) {
+                    throw new UnterminatedElementError(filename, position.line(), position.column(),
+                            "Missing \" symbol as String ending");
+                }
+                else if (charValue == '"') {
+                    label.append('"');
+                }
+                else if (charValue == '\\') {
+                    label.append('\\');
+                }
+                else if (charValue == 'n') {
+                    label.append('\n');
+                }
+                else if (charValue == 't') {
+                    label.append('\t');
+                }
+                else {
+                    label.append((char) charValue);
+                }
+            }
+            else {
+                label.append((char) charValue);
+            }
             lastChar = sourceReader.nextChar();
             charValue = lastChar.value();
         }
@@ -188,10 +212,6 @@ public class Lexer {
 
     private Token buildChar(Position position) throws IOException, UnterminatedElementError, InvalidLiteralError {
         lastChar = sourceReader.nextChar();
-        if (lastChar.value() == '\'') {
-            return new Token(TokenType.T_CHAR_LIT, "", position);
-        }
-
         char label = (char) lastChar.value();
 
         lastChar = sourceReader.nextChar();
@@ -199,6 +219,9 @@ public class Lexer {
             return new Token(TokenType.T_CHAR_LIT, String.valueOf(label), position);
         }
         else if (Character.isWhitespace(lastChar.value())) {
+            if (label == '\'') {
+                return new Token(TokenType.T_CHAR_LIT, "", position);
+            }
             throw new UnterminatedElementError(filename, position.line(), position.column(),
                     "Missing ' symbol as char ending");
         }

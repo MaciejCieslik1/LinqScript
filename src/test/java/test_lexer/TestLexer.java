@@ -1316,7 +1316,7 @@ public class TestLexer {
 
     @Test
     void nextTokenComment() throws IOException, LexicalError {
-        String input = "//";
+        String input = "//\n";
         SourceReader sr = new SourceReader(new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
@@ -1328,19 +1328,19 @@ public class TestLexer {
 
     @Test
     void nextTokenCommentWhitespaces() throws IOException, LexicalError {
-        String input = "   //   ";
+        String input = "   //   \n";
         SourceReader sr = new SourceReader(new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_COMMENT, "//", new Position(1, 4));
+        Token correct = new Token(TokenType.T_COMMENT, "//   ", new Position(1, 4));
 
         assertEquals(correct, result);
     }
 
     @Test
     void nextTokenCommentValue() throws IOException, LexicalError {
-        String input = "// This is a comment@";
+        String input = "// This is a comment@\n";
         SourceReader sr = new SourceReader(new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 

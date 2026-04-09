@@ -186,7 +186,7 @@ public class Lexer {
         return new Token(TokenType.T_STRING_LIT, labelValue, position);
     }
 
-    private Token buildChar(Position position) throws IOException, UnterminatedElementError {
+    private Token buildChar(Position position) throws IOException, UnterminatedElementError, InvalidLiteralError {
         lastChar = sourceReader.nextChar();
         if (lastChar.value() == '\'') {
             return new Token(TokenType.T_CHAR_LIT, "", position);
@@ -198,9 +198,12 @@ public class Lexer {
         if (lastChar.value() == '\'') {
             return new Token(TokenType.T_CHAR_LIT, String.valueOf(label), position);
         }
-
-        throw new UnterminatedElementError(filename, position.line(), position.column(),
-                "Missing ' symbol as char ending");
+        else if (Character.isWhitespace(lastChar.value())) {
+            throw new UnterminatedElementError(filename, position.line(), position.column(),
+                    "Missing ' symbol as char ending");
+        }
+        throw new InvalidLiteralError(filename, position.line(), position.column(),
+                "char must have exactly one symbol");
     }
 
     private Token buildSymbol(int charValue, Position position) throws InvalidTokenError, IOException {
@@ -221,7 +224,7 @@ public class Lexer {
     private Token buildSingleSymbol(int charValue, Position position) {
         TokenType symbolType = SymbolsConfig.SYMBOLS.get(String.valueOf((char) charValue));
 
-        return new Token(symbolType, charValue, position);
+        return new Token(symbolType, String.valueOf((char) charValue), position);
     }
 
     private Token buildAdvancedSymbol(int charValue, Position position) throws IOException, InvalidTokenError {
@@ -233,10 +236,10 @@ public class Lexer {
         if (lastValue == '/') {
             if (currValue == '/') {
                 StringBuilder label = new StringBuilder();
-                label.append("//");
+                label.append("/");
 
                 while (currValue != '\n') {
-                    label.append(currValue);
+                    label.append((char) currValue);
 
                     currChar = sourceReader.nextChar();
                     currValue = currChar.value();

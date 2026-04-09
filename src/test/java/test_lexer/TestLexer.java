@@ -1941,6 +1941,34 @@ public class TestLexer {
     }
 
     @Test
+    void nextTokenIntMinimalOverflow() throws IOException {
+        String input = "2147483648";
+        SourceReader sr = new SourceReader(new StringReader(input));
+        Lexer lexer = new Lexer(sr, "test.ls");
+
+        InvalidTokenError error = assertThrows(InvalidTokenError.class, lexer::nextToken);
+        String expectedMessage = error.getMessage();
+        String correctMessage = "[NumberOverflowError] file: test.ls line: 1 column: 1 "
+                + "communicate: int overflow, value of the number is too big";
+
+        assertEquals(correctMessage, expectedMessage);
+    }
+
+    @Test
+    void nextTokenIntBigOverflow() throws IOException {
+        String input = "212424423474622348";
+        SourceReader sr = new SourceReader(new StringReader(input));
+        Lexer lexer = new Lexer(sr, "test.ls");
+
+        InvalidTokenError error = assertThrows(InvalidTokenError.class, lexer::nextToken);
+        String expectedMessage = error.getMessage();
+        String correctMessage = "[NumberOverflowError] file: test.ls line: 1 column: 1 "
+                + "communicate: int overflow, value of the number is too big";
+
+        assertEquals(correctMessage, expectedMessage);
+    }
+
+    @Test
     void nextTokenInvalidTokenErrorFloatWithComma() {
         String input = "3,14";
         SourceReader sr = new SourceReader(new StringReader(input));
@@ -1991,7 +2019,7 @@ public class TestLexer {
         InvalidTokenError error = assertThrows(InvalidTokenError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
         String correctMessage = "[NumberStructureError] file: test.ls line: 1 column: 1 "
-                + "communicate: Invalid number structure";
+                + "communicate: multiple dots are forbidden";
 
         assertEquals(correctMessage, expectedMessage);
     }
@@ -2005,7 +2033,7 @@ public class TestLexer {
         InvalidTokenError error = assertThrows(InvalidTokenError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
         String correctMessage = "[NumberStructureError] file: test.ls line: 1 column: 1 "
-                + "communicate: Invalid number structure";
+                + "communicate: float cannot contain leading zero before other number";
 
         assertEquals(correctMessage, expectedMessage);
     }

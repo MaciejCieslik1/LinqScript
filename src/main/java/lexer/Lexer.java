@@ -1,9 +1,6 @@
 package lexer;
 
-import lexer.exceptions.IdentifierTooLongError;
-import lexer.exceptions.NumberOverflowError;
-import lexer.exceptions.NumberStructureError;
-import lexer.exceptions.StringTooLongError;
+import lexer.exceptions.*;
 import lombok.RequiredArgsConstructor;
 import source_reader.Position;
 import source_reader.SourceChar;
@@ -17,7 +14,7 @@ public class Lexer {
     private final String filename;
     private SourceChar lastChar = null;
 
-    public Token nextToken() throws IOException, NumberOverflowError, NumberStructureError, IdentifierTooLongError, StringTooLongError {
+    public Token nextToken() throws IOException, LexicalError {
         SourceChar currentChar = getFirstChar();
 
         int charValue = currentChar.value();
@@ -103,8 +100,9 @@ public class Lexer {
         }
 
         try {
-            int value = Integer.parseInt(label.toString());
-            return new Token(TokenType.T_INT_LIT, value, position);
+            String labelValue = label.toString();
+            Integer.parseInt(labelValue);
+            return new Token(TokenType.T_INT_LIT, labelValue, position);
         }
         catch (Exception e) {
             throw new NumberOverflowError(filename, position.line(), position.column(),
@@ -127,8 +125,7 @@ public class Lexer {
     "int cannot contain leading zero before other number");
         }
 
-        int zeroValueLiteral= 0;
-        return new Token(TokenType.T_INT_LIT, zeroValueLiteral, position);
+        return new Token(TokenType.T_INT_LIT, "0", position);
     }
 
     private Token buildFloat(StringBuilder label, Position position) throws IOException,
@@ -149,8 +146,9 @@ public class Lexer {
         }
 
         try {
-            float value = Float.parseFloat(label.toString());
-            return new Token(TokenType.T_FLOAT_LIT, value, position);
+            String labelValue = label.toString();
+            Float.parseFloat(labelValue);
+            return new Token(TokenType.T_FLOAT_LIT, labelValue, position);
         }
         catch (Exception e) {
             throw new NumberOverflowError(filename, position.line(), position.column(),
@@ -158,7 +156,7 @@ public class Lexer {
         }
     }
 
-    private Token buildString(Position position) throws IOException, StringTooLongError {
+    private Token buildString(Position position) throws IOException, StringTooLongError, UnterminatedElementError {
         StringBuilder label = new StringBuilder();
 
         lastChar = sourceReader.nextChar();
@@ -168,7 +166,12 @@ public class Lexer {
             return new Token(TokenType.T_STRING_LIT, "", position);
         }
 
-        while(!(charValue == '"')) {
+        while(charValue != '"') {
+            if (charValue == -1) {
+                throw new UnterminatedElementError(filename, position.line(), position.column(),
+                        "Missing \" symbol as String ending");
+            }
+
             label.append((char) charValue);
             lastChar = sourceReader.nextChar();
             charValue = lastChar.value();
@@ -181,5 +184,138 @@ public class Lexer {
         }
 
         return new Token(TokenType.T_STRING_LIT, labelValue, position);
+    }
+
+    private Token buildChar(Position position) throws IOException, UnterminatedElementError {
+        lastChar = sourceReader.nextChar();
+        if (lastChar.value() == '\'') {
+            return new Token(TokenType.T_CHAR_LIT, "", position);
+        }
+
+        char label = (char) lastChar.value();
+
+        lastChar = sourceReader.nextChar();
+        if (lastChar.value() == '\'') {
+            return new Token(TokenType.T_CHAR_LIT, String.valueOf(label), position);
+        }
+
+        throw new UnterminatedElementError(filename, position.line(), position.column(),
+                "Missing ' symbol as char ending");
+    }
+
+    private Token buildSymbol(int charValue, Position position) throws InvalidTokenError, IOException {
+        String singleMeaningSymbols = "+-*;:,.()[]{}";
+        String advancedSymbols = "/=<>!";
+
+        if (singleMeaningSymbols.contains(String.valueOf((char) charValue))) {
+            return buildSingleSymbol(charValue, position);
+        }
+        else if (advancedSymbols.contains(String.valueOf((char) charValue))) {
+            return buildAdvancedSymbol(charValue, position);
+        }
+
+        throw new InvalidTokenError(filename, position.line(), position.column(),
+                "Unknown symbol");
+    }
+
+    private Token buildSingleSymbol(int charValue, Position position) {
+        TokenType symbolType = SymbolsConfig.SYMBOLS.get(String.valueOf((char) charValue));
+
+        return new Token(symbolType, charValue, position);
+    }
+
+    private Token buildAdvancedSymbol(int charValue, Position position) throws IOException, InvalidTokenError {
+        int lastValue = charValue;
+
+        SourceChar currChar = sourceReader.nextChar();
+        int currValue = currChar.value();
+
+        if (lastValue == '/') {
+            if (currValue == '/') {
+                StringBuilder label = new StringBuilder();
+                label.append("//");
+
+                while (currValue != '\n') {
+                    label.append(currValue);
+
+                    currChar = sourceReader.nextChar();
+                    currValue = currChar.value();
+                }
+
+                return new Token(TokenType.T_COMMENT, label.toString(), position);
+            }
+            lastChar = currChar;
+            return new Token(TokenType.T_DIVISION, "/", position);
+        }
+        else if (lastValue == '=') {
+            if (currValue == '=') {
+                currChar = sourceReader.nextChar();
+                currValue = currChar.value();
+
+                if (Character.isWhitespace(currValue)) {
+                    lastChar = null;
+                }
+                else {
+                    lastChar = currChar;
+                }
+
+                return new Token(TokenType.T_EQUAL, "==", position);
+            }
+            lastChar = currChar;
+            return new Token(TokenType.T_ASSIGNMENT, "=", position);
+        }
+        else if (lastValue == '<') {
+            if (currValue == '=') {
+                currChar = sourceReader.nextChar();
+                currValue = currChar.value();
+
+                if (Character.isWhitespace(currValue)) {
+                    lastChar = null;
+                }
+                else {
+                    lastChar = currChar;
+                }
+
+                return new Token(TokenType.T_LESS_EQUAL, "<=", position);
+            }
+            lastChar = currChar;
+            return new Token(TokenType.T_LESS, "<", position);
+        }
+
+        else if (lastValue == '>') {
+            if (currValue == '=') {
+                currChar = sourceReader.nextChar();
+                currValue = currChar.value();
+
+                if (Character.isWhitespace(currValue)) {
+                    lastChar = null;
+                }
+                else {
+                    lastChar = currChar;
+                }
+
+                return new Token(TokenType.T_GREATER_EQUAL, ">=", position);
+            }
+            lastChar = currChar;
+            return new Token(TokenType.T_GREATER, ">", position);
+        }
+        else {
+            if (currValue == '=') {
+                currChar = sourceReader.nextChar();
+                currValue = currChar.value();
+
+                if (Character.isWhitespace(currValue)) {
+                    lastChar = null;
+                }
+                else {
+                    lastChar = currChar;
+                }
+
+                return new Token(TokenType.T_NOT_EQUAL, "!=", position);
+            }
+
+            throw new InvalidTokenError(filename, position.line(), position.column(),
+                    "Unknown token");
+        }
     }
 }

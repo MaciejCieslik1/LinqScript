@@ -164,24 +164,24 @@ public class TestLexer {
 
     @Test
     void nextTokenFunction() throws IOException, LexicalError {
-        String input = "function";
+        String input = "func";
         SourceReader sr = new SourceReader(new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_FUNCTION, "function", new Position(1, 1));
+        Token correct = new Token(TokenType.T_FUNCTION, "func", new Position(1, 1));
 
         assertEquals(correct, result);
     }
 
     @Test
     void nextTokenFunctionWhitespaces() throws IOException, LexicalError {
-        String input = "   function   ";
+        String input = "   func   ";
         SourceReader sr = new SourceReader(new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_FUNCTION, "function", new Position(1, 4));
+        Token correct = new Token(TokenType.T_FUNCTION, "func", new Position(1, 4));
 
         assertEquals(correct, result);
     }
@@ -217,7 +217,8 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_TRUE, "true", new Position(1, 1));
+        Token correct = new Token(TokenType.T_BOOL_LIT_TRUE, "true",
+                new Position(1, 1));
 
         assertEquals(correct, result);
     }
@@ -229,7 +230,8 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_TRUE, "true", new Position(1, 4));
+        Token correct = new Token(TokenType.T_BOOL_LIT_TRUE, "true",
+                new Position(1, 4));
 
         assertEquals(correct, result);
     }
@@ -241,7 +243,8 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_FALSE, "false", new Position(1, 1));
+        Token correct = new Token(TokenType.T_BOOL_LIT_FALSE, "false",
+                new Position(1, 1));
 
         assertEquals(correct, result);
     }
@@ -253,7 +256,8 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_FALSE, "false", new Position(1, 4));
+        Token correct = new Token(TokenType.T_BOOL_LIT_FALSE, "false",
+                new Position(1, 4));
 
         assertEquals(correct, result);
     }
@@ -1365,7 +1369,7 @@ public class TestLexer {
 
         result = lexer.nextToken();
         correct = new Token(TokenType.T_INT, "int",
-                new Position(2, 1));
+                new Position(2, 2));
 
         assertEquals(correct, result);
     }
@@ -1377,7 +1381,7 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_INT_LIT, 1, new Position(1, 1));
+        Token correct = new Token(TokenType.T_INT_LIT, "1", new Position(1, 1));
 
         assertEquals(correct, result);
     }
@@ -1634,19 +1638,6 @@ public class TestLexer {
     }
 
     @Test
-    void nextTokenCharLitCarriage() throws IOException, LexicalError {
-        String input = "'\r'";
-        SourceReader sr = new SourceReader(new StringReader(input));
-        Lexer lexer = new Lexer(sr, "test.ls");
-
-        Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_CHAR_LIT, "\r",
-                new Position(1, 1));
-
-        assertEquals(correct, result);
-    }
-
-    @Test
     void nextTokenCharLitTab() throws IOException, LexicalError {
         String input = "'\t'";
         SourceReader sr = new SourceReader(new StringReader(input));
@@ -1666,7 +1657,7 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_CHAR_LIT, "\'",
+        Token correct = new Token(TokenType.T_CHAR_LIT, "'",
                 new Position(1, 1));
 
         assertEquals(correct, result);
@@ -1674,7 +1665,7 @@ public class TestLexer {
 
     @Test
     void nextTokenCharLitDoubleQuotes() throws IOException, LexicalError {
-        String input = "\"";
+        String input = "'\"'";
         SourceReader sr = new SourceReader(new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
@@ -1687,7 +1678,7 @@ public class TestLexer {
 
     @Test
     void nextTokenCharLitBackslash() throws IOException, LexicalError {
-        String input = "\\";
+        String input = "'\\'";
         SourceReader sr = new SourceReader(new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 

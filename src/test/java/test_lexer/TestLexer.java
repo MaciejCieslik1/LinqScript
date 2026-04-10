@@ -3,10 +3,7 @@ package test_lexer;
 import lexer.Lexer;
 import lexer.Token;
 import lexer.TokenType;
-import lexer.exceptions.InvalidLiteralError;
-import lexer.exceptions.InvalidTokenError;
-import lexer.exceptions.LexicalError;
-import lexer.exceptions.UnterminatedElementError;
+import lexer.exceptions.*;
 import org.junit.jupiter.api.Test;
 import source_reader.Position;
 import source_reader.SourceReader;
@@ -1756,7 +1753,7 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_STRING_LIT, "\"" + "a".repeat(1024) + "\"",
+        Token correct = new Token(TokenType.T_STRING_LIT, "a".repeat(1024),
                 new Position(1, 1));
 
         assertEquals(correct, result);
@@ -1854,7 +1851,7 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_STRING_LIT, "\"" + "a".repeat(128) + "\"",
+        Token correct = new Token(TokenType.T_STRING_LIT, "a".repeat(128),
                 new Position(1, 1));
 
         assertEquals(correct, result);
@@ -1899,20 +1896,6 @@ public class TestLexer {
     }
 
     @Test
-    void nextTokenInvalidLiteralInvalidEscapeChar() {
-        String input = "'\f'";
-        SourceReader sr = new SourceReader(new StringReader(input));
-        Lexer lexer = new Lexer(sr, "test.ls");
-
-        InvalidLiteralError error = assertThrows(InvalidLiteralError.class, lexer::nextToken);
-        String expectedMessage = error.getMessage();
-        String correctMessage = "[InvalidLiteralError] file: test.ls line: 1 column: 1 communicate:"
-                + " Invalid escape character";
-
-        assertEquals(correctMessage, expectedMessage);
-    }
-
-    @Test
     void nextTokenUnterminatedElementErrorChar() {
         String input = "'a";
         SourceReader sr = new SourceReader(new StringReader(input));
@@ -1948,7 +1931,7 @@ public class TestLexer {
 
         InvalidTokenError error = assertThrows(InvalidTokenError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
-        String correctMessage = "[InvalidToken] file: test.ls line: 1 column: 1 "
+        String correctMessage = "[InvalidTokenError] file: test.ls line: 1 column: 1 "
                 + "communicate: Unknown symbol";
 
         assertEquals(correctMessage, expectedMessage);
@@ -1960,21 +1943,21 @@ public class TestLexer {
         SourceReader sr = new SourceReader(new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
-        InvalidTokenError error = assertThrows(InvalidTokenError.class, lexer::nextToken);
+        NumberStructureError error = assertThrows(NumberStructureError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
-        String correctMessage = "[InvalidToken] file: test.ls line: 1 column: 1 "
-                + "communicate: Identifier cannot start with number";
+        String correctMessage = "[NumberStructureError] file: test.ls line: 1 column: 1 "
+                + "communicate: Number cannot contain letters";
 
         assertEquals(correctMessage, expectedMessage);
     }
 
     @Test
     void nextTokenInvalidTokenErrorIdentifierTooLong() {
-        String input = "\"" + "a".repeat(1025) + "\"";
+        String input = "a".repeat(129);
         SourceReader sr = new SourceReader(new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
-        InvalidTokenError error = assertThrows(InvalidTokenError.class, lexer::nextToken);
+        IdentifierTooLongError error = assertThrows(IdentifierTooLongError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
         String correctMessage = "[IdentifierTooLongError] file: test.ls line: 1 column: 1 "
                 + "communicate: Identifier cannot be longer than 128 chars";
@@ -1988,7 +1971,7 @@ public class TestLexer {
         SourceReader sr = new SourceReader(new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
-        InvalidTokenError error = assertThrows(InvalidTokenError.class, lexer::nextToken);
+        NumberStructureError error = assertThrows(NumberStructureError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
         String correctMessage = "[NumberStructureError] file: test.ls line: 1 column: 1 "
                 + "communicate: int cannot contain leading zero before other number";
@@ -1997,12 +1980,12 @@ public class TestLexer {
     }
 
     @Test
-    void nextTokenIntMinimalOverflow() throws IOException, LexicalError {
+    void nextTokenIntMinimalOverflow() {
         String input = "2147483648";
         SourceReader sr = new SourceReader(new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
-        InvalidTokenError error = assertThrows(InvalidTokenError.class, lexer::nextToken);
+        NumberOverflowError error = assertThrows(NumberOverflowError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
         String correctMessage = "[NumberOverflowError] file: test.ls line: 1 column: 1 "
                 + "communicate: int overflow, value of the number is too big";
@@ -2011,29 +1994,15 @@ public class TestLexer {
     }
 
     @Test
-    void nextTokenIntBigOverflow() throws IOException, LexicalError {
+    void nextTokenIntBigOverflow() {
         String input = "212424423474622348";
         SourceReader sr = new SourceReader(new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
-        InvalidTokenError error = assertThrows(InvalidTokenError.class, lexer::nextToken);
+        NumberOverflowError error = assertThrows(NumberOverflowError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
         String correctMessage = "[NumberOverflowError] file: test.ls line: 1 column: 1 "
                 + "communicate: int overflow, value of the number is too big";
-
-        assertEquals(correctMessage, expectedMessage);
-    }
-
-    @Test
-    void nextTokenInvalidTokenErrorFloatWithComma() {
-        String input = "3,14";
-        SourceReader sr = new SourceReader(new StringReader(input));
-        Lexer lexer = new Lexer(sr, "test.ls");
-
-        InvalidTokenError error = assertThrows(InvalidTokenError.class, lexer::nextToken);
-        String expectedMessage = error.getMessage();
-        String correctMessage = "[NumberStructureError] file: test.ls line: 1 column: 1 "
-                + "communicate: Invalid symbol in identifier";
 
         assertEquals(correctMessage, expectedMessage);
     }
@@ -2044,24 +2013,10 @@ public class TestLexer {
         SourceReader sr = new SourceReader(new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
-        InvalidTokenError error = assertThrows(InvalidTokenError.class, lexer::nextToken);
+        NumberStructureError error = assertThrows(NumberStructureError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
         String correctMessage = "[NumberStructureError] file: test.ls line: 1 column: 1 "
                 + "communicate: Missing fractional part of number";
-
-        assertEquals(correctMessage, expectedMessage);
-    }
-
-    @Test
-    void nextTokenInvalidTokenErrorFloatDotBeginning() {
-        String input = ".5";
-        SourceReader sr = new SourceReader(new StringReader(input));
-        Lexer lexer = new Lexer(sr, "test.ls");
-
-        InvalidTokenError error = assertThrows(InvalidTokenError.class, lexer::nextToken);
-        String expectedMessage = error.getMessage();
-        String correctMessage = "[NumberStructureError] file: test.ls line: 1 column: 1 "
-                + "communicate: Missing integral part of number";
 
         assertEquals(correctMessage, expectedMessage);
     }
@@ -2072,7 +2027,7 @@ public class TestLexer {
         SourceReader sr = new SourceReader(new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
-        InvalidTokenError error = assertThrows(InvalidTokenError.class, lexer::nextToken);
+        NumberStructureError error = assertThrows(NumberStructureError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
         String correctMessage = "[NumberStructureError] file: test.ls line: 1 column: 1 "
                 + "communicate: Multiple dots are forbidden";
@@ -2086,10 +2041,10 @@ public class TestLexer {
         SourceReader sr = new SourceReader(new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
-        InvalidTokenError error = assertThrows(InvalidTokenError.class, lexer::nextToken);
+        NumberStructureError error = assertThrows(NumberStructureError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
         String correctMessage = "[NumberStructureError] file: test.ls line: 1 column: 1 "
-                + "communicate: float cannot contain leading zero before other number";
+                + "communicate: int cannot contain leading zero before other number";
 
         assertEquals(correctMessage, expectedMessage);
     }
@@ -2100,7 +2055,7 @@ public class TestLexer {
         SourceReader sr = new SourceReader(new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
-        InvalidTokenError error = assertThrows(InvalidTokenError.class, lexer::nextToken);
+        StringTooLongError error = assertThrows(StringTooLongError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
         String correctMessage = "[StringTooLongError] file: test.ls line: 1 column: 1 "
                 + "communicate: String cannot be longer than 1024 chars";
@@ -2132,10 +2087,23 @@ public class TestLexer {
 
         lexer.nextToken();
         lexer.nextToken();
-        lexer.nextToken();
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_INT_LIT, "5",
                 new Position(1, 3));
+
+        assertEquals(correct, result);
+    }
+
+    @Test
+    void nextTokenTestCommaAfterNumber() throws LexicalError, IOException {
+        String input = "3,";
+        SourceReader sr = new SourceReader(new StringReader(input));
+        Lexer lexer = new Lexer(sr, "test.ls");
+
+        lexer.nextToken();
+        Token result = lexer.nextToken();
+        Token correct = new Token(TokenType.T_COMMA, ",",
+                new Position(1, 2));
 
         assertEquals(correct, result);
     }

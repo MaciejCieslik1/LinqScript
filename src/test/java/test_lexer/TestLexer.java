@@ -2080,21 +2080,6 @@ public class TestLexer {
     }
 
     @Test
-    void nextTokenTestMultipleTokensInRow() throws IOException, LexicalError {
-        String input = "x=5";
-        SourceReader sr = new SourceReader(new StringReader(input));
-        Lexer lexer = new Lexer(sr, "test.ls");
-
-        lexer.nextToken();
-        lexer.nextToken();
-        Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_INT_LIT, "5",
-                new Position(1, 3));
-
-        assertEquals(correct, result);
-    }
-
-    @Test
     void nextTokenTestCommaAfterNumber() throws LexicalError, IOException {
         String input = "3,";
         SourceReader sr = new SourceReader(new StringReader(input));
@@ -2104,6 +2089,101 @@ public class TestLexer {
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_COMMA, ",",
                 new Position(1, 2));
+
+        assertEquals(correct, result);
+    }
+
+    @Test
+    void nextTokenTestMultipleTokensInRowIdentifierCheck() throws IOException, LexicalError {
+        String input = "x=name;";
+        SourceReader sr = new SourceReader(new StringReader(input));
+        Lexer lexer = new Lexer(sr, "test.ls");
+
+        lexer.nextToken();
+        lexer.nextToken();
+        lexer.nextToken();
+        Token result = lexer.nextToken();
+        Token correct = new Token(TokenType.T_SEMICOLON, ";",
+                new Position(1, 7));
+
+        assertEquals(correct, result);
+    }
+
+    @Test
+    void nextTokenTestMultipleTokensInRowKeywordCheck() throws IOException, LexicalError {
+        String input = "x=if;";
+        SourceReader sr = new SourceReader(new StringReader(input));
+        Lexer lexer = new Lexer(sr, "test.ls");
+
+        lexer.nextToken();
+        lexer.nextToken();
+        lexer.nextToken();
+        Token result = lexer.nextToken();
+        Token correct = new Token(TokenType.T_SEMICOLON, ";",
+                new Position(1, 5));
+
+        assertEquals(correct, result);
+    }
+
+    @Test
+    void nextTokenTestMultipleTokensInRowNumberCheck() throws IOException, LexicalError {
+        String input = "x=5;";
+        SourceReader sr = new SourceReader(new StringReader(input));
+        Lexer lexer = new Lexer(sr, "test.ls");
+
+        lexer.nextToken();
+        lexer.nextToken();
+        lexer.nextToken();
+        Token result = lexer.nextToken();
+        Token correct = new Token(TokenType.T_SEMICOLON, ";",
+                new Position(1, 4));
+
+        assertEquals(correct, result);
+    }
+
+    @Test
+    void nextTokenTestMultipleTokensInRowStringCheck() throws IOException, LexicalError {
+        String input = "x=\"word\";";
+        SourceReader sr = new SourceReader(new StringReader(input));
+        Lexer lexer = new Lexer(sr, "test.ls");
+
+        lexer.nextToken();
+        lexer.nextToken();
+        lexer.nextToken();
+        Token result = lexer.nextToken();
+        Token correct = new Token(TokenType.T_SEMICOLON, ";",
+                new Position(1, 9));
+
+        assertEquals(correct, result);
+    }
+
+    @Test
+    void nextTokenTestMultipleTokensInRowCharCheck() throws IOException, LexicalError {
+        String input = "x='a';";
+        SourceReader sr = new SourceReader(new StringReader(input));
+        Lexer lexer = new Lexer(sr, "test.ls");
+
+        lexer.nextToken();
+        lexer.nextToken();
+        lexer.nextToken();
+        Token result = lexer.nextToken();
+        Token correct = new Token(TokenType.T_SEMICOLON, ";",
+                new Position(1, 6));
+
+        assertEquals(correct, result);
+    }
+
+    @Test
+    void nextTokenTestMultipleTokensInRowSymbolCheck() throws IOException, LexicalError {
+        String input = "x=5";
+        SourceReader sr = new SourceReader(new StringReader(input));
+        Lexer lexer = new Lexer(sr, "test.ls");
+
+        lexer.nextToken();
+        lexer.nextToken();
+        Token result = lexer.nextToken();
+        Token correct = new Token(TokenType.T_INT_LIT, "5",
+                new Position(1, 3));
 
         assertEquals(correct, result);
     }

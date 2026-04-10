@@ -15,13 +15,34 @@ public class Lexer {
     private SourceChar lastChar = null;
 
     public Token nextToken() throws IOException, LexicalError {
-        SourceChar currentChar = getFirstChar();
+        return recognizeToken(getFirstChar());
+    }
 
+    private SourceChar getFirstChar() throws IOException {
+        SourceChar currentChar = readChar();
+
+        while (Character.isWhitespace(currentChar.value())) {
+            currentChar = readChar();
+        }
+
+        return currentChar;
+    }
+
+    private SourceChar readChar() throws IOException {
+        if (lastChar != null) {
+            SourceChar currentChar = lastChar;
+            lastChar = null;
+            return currentChar;
+        }
+        return sourceReader.nextChar();
+    }
+
+    private Token recognizeToken(SourceChar currentChar) throws IOException, LexicalError {
         int charValue = currentChar.value();
         Position position = currentChar.position();
 
         if (charValue == -1) {
-            return new Token(TokenType.T_EOF, -1, currentChar.position());
+            return new Token(TokenType.T_EOF, -1, position);
         }
         else if (Character.isLetter(charValue) || charValue == '_') {
             return buildIdentifierOrKeyword(charValue, position);
@@ -40,108 +61,84 @@ public class Lexer {
         }
     }
 
-    private SourceChar getFirstChar() throws IOException {
-        SourceChar currentChar = readChar();
+    private Token buildIdentifierOrKeyword(int charValue, Position position) throws IOException,
+            LexicalError {
+        String label = concatIdentifierChars(charValue);
+        checkIdentifierLength(label, position);
 
-        while (Character.isWhitespace(currentChar.value())) {
-            currentChar = readChar();
-        }
+        TokenType keywordType = KeywordsConfig.KEYWORDS.get(label);
 
-        return currentChar;
+        return new Token(keywordType == null ? TokenType.T_IDENTIFIER : keywordType, label, position);
     }
 
-    private  SourceChar readChar() throws IOException {
-        if (lastChar != null) {
-            SourceChar currentChar = lastChar;
-            lastChar = null;
-            return currentChar;
-        }
-        return sourceReader.nextChar();
-    }
-
-    private Token buildIdentifierOrKeyword(int charValue, Position position) throws IOException, IdentifierTooLongError {
+    private String concatIdentifierChars(int charValue) throws IOException {
         StringBuilder label = new StringBuilder();
 
-        while(Character.isLetter(charValue) || Character.isDigit(charValue) || charValue == '_') {
+        while(isValidIdentifierChar(charValue)) {
             label.append((char) charValue);
             lastChar = sourceReader.nextChar();
             charValue = lastChar.value();
         }
 
-        String labelValue = label.toString();
+        return label.toString();
+    }
 
-        if (labelValue.length() > 128) {
+    private boolean isValidIdentifierChar(int charValue) {
+        return Character.isLetter(charValue) || Character.isDigit(charValue) || charValue == '_';
+    }
+
+    private void checkIdentifierLength(String label, Position position) throws LexicalError {
+        if (label.length() > 128) {
             throw new IdentifierTooLongError(filename, position.line(), position.column(),
                     "Identifier cannot be longer than 128 chars");
         }
-
-        TokenType keywordType = KeywordsConfig.KEYWORDS.get(labelValue);
-
-        return new Token(keywordType == null ? TokenType.T_IDENTIFIER : keywordType,
-                labelValue, position);
     }
 
-    private Token buildNumber(int charValue, Position position) throws IOException,
-            NumberStructureError, NumberOverflowError {
+    private Token buildNumber(int charValue, Position position) throws IOException, LexicalError {
         if (charValue == '0') {
             return buildLeadingZeroNumber(position);
         }
+        return buildNotLeadingZeroNumber(charValue, position);
+    }
 
-        StringBuilder label = new StringBuilder();
+    private Token buildLeadingZeroNumber(Position position) throws IOException, LexicalError {
+        String label = "0";
+        String numberType = "int";
 
-        while (Character.isDigit(charValue)) {
-            label.append((char) charValue);
-            lastChar = sourceReader.nextChar();
-            charValue = lastChar.value();
-        }
+        lastChar = sourceReader.nextChar();
+        int charValue =  lastChar.value();
 
         if (charValue == '.') {
             return buildFloat(label, position);
         }
-        else if (Character.isLetter(charValue)) {
-            throw new NumberStructureError(filename, position.line(), position.column(),
-                    "Number cannot contain letters");
-        }
 
-        try {
-            String labelValue = label.toString();
-            Integer.parseInt(labelValue);
-            return new Token(TokenType.T_INT_LIT, labelValue, position);
-        }
-        catch (Exception e) {
-            throw new NumberOverflowError(filename, position.line(), position.column(),
-                "int overflow, value of the number is too big");
-        }
+        checkIfNumberHasZeroBeforeOtherNumber(charValue, position, numberType);
+        checkIfLastCharIsLetter(charValue, position);
+
+        return new Token(TokenType.T_INT_LIT, label, position);
     }
 
-    private Token buildLeadingZeroNumber(Position position) throws IOException, NumberStructureError, NumberOverflowError {
-        StringBuilder label = new StringBuilder();
-        label.append(0);
-
+    private Token buildFloat(String integralPart, Position position) throws IOException, LexicalError {
+        StringBuilder label = new StringBuilder(integralPart + ".");
         lastChar = sourceReader.nextChar();
         int charValue = lastChar.value();
 
-        if (charValue == '.') {
-            return buildFloat(label, position);
-        }
-        if (Character.isDigit(charValue)) {
-            throw new NumberStructureError(filename, position.line(), position.column(),
-    "int cannot contain leading zero before other number");
-        }
+        checkIfFractionalPartExists(charValue, position);
 
-        return new Token(TokenType.T_INT_LIT, "0", position);
+        label.append(concatDigits(charValue));
+
+        return validateFloat(label.toString(), position);
     }
 
-    private Token buildFloat(StringBuilder label, Position position) throws IOException,
-            NumberStructureError, NumberOverflowError {
-        label.append('.');
-        lastChar = sourceReader.nextChar();
-        int charValue = lastChar.value();
-
+    private void checkIfFractionalPartExists(int charValue, Position position) throws LexicalError {
         if (!(Character.isDigit(charValue))) {
             throw new NumberStructureError(filename, position.line(), position.column(),
-                "Missing fractional part of number");
+                    "Missing fractional part of number");
         }
+    }
+
+    private String concatDigits(int charValue) throws IOException {
+        StringBuilder label = new StringBuilder();
 
         while (Character.isDigit(charValue)) {
             label.append((char) charValue);
@@ -149,19 +146,73 @@ public class Lexer {
             charValue = lastChar.value();
         }
 
+        return label.toString();
+    }
+
+    private Token validateFloat(String label, Position position) throws LexicalError {
+        checkIfMultipleDots(lastChar.value(), position);
+
+        return convertToFloat(label, position);
+    }
+
+    private void checkIfMultipleDots(int charValue, Position position) throws LexicalError {
         if (charValue == '.') {
             throw new NumberStructureError(filename, position.line(), position.column(),
                     "Multiple dots are forbidden");
         }
+    }
 
+    private Token convertToFloat(String label, Position position) throws LexicalError {
         try {
-            String labelValue = label.toString();
-            Float.parseFloat(labelValue);
-            return new Token(TokenType.T_FLOAT_LIT, labelValue, position);
+            Float.parseFloat(label);
+            return new Token(TokenType.T_FLOAT_LIT, label, position);
         }
         catch (Exception e) {
             throw new NumberOverflowError(filename, position.line(), position.column(),
                     "float overflow, value of the number is too big");
+        }
+    }
+
+    private void checkIfNumberHasZeroBeforeOtherNumber(int charValue, Position position, String type) throws
+            LexicalError {
+        if (Character.isDigit(charValue)) {
+            throw new NumberStructureError(filename, position.line(), position.column(),
+                    type + " cannot contain leading zero before other number");
+        }
+    }
+
+    private void checkIfLastCharIsLetter(int charValue, Position position) throws LexicalError {
+        if (Character.isLetter(charValue)) {
+            throw new NumberStructureError(filename, position.line(), position.column(),
+                    "Number cannot contain letters");
+        }
+    }
+
+    private Token buildNotLeadingZeroNumber(int charValue, Position position) throws IOException,
+            LexicalError {
+        String label = concatDigits(charValue);
+
+        return handleNumberTypes(label, lastChar.value(), position);
+    }
+
+    private Token handleNumberTypes(String label, int charValue, Position position) throws LexicalError,
+            IOException {
+        if (charValue == '.') {
+            return buildFloat(label, position);
+        }
+        checkIfLastCharIsLetter(charValue, position);
+
+        return validateInt(label, position);
+    }
+
+    private Token validateInt(String label, Position position) throws LexicalError {
+        try {
+            Integer.parseInt(label);
+            return new Token(TokenType.T_INT_LIT, label, position);
+        }
+        catch (Exception e) {
+            throw new NumberOverflowError(filename, position.line(), position.column(),
+                    "int overflow, value of the number is too big");
         }
     }
 

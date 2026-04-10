@@ -322,7 +322,7 @@ public class Lexer {
         }
     }
 
-    private Token buildSymbol(int charValue, Position position) throws InvalidTokenError, IOException {
+    private Token buildSymbol(int charValue, Position position) throws IOException, LexicalError {
         String singleMeaningSymbols = "+-*;:,.()[]{}";
         String advancedSymbols = "/=<>!";
 
@@ -343,98 +343,83 @@ public class Lexer {
         return new Token(symbolType, String.valueOf((char) charValue), position);
     }
 
-    private Token buildAdvancedSymbol(int charValue, Position position) throws IOException, InvalidTokenError {
-        int lastValue = charValue;
+    private Token buildAdvancedSymbol(int charValue, Position position) throws IOException, LexicalError {
+        SourceChar currChar = sourceReader.nextChar();
 
+        if (charValue == '/') {
+            return findCommentOrDivisionSymbol(currChar, position);
+        }
+        else if (charValue == '!') {
+            return findNotEqualSymbol(currChar, position);
+        }
+        return findRelationalSymbol(charValue, currChar, position);
+    }
+
+    private Token findCommentOrDivisionSymbol(SourceChar currChar, Position position) throws
+            IOException {
+        int currValue = currChar.value();
+
+        if (currValue == '/') {
+            String label = concatComment(currValue);
+
+            return new Token(TokenType.T_COMMENT, label, position);
+        }
+
+        lastChar = currChar;
+        return new Token(TokenType.T_DIVISION, "/", position);
+    }
+
+    private String concatComment(int currValue) throws IOException {
+        StringBuilder label = new StringBuilder("/");
+
+        while (currValue != '\n') {
+            label.append((char) currValue);
+
+            SourceChar currChar = sourceReader.nextChar();
+            currValue = currChar.value();
+        }
+
+        return label.toString();
+    }
+
+    private Token findNotEqualSymbol(SourceChar currChar, Position position) throws IOException,
+            LexicalError {
+        if (currChar.value() == '=') {
+            setLastChar();
+            return new Token(TokenType.T_NOT_EQUAL, "!=", position);
+        }
+
+        throw new InvalidTokenError(filename, position.line(), position.column(),
+                "Unknown token");
+    }
+
+    private Token findRelationalSymbol(int charValue, SourceChar currChar, Position position) throws
+            IOException {
+        String tokenId = createTokenId(charValue, currChar);
+        TokenType symbolType = SymbolsConfig.SYMBOLS.get(tokenId);
+
+        return new Token(symbolType, tokenId, position);
+    }
+
+    private String createTokenId(int charValue, SourceChar currChar) throws IOException {
+        if (currChar.value() == '=') {
+            setLastChar();
+            return (char) charValue + "=";
+        }
+
+        lastChar = currChar;
+        return String.valueOf((char) charValue);
+    }
+
+    private void setLastChar() throws IOException {
         SourceChar currChar = sourceReader.nextChar();
         int currValue = currChar.value();
 
-        if (lastValue == '/') {
-            if (currValue == '/') {
-                StringBuilder label = new StringBuilder();
-                label.append("/");
-
-                while (currValue != '\n') {
-                    label.append((char) currValue);
-
-                    currChar = sourceReader.nextChar();
-                    currValue = currChar.value();
-                }
-
-                return new Token(TokenType.T_COMMENT, label.toString(), position);
-            }
-            lastChar = currChar;
-            return new Token(TokenType.T_DIVISION, "/", position);
-        }
-        else if (lastValue == '=') {
-            if (currValue == '=') {
-                currChar = sourceReader.nextChar();
-                currValue = currChar.value();
-
-                if (Character.isWhitespace(currValue)) {
-                    lastChar = null;
-                }
-                else {
-                    lastChar = currChar;
-                }
-
-                return new Token(TokenType.T_EQUAL, "==", position);
-            }
-            lastChar = currChar;
-            return new Token(TokenType.T_ASSIGNMENT, "=", position);
-        }
-        else if (lastValue == '<') {
-            if (currValue == '=') {
-                currChar = sourceReader.nextChar();
-                currValue = currChar.value();
-
-                if (Character.isWhitespace(currValue)) {
-                    lastChar = null;
-                }
-                else {
-                    lastChar = currChar;
-                }
-
-                return new Token(TokenType.T_LESS_EQUAL, "<=", position);
-            }
-            lastChar = currChar;
-            return new Token(TokenType.T_LESS, "<", position);
-        }
-
-        else if (lastValue == '>') {
-            if (currValue == '=') {
-                currChar = sourceReader.nextChar();
-                currValue = currChar.value();
-
-                if (Character.isWhitespace(currValue)) {
-                    lastChar = null;
-                }
-                else {
-                    lastChar = currChar;
-                }
-
-                return new Token(TokenType.T_GREATER_EQUAL, ">=", position);
-            }
-            lastChar = currChar;
-            return new Token(TokenType.T_GREATER, ">", position);
+        if (Character.isWhitespace(currValue)) {
+            lastChar = null;
         }
         else {
-            if (currValue == '=') {
-                currChar = sourceReader.nextChar();
-                currValue = currChar.value();
-
-                if (Character.isWhitespace(currValue)) {
-                    lastChar = null;
-                }
-                else {
-                    lastChar = currChar;
-                }
-
-                return new Token(TokenType.T_NOT_EQUAL, "!=", position);
-            }
-
-            throw new InvalidTokenError(filename, position.line(), position.column(),
-                    "Unknown token");
+            lastChar = currChar;
         }
     }
 }

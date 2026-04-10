@@ -216,9 +216,7 @@ public class Lexer {
         }
     }
 
-    private Token buildString(Position position) throws IOException, StringTooLongError, UnterminatedElementError {
-        StringBuilder label = new StringBuilder();
-
+    private Token buildString(Position position) throws IOException, LexicalError {
         lastChar = sourceReader.nextChar();
         int charValue = lastChar.value();
 
@@ -226,48 +224,62 @@ public class Lexer {
             return new Token(TokenType.T_STRING_LIT, "", position);
         }
 
+        String label = concatString(charValue, position);
+
+        checkStringLength(label, position);
+
+        return new Token(TokenType.T_STRING_LIT, label, position);
+    }
+
+    private String concatString(int charValue, Position position) throws LexicalError, IOException {
+        StringBuilder label = new StringBuilder();
+
         while(charValue != '"') {
-            if (charValue == -1) {
-                throw new UnterminatedElementError(filename, position.line(), position.column(),
-                        "Missing \" symbol as String ending");
-            }
-            else if (charValue == '\\') {
-                lastChar = sourceReader.nextChar();
-                charValue = lastChar.value();
-                if (charValue == -1) {
-                    throw new UnterminatedElementError(filename, position.line(), position.column(),
-                            "Missing \" symbol as String ending");
-                }
-                else if (charValue == '"') {
-                    label.append('"');
-                }
-                else if (charValue == '\\') {
-                    label.append('\\');
-                }
-                else if (charValue == 'n') {
-                    label.append('\n');
-                }
-                else if (charValue == 't') {
-                    label.append('\t');
-                }
-                else {
-                    label.append((char) charValue);
-                }
-            }
-            else {
-                label.append((char) charValue);
-            }
+            checkIfEndOfFile(charValue, position);
+
+            char extractedChar = handleBackslashInString(charValue, position);
+            label.append(extractedChar);
+
             lastChar = sourceReader.nextChar();
             charValue = lastChar.value();
         }
+        return label.toString();
+    }
 
-        String labelValue = label.toString();
-        if (labelValue.length() > 1024) {
+    private void checkIfEndOfFile(int charValue, Position position) throws LexicalError {
+        if (charValue == -1) {
+            throw new UnterminatedElementError(filename, position.line(), position.column(),
+                    "Missing \" symbol as String ending");
+        }
+    }
+
+    private char handleBackslashInString(int charValue, Position position) throws IOException, LexicalError {
+        if (charValue == '\\') {
+            lastChar = sourceReader.nextChar();
+            charValue = lastChar.value();
+
+            checkIfEndOfFile(charValue, position);
+
+            charValue = findCharValueToAdd(charValue);
+        }
+        return (char) charValue;
+    }
+
+    private int findCharValueToAdd(int charValue) throws LexicalError {
+        if (charValue == 'n') {
+            return '\n';
+        }
+        else if (charValue == 't') {
+            return '\t';
+        }
+        return charValue;
+    }
+
+    private void checkStringLength(String label, Position position) throws LexicalError {
+        if (label.length() > 1024) {
             throw new StringTooLongError(filename, position.line(), position.column(),
                     "String cannot be longer than 1024 chars");
         }
-
-        return new Token(TokenType.T_STRING_LIT, labelValue, position);
     }
 
     private Token buildChar(Position position) throws IOException, UnterminatedElementError, InvalidLiteralError {

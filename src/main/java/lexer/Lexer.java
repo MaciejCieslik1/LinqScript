@@ -265,7 +265,7 @@ public class Lexer {
         return (char) charValue;
     }
 
-    private int findCharValueToAdd(int charValue) throws LexicalError {
+    private int findCharValueToAdd(int charValue) {
         if (charValue == 'n') {
             return '\n';
         }
@@ -282,29 +282,44 @@ public class Lexer {
         }
     }
 
-    private Token buildChar(Position position) throws IOException, UnterminatedElementError, InvalidLiteralError {
+    private Token buildChar(Position position) throws IOException, LexicalError {
         lastChar = sourceReader.nextChar();
-        char label = (char) lastChar.value();
+        int lastCharValue = lastChar.value();
 
         lastChar = sourceReader.nextChar();
         int charValue = lastChar.value();
+
+        char label = extractChar(lastCharValue, charValue, position);
+
+        return new Token(TokenType.T_CHAR_LIT, String.valueOf(label), position);
+    }
+
+    private char extractChar(int lastCharValue, int charValue, Position position) throws LexicalError {
         if (charValue == '\'') {
-            return new Token(TokenType.T_CHAR_LIT, String.valueOf(label), position);
+            return (char) lastCharValue;
         }
         else if (Character.isWhitespace(charValue)) {
-            if (label == '\'') {
-                return new Token(TokenType.T_CHAR_LIT, "", position);
-            }
+            checkIfCharNotBackslash(lastCharValue, position);
+            return '\0';
+        }
+        checkIfCharNotClosed(charValue, position);
+
+        throw new InvalidLiteralError(filename, position.line(), position.column(),
+                "char must have exactly one symbol");
+    }
+
+    private void checkIfCharNotBackslash(int charValue, Position position) throws LexicalError {
+        if (charValue != '\'') {
             throw new UnterminatedElementError(filename, position.line(), position.column(),
                     "Missing ' symbol as char ending");
         }
+    }
+
+    private void checkIfCharNotClosed(int charValue, Position position) throws LexicalError {
         if (Character.isWhitespace(charValue) || charValue == -1) {
             throw new UnterminatedElementError(filename, position.line(), position.column(),
                     "Missing ' symbol as char ending");
         }
-
-        throw new InvalidLiteralError(filename, position.line(), position.column(),
-                "char must have exactly one symbol");
     }
 
     private Token buildSymbol(int charValue, Position position) throws InvalidTokenError, IOException {

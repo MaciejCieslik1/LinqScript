@@ -98,6 +98,10 @@ public class Lexer {
         if (charValue == '.') {
             return buildFloat(label, position);
         }
+        else if (Character.isLetter(charValue)) {
+            throw new NumberStructureError(filename, position.line(), position.column(),
+                    "Number cannot contain letters");
+        }
 
         try {
             String labelValue = label.toString();
@@ -133,6 +137,11 @@ public class Lexer {
         label.append('.');
         lastChar = sourceReader.nextChar();
         int charValue = lastChar.value();
+
+        if (!(Character.isDigit(charValue))) {
+            throw new NumberStructureError(filename, position.line(), position.column(),
+                "Missing fractional part of number");
+        }
 
         while (Character.isDigit(charValue)) {
             label.append((char) charValue);
@@ -215,16 +224,22 @@ public class Lexer {
         char label = (char) lastChar.value();
 
         lastChar = sourceReader.nextChar();
-        if (lastChar.value() == '\'') {
+        int charValue = lastChar.value();
+        if (charValue == '\'') {
             return new Token(TokenType.T_CHAR_LIT, String.valueOf(label), position);
         }
-        else if (Character.isWhitespace(lastChar.value())) {
+        else if (Character.isWhitespace(charValue)) {
             if (label == '\'') {
                 return new Token(TokenType.T_CHAR_LIT, "", position);
             }
             throw new UnterminatedElementError(filename, position.line(), position.column(),
                     "Missing ' symbol as char ending");
         }
+        if (Character.isWhitespace(charValue) || charValue == -1) {
+            throw new UnterminatedElementError(filename, position.line(), position.column(),
+                    "Missing ' symbol as char ending");
+        }
+
         throw new InvalidLiteralError(filename, position.line(), position.column(),
                 "char must have exactly one symbol");
     }

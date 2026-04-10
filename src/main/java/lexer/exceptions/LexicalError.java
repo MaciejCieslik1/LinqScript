@@ -15,6 +15,6 @@ public abstract class LexicalError extends Exception {
 
     @Override
     public String getMessage() {
-        return filename + " line: " + line + " column: " + column + " communicate: " + communicate;
+        return "file: " + filename + " line: " + line + " column: " + column + " communicate: " + communicate;
     }
 }

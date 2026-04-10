@@ -7,7 +7,7 @@ public class NumberOverflowError extends LexicalError {
 
     @Override
     public String getMessage() {
-        String errorCategory = "InvalidTokenError";
+        String errorCategory = "NumberOverflowError";
         return "[" + errorCategory + "] " + super.getMessage();
     }
 }

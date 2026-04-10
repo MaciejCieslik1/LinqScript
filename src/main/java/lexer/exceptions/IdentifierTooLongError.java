@@ -7,7 +7,7 @@ public class IdentifierTooLongError extends LexicalError {
 
     @Override
     public String getMessage() {
-        String errorCategory = "InvalidTokenError";
+        String errorCategory = "IdentifierTooLongError";
         return "[" + errorCategory + "] " + super.getMessage();
     }
 }

@@ -7,7 +7,7 @@ public class StringTooLongError extends LexicalError {
 
     @Override
     public String getMessage() {
-        String errorCategory = "InvalidLiteralError";
+        String errorCategory = "StringTooLongError";
         return "[" + errorCategory + "] " + super.getMessage();
     }
 }

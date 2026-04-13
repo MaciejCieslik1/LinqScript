@@ -1929,10 +1929,10 @@ public class TestLexer {
         SourceReader sr = new SourceReader(new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
-        InvalidTokenError error = assertThrows(InvalidTokenError.class, lexer::nextToken);
+        InvalidLiteralError error = assertThrows(InvalidLiteralError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
-        String correctMessage = "[InvalidTokenError] file: test.ls line: 1 column: 1 "
-                + "communicate: Unknown symbol";
+        String correctMessage = "[InvalidLiteralError] file: test.ls line: 1 column: 1 "
+                + "communicate: Invalid symbol";
 
         assertEquals(correctMessage, expectedMessage);
     }

@@ -11,26 +11,28 @@ import source_reader.SourceChar;
 import source_reader.SourceReader;
 
 import java.io.IOException;
-import java.util.function.Predicate;
+import java.util.Optional;
 
 public class SymbolHandler extends TypeHandler {
     public SymbolHandler(String filename, LexerGuard guard, SourceReader sourceReader) {
         super(filename, guard, sourceReader);
     }
 
-    public Token build(int charValue, Position position) throws LexicalError, IOException {
+    public Optional<Token> tryBuild(SourceChar currentSourceChar) throws LexicalError, IOException {
+        int charValue = currentSourceChar.value();
+        Position position = currentSourceChar.position();
+
         String singleMeaningSymbols = "+-*;:,.()[]{}";
         String advancedSymbols = "/=<>!";
 
         if (singleMeaningSymbols.contains(String.valueOf((char) charValue))) {
-            return buildSingleSymbol(charValue, position);
+            return Optional.of(buildSingleSymbol(charValue, position));
         }
         else if (advancedSymbols.contains(String.valueOf((char) charValue))) {
-            return buildAdvancedSymbol(charValue, position);
+            return Optional.of(buildAdvancedSymbol(charValue, position));
         }
 
-        throw new InvalidTokenError(filename, position.line(), position.column(),
-                "Unknown symbol");
+        return Optional.empty();
     }
 
     private Token buildSingleSymbol(int charValue, Position position) {

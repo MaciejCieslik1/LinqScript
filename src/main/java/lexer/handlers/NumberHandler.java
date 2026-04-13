@@ -6,20 +6,28 @@ import lexer.TokenType;
 import lexer.exceptions.LexicalError;
 import lexer.exceptions.NumberOverflowError;
 import source_reader.Position;
+import source_reader.SourceChar;
 import source_reader.SourceReader;
 
 import java.io.IOException;
+import java.util.Optional;
 
 public class NumberHandler extends TypeHandler{
     public NumberHandler(String filename, LexerGuard guard, SourceReader sourceReader) {
         super(filename, guard, sourceReader);
     }
 
-    public Token build(int charValue, Position position) throws IOException, LexicalError {
-        if (charValue == '0') {
-            return buildLeadingZeroNumber(position);
+    public Optional<Token> tryBuild(SourceChar currentSourceChar) throws IOException, LexicalError {
+        int charValue = currentSourceChar.value();
+        Position position = currentSourceChar.position();
+
+        if (!Character.isDigit(charValue)) {
+            return Optional.empty();
         }
-        return buildNotLeadingZeroNumber(charValue, position);
+        else if (charValue == '0') {
+            return Optional.of(buildLeadingZeroNumber(position));
+        }
+        return Optional.of(buildNotLeadingZeroNumber(charValue, position));
     }
 
     private Token buildLeadingZeroNumber(Position position) throws IOException, LexicalError {
@@ -46,13 +54,26 @@ public class NumberHandler extends TypeHandler{
 
         guard.checkIfFractionalPartExists(charValue, position);
 
-        label.append(super.concat(charValue, this::isValidDigitConcatCheck));
+        label.append(concat(charValue));
 
         return validateFloat(label.toString(), position);
     }
 
-    private boolean isValidDigitConcatCheck(int charValue) {
-        return Character.isDigit(charValue);
+    private String concat(int charValue) throws IOException {
+        StringBuilder label = new StringBuilder();
+
+        label.append((char) charValue);
+        lastChar = sourceReader.nextChar();
+        charValue = lastChar.value();
+
+        while(Character.isDigit(charValue)) {
+
+            label.append((char) charValue);
+            lastChar = sourceReader.nextChar();
+            charValue = lastChar.value();
+        }
+
+        return label.toString();
     }
 
     private Token validateFloat(String label, Position position) throws LexicalError {
@@ -74,7 +95,7 @@ public class NumberHandler extends TypeHandler{
 
     private Token buildNotLeadingZeroNumber(int charValue, Position position) throws IOException,
             LexicalError {
-        String label = super.concat(charValue, this::isValidDigitConcatCheck);
+        String label = concat(charValue);
 
         return handleNumberTypes(label, lastChar.value(), position);
     }

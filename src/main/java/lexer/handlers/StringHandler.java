@@ -5,28 +5,33 @@ import lexer.Token;
 import lexer.TokenType;
 import lexer.exceptions.LexicalError;
 import source_reader.Position;
+import source_reader.SourceChar;
 import source_reader.SourceReader;
 
 import java.io.IOException;
+import java.util.Optional;
 
 public class StringHandler extends TypeHandler {
     public StringHandler(String filename, LexerGuard guard, SourceReader sourceReader) {
         super(filename, guard, sourceReader);
     }
 
-    public Token build(int charValue, Position position) throws IOException, LexicalError {
+    public Optional<Token> tryBuild(SourceChar currentSourceChar) throws IOException, LexicalError {
+        int charValue = currentSourceChar.value();
+        Position position = currentSourceChar.position();
+
+        if (charValue != '"') {
+            return Optional.empty();
+        }
+
         lastChar = sourceReader.nextChar();
         charValue = lastChar.value();
-
-        if (charValue == '"') {
-            return new Token(TokenType.T_STRING_LIT, "", position);
-        }
 
         String label = concatString(charValue, position);
 
         guard.checkStringLength(label, position);
 
-        return new Token(TokenType.T_STRING_LIT, label, position);
+        return Optional.of(new Token(TokenType.T_STRING_LIT, label, position));
     }
 
     private String concatString(int charValue, Position position) throws LexicalError, IOException {
@@ -41,6 +46,8 @@ public class StringHandler extends TypeHandler {
             lastChar = sourceReader.nextChar();
             charValue = lastChar.value();
         }
+
+        lastChar = sourceReader.nextChar();
         return label.toString();
     }
 

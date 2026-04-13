@@ -7,27 +7,27 @@ import source_reader.SourceChar;
 import source_reader.SourceReader;
 
 import java.io.IOException;
+import java.util.List;
+import java.util.Optional;
 
 public class Lexer {
     private final SourceReader sourceReader;
+    private final String filename;
     private SourceChar lastChar;
 
-    private final IdentifierHandler identifierHandler;
-    private final NumberHandler numberHandler;
-    private final StringHandler stringHandler;
-    private final CharHandler charHandler;
-    private final SymbolHandler symbolHandler;
+    private final List<TypeHandler> handlers;
 
     public Lexer(SourceReader sourceReader, String filename) {
         this.sourceReader = sourceReader;
+        this.filename = filename;
         this.lastChar = null;
         LexerGuard guard = new LexerGuard(filename);
 
-        this.identifierHandler = new IdentifierHandler(filename, guard, sourceReader);
-        this.numberHandler = new NumberHandler(filename, guard, sourceReader);
-        this.stringHandler = new StringHandler(filename, guard, sourceReader);
-        this.charHandler = new CharHandler(filename, guard, sourceReader);
-        this.symbolHandler = new SymbolHandler(filename, guard, sourceReader);
+        this.handlers = List.of(new IdentifierHandler(filename, guard, sourceReader),
+                                new NumberHandler(filename, guard, sourceReader),
+                                new StringHandler(filename, guard, sourceReader),
+                                new CharHandler(filename, guard, sourceReader),
+                                new SymbolHandler(filename, guard, sourceReader));
     }
 
     public Token nextToken() throws IOException, LexicalError {
@@ -60,26 +60,16 @@ public class Lexer {
         if (charValue == -1) {
             return new Token(TokenType.T_EOF, -1, position);
         }
-        else if (Character.isLetter(charValue) || charValue == '_') {
-            Token token = identifierHandler.build(charValue, position);
-            lastChar = identifierHandler.getLastChar();
-            return token;
+
+        for (TypeHandler handler : handlers) {
+            Optional<Token> tokenOpt = handler.tryBuild(currentChar);
+            if (tokenOpt.isPresent()) {
+                lastChar = handler.getLastChar();
+                return tokenOpt.get();
+            }
         }
-        else if (Character.isDigit(charValue)) {
-            Token token = numberHandler.build(charValue, position);
-            lastChar = numberHandler.getLastChar();
-            return token;
-        }
-        else if (charValue == '"') {
-            return stringHandler.build(charValue, position);
-        }
-        else if (charValue == '\'') {
-            return charHandler.build(charValue, position);
-        }
-        else {
-            Token token = symbolHandler.build(charValue, position);
-            lastChar = symbolHandler.getLastChar();
-            return token;
-        }
+
+        throw new InvalidLiteralError(filename, position.line(), position.column(),
+                "Invalid symbol");
     }
 }

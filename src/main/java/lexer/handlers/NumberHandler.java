@@ -31,7 +31,6 @@ public class NumberHandler extends TypeHandler{
 
     private Token buildLeadingZeroNumber(Position position) throws IOException, LexicalError {
         int integralPart = 0;
-        String numberType = "int";
 
         lastChar = sourceReader.nextChar();
         int charValue =  lastChar.value();
@@ -41,7 +40,7 @@ public class NumberHandler extends TypeHandler{
             return new Token(TokenType.T_FLOAT_LIT, number, position);
         }
 
-        guard.checkIfNumberHasZeroBeforeOtherNumber(charValue, position, numberType);
+        guard.checkIfNumberHasZeroBeforeOtherNumber(charValue, position, "int");
         guard.checkIfLastCharIsLetter(charValue, position);
 
         return new Token(TokenType.T_INT_LIT, integralPart, position);

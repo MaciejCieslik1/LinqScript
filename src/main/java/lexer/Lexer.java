@@ -69,7 +69,6 @@ public class Lexer {
             }
         }
 
-        throw new InvalidLiteralError(filename, position.line(), position.column(),
-                "Invalid symbol");
+        throw new InvalidLiteralError(filename, position, "Invalid symbol");
     }
 }

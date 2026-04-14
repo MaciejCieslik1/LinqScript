@@ -22,13 +22,13 @@ public class SymbolHandler extends TypeHandler {
         int charValue = currentSourceChar.value();
         Position position = currentSourceChar.position();
 
-        String singleMeaningSymbols = "+-*;:,.()[]{}";
-        String advancedSymbols = "/=<>!";
+        final String SINGLE_MEANING_SYMBOLS = "+-*;:,.()[]{}";
+        final String ADVANCED_MEANING_SYMBOLS = "/=<>!";
 
-        if (singleMeaningSymbols.contains(String.valueOf((char) charValue))) {
+        if (SINGLE_MEANING_SYMBOLS.contains(String.valueOf((char) charValue))) {
             return Optional.of(buildSingleSymbol(charValue, position));
         }
-        else if (advancedSymbols.contains(String.valueOf((char) charValue))) {
+        else if (ADVANCED_MEANING_SYMBOLS.contains(String.valueOf((char) charValue))) {
             return Optional.of(buildAdvancedSymbol(charValue, position));
         }
 
@@ -86,8 +86,8 @@ public class SymbolHandler extends TypeHandler {
             return new Token(TokenType.T_NOT_EQUAL, "!=", position);
         }
 
-        throw new InvalidTokenError(filename, position.line(), position.column(),
-                "Unknown token");
+        throw new InvalidTokenError(filename, position, "Unknown token. Found: " +
+                currChar.value());
     }
 
     private Token findRelationalSymbol(int charValue, SourceChar currChar, Position position) throws

@@ -49,6 +49,6 @@ public class CharHandler extends TypeHandler {
         guard.checkIfCharNotClosed(charValue, position);
 
         throw new InvalidLiteralError(filename, position,
-                "char must have exactly one symbol. Found: " + (char) lastCharValue);
+                "char must have exactly one symbol. Found: '" + (char) charValue + "'");
     }
 }

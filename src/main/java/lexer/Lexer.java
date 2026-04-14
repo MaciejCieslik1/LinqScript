@@ -69,6 +69,7 @@ public class Lexer {
             }
         }
 
-        throw new InvalidLiteralError(filename, position, "Invalid symbol");
+        throw new InvalidLiteralError(filename, position, "Invalid symbol. Found: '" +
+                (char) charValue + "'");
     }
 }

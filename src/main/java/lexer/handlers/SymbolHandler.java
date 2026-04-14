@@ -86,8 +86,8 @@ public class SymbolHandler extends TypeHandler {
             return new Token(TokenType.T_NOT_EQUAL, "!=", position);
         }
 
-        throw new InvalidTokenError(filename, position, "Unknown token. Found: " +
-                currChar.value());
+        throw new InvalidTokenError(filename, position, "Unknown token. Found: '" +
+                currChar.value() + "'");
     }
 
     private Token findRelationalSymbol(int charValue, SourceChar currChar, Position position) throws

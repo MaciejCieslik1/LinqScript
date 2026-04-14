@@ -4,7 +4,6 @@ import lexer.LexerGuard;
 import lexer.Token;
 import lexer.TokenType;
 import lexer.exceptions.LexicalError;
-import lexer.exceptions.NumberOverflowError;
 import source_reader.Position;
 import source_reader.SourceChar;
 import source_reader.SourceReader;
@@ -31,93 +30,75 @@ public class NumberHandler extends TypeHandler{
     }
 
     private Token buildLeadingZeroNumber(Position position) throws IOException, LexicalError {
-        String label = "0";
+        int integralPart = 0;
         String numberType = "int";
 
         lastChar = sourceReader.nextChar();
         int charValue =  lastChar.value();
 
         if (charValue == '.') {
-            return buildFloat(label, position);
+            float number = buildFractionalPart(integralPart, position);
+            return new Token(TokenType.T_FLOAT_LIT, number, position);
         }
 
         guard.checkIfNumberHasZeroBeforeOtherNumber(charValue, position, numberType);
         guard.checkIfLastCharIsLetter(charValue, position);
 
-        return new Token(TokenType.T_INT_LIT, label, position);
+        return new Token(TokenType.T_INT_LIT, integralPart, position);
     }
 
-    private Token buildFloat(String integralPart, Position position) throws IOException, LexicalError {
-        StringBuilder label = new StringBuilder(integralPart + ".");
+    private float buildFractionalPart(int integralPart, Position position) throws IOException, LexicalError {
+        double value = integralPart;
+        double divisor = 10.0;
+
         lastChar = sourceReader.nextChar();
         int charValue = lastChar.value();
 
         guard.checkIfFractionalPartExists(charValue, position);
 
-        label.append(concat(charValue));
-
-        return validateFloat(label.toString(), position);
-    }
-
-    private String concat(int charValue) throws IOException {
-        StringBuilder label = new StringBuilder();
-
-        label.append((char) charValue);
-        lastChar = sourceReader.nextChar();
-        charValue = lastChar.value();
-
         while(Character.isDigit(charValue)) {
+            value +=  Character.getNumericValue(charValue) / divisor;
+            divisor *= 10;
 
-            label.append((char) charValue);
             lastChar = sourceReader.nextChar();
             charValue = lastChar.value();
         }
 
-        return label.toString();
-    }
+        guard.checkIfMultipleDots(charValue, position);
+        guard.checkIfLastCharIsLetter(charValue, position);
+        guard.checkFloatOverflow(value, position);
 
-    private Token validateFloat(String label, Position position) throws LexicalError {
-        guard.checkIfMultipleDots(lastChar.value(), position);
-
-        return convertToFloat(label, position);
-    }
-
-    private Token convertToFloat(String label, Position position) throws LexicalError {
-        try {
-            Float.parseFloat(label);
-            return new Token(TokenType.T_FLOAT_LIT, label, position);
-        }
-        catch (Exception e) {
-            throw new NumberOverflowError(filename, position.line(), position.column(),
-                    "float overflow, value of the number is too big");
-        }
+        return (float) value;
     }
 
     private Token buildNotLeadingZeroNumber(int charValue, Position position) throws IOException,
             LexicalError {
-        String label = concat(charValue);
+        int integralPart = buildIntegralPart(charValue, position);
 
-        return handleNumberTypes(label, lastChar.value(), position);
+        if (lastChar.value() == '.') {
+            float number = buildFractionalPart(integralPart, position);
+            return new Token(TokenType.T_FLOAT_LIT, number, position);
+        }
+
+        return new Token(TokenType.T_INT_LIT, integralPart, position);
     }
 
-    private Token handleNumberTypes(String label, int charValue, Position position) throws LexicalError,
-            IOException {
-        if (charValue == '.') {
-            return buildFloat(label, position);
+    private int buildIntegralPart(int charValue, Position position) throws IOException, LexicalError {
+        long integral = Character.getNumericValue(charValue);
+
+        lastChar = sourceReader.nextChar();
+        charValue = lastChar.value();
+
+        while(Character.isDigit(charValue)) {
+            integral = integral * 10 + Character.getNumericValue(charValue);
+
+            lastChar = sourceReader.nextChar();
+            charValue = lastChar.value();
         }
+
         guard.checkIfLastCharIsLetter(charValue, position);
+        guard.checkIntOverflow(integral, position);
 
-        return validateInt(label, position);
-    }
-
-    private Token validateInt(String label, Position position) throws LexicalError {
-        try {
-            Integer.parseInt(label);
-            return new Token(TokenType.T_INT_LIT, label, position);
-        }
-        catch (Exception e) {
-            throw new NumberOverflowError(filename, position.line(), position.column(),
-                    "int overflow, value of the number is too big");
-        }
+        return (int) integral;
     }
 }

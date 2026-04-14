@@ -35,7 +35,7 @@ public class CharHandler extends TypeHandler {
 
         lastChar = sourceReader.nextChar();
 
-        return Optional.of(new Token(TokenType.T_CHAR_LIT, String.valueOf(label), position));
+        return Optional.of(new Token(TokenType.T_CHAR_LIT, label, position));
     }
 
     private char extractChar(int lastCharValue, int charValue, Position position) throws LexicalError {

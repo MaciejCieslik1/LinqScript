@@ -67,4 +67,18 @@ public record LexerGuard(String filename) {
                     "Missing ' symbol as char ending");
         }
     }
+
+    public void checkIntOverflow(long value, Position position) throws LexicalError {
+        if (value > Integer.MAX_VALUE) {
+            throw new NumberOverflowError(filename, position.line(), position.column(),
+                    "int overflow, value of the number is too big");
+        }
+    }
+
+    public void checkFloatOverflow(double value, Position position) throws LexicalError {
+        if (value > Float.MAX_VALUE) {
+            throw new NumberOverflowError(filename, position.line(), position.column(),
+                    "float overflow, value of the number is too big");
+        }
+    }
 }

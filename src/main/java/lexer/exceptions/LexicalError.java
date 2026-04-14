@@ -1,15 +1,17 @@
 package lexer.exceptions;
 
+import source_reader.Position;
+
 public abstract class LexicalError extends Exception {
     protected final String filename;
     protected final int line;
     protected final int column;
     protected final String communicate;
 
-    public LexicalError(String filename, int line, int column, String communicate) {
+    public LexicalError(String filename, Position position, String communicate) {
         this.filename = filename;
-        this.line = line;
-        this.column = column;
+        this.line = position.line();
+        this.column = position.column();
         this.communicate = communicate;
     }
 

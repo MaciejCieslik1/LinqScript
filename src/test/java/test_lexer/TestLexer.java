@@ -18,7 +18,7 @@ public class TestLexer {
     @Test
     void nextTokenIf() throws IOException, LexicalError {
         String input = "if";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -30,7 +30,7 @@ public class TestLexer {
     @Test
     void nextTokenIfWhitespaces() throws IOException, LexicalError {
         String input = "   if   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -42,7 +42,7 @@ public class TestLexer {
     @Test
     void nextTokenElif() throws IOException, LexicalError {
         String input = "elif";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -54,7 +54,7 @@ public class TestLexer {
     @Test
     void nextTokenElifWhitespaces() throws IOException, LexicalError {
         String input = "   elif   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -66,7 +66,7 @@ public class TestLexer {
     @Test
     void nextTokenElse() throws IOException, LexicalError {
         String input = "else";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -78,7 +78,7 @@ public class TestLexer {
     @Test
     void nextTokenElseWhitespaces() throws IOException, LexicalError {
         String input = "   else   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -90,7 +90,7 @@ public class TestLexer {
     @Test
     void nextTokenWhile() throws IOException, LexicalError {
         String input = "while";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -102,7 +102,7 @@ public class TestLexer {
     @Test
     void nextTokenWhileWhitespaces() throws IOException, LexicalError {
         String input = "   while   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -114,7 +114,7 @@ public class TestLexer {
     @Test
     void nextTokenForEach() throws IOException, LexicalError {
         String input = "forEach";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -126,7 +126,7 @@ public class TestLexer {
     @Test
     void nextTokenForEachWhitespaces() throws IOException, LexicalError {
         String input = "   forEach   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -138,7 +138,7 @@ public class TestLexer {
     @Test
     void nextTokenIn() throws IOException, LexicalError {
         String input = "in";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -150,7 +150,7 @@ public class TestLexer {
     @Test
     void nextTokenInWhitespaces() throws IOException, LexicalError {
         String input = "   in   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -162,7 +162,7 @@ public class TestLexer {
     @Test
     void nextTokenFunction() throws IOException, LexicalError {
         String input = "func";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -174,7 +174,7 @@ public class TestLexer {
     @Test
     void nextTokenFunctionWhitespaces() throws IOException, LexicalError {
         String input = "   func   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -186,7 +186,7 @@ public class TestLexer {
     @Test
     void nextTokenReturn() throws IOException, LexicalError {
         String input = "return";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -198,7 +198,7 @@ public class TestLexer {
     @Test
     void nextTokenReturnWhitespaces() throws IOException, LexicalError {
         String input = "   return   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -210,7 +210,7 @@ public class TestLexer {
     @Test
     void nextTokenTrue() throws IOException, LexicalError {
         String input = "true";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -223,7 +223,7 @@ public class TestLexer {
     @Test
     void nextTokenTrueWhitespaces() throws IOException, LexicalError {
         String input = "   true   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -236,7 +236,7 @@ public class TestLexer {
     @Test
     void nextTokenFalse() throws IOException, LexicalError {
         String input = "false";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -249,7 +249,7 @@ public class TestLexer {
     @Test
     void nextTokenFalseWhitespaces() throws IOException, LexicalError {
         String input = "   false   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -262,7 +262,7 @@ public class TestLexer {
     @Test
     void nextTokenVoid() throws IOException, LexicalError {
         String input = "void";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -274,7 +274,7 @@ public class TestLexer {
     @Test
     void nextTokenVoidWhitespaces() throws IOException, LexicalError {
         String input = "   void   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -286,7 +286,7 @@ public class TestLexer {
     @Test
     void nextTokenInt() throws IOException, LexicalError {
         String input = "int";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -298,7 +298,7 @@ public class TestLexer {
     @Test
     void nextTokenIntWhitespaces() throws IOException, LexicalError {
         String input = "   int   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -310,7 +310,7 @@ public class TestLexer {
     @Test
     void nextTokenFloat() throws IOException, LexicalError {
         String input = "float";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -322,7 +322,7 @@ public class TestLexer {
     @Test
     void nextTokenFloatWhitespaces() throws IOException, LexicalError {
         String input = "   float   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -334,7 +334,7 @@ public class TestLexer {
     @Test
     void nextTokenBool() throws IOException, LexicalError {
         String input = "bool";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -346,7 +346,7 @@ public class TestLexer {
     @Test
     void nextTokenBoolWhitespaces() throws IOException, LexicalError {
         String input = "   bool   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -358,7 +358,7 @@ public class TestLexer {
     @Test
     void nextTokenChar() throws IOException, LexicalError {
         String input = "char";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -370,7 +370,7 @@ public class TestLexer {
     @Test
     void nextTokenCharWhitespaces() throws IOException, LexicalError {
         String input = "   char   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -382,7 +382,7 @@ public class TestLexer {
     @Test
     void nextTokenFuncid() throws IOException, LexicalError {
         String input = "funcid";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -394,7 +394,7 @@ public class TestLexer {
     @Test
     void nextTokenFuncidWhitespaces() throws IOException, LexicalError {
         String input = "   funcid   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -406,7 +406,7 @@ public class TestLexer {
     @Test
     void nextTokenString() throws IOException, LexicalError {
         String input = "String";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -418,7 +418,7 @@ public class TestLexer {
     @Test
     void nextTokenStringWhitespaces() throws IOException, LexicalError {
         String input = "   String   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -430,7 +430,7 @@ public class TestLexer {
     @Test
     void nextTokenTuple() throws IOException, LexicalError {
         String input = "Tuple";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -442,7 +442,7 @@ public class TestLexer {
     @Test
     void nextTokenTupleWhitespaces() throws IOException, LexicalError {
         String input = "   Tuple   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -454,7 +454,7 @@ public class TestLexer {
     @Test
     void nextTokenList() throws IOException, LexicalError {
         String input = "List";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -466,7 +466,7 @@ public class TestLexer {
     @Test
     void nextTokenListWhitespaces() throws IOException, LexicalError {
         String input = "   List   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -478,7 +478,7 @@ public class TestLexer {
     @Test
     void nextTokenDict() throws IOException, LexicalError {
         String input = "Dict";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -490,7 +490,7 @@ public class TestLexer {
     @Test
     void nextTokenDictWhitespaces() throws IOException, LexicalError {
         String input = "   Dict   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -502,7 +502,7 @@ public class TestLexer {
     @Test
     void nextTokenFrom() throws IOException, LexicalError {
         String input = "from";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -514,7 +514,7 @@ public class TestLexer {
     @Test
     void nextTokenFromWhitespaces() throws IOException, LexicalError {
         String input = "   from   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -526,7 +526,7 @@ public class TestLexer {
     @Test
     void nextTokenSelect() throws IOException, LexicalError {
         String input = "select";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -538,7 +538,7 @@ public class TestLexer {
     @Test
     void nextTokenSelectWhitespaces() throws IOException, LexicalError {
         String input = "   select   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -550,7 +550,7 @@ public class TestLexer {
     @Test
     void nextTokenWhere() throws IOException, LexicalError {
         String input = "where";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -562,7 +562,7 @@ public class TestLexer {
     @Test
     void nextTokenWhereWhitespaces() throws IOException, LexicalError {
         String input = "   where   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -574,7 +574,7 @@ public class TestLexer {
     @Test
     void nextTokenOrderBy() throws IOException, LexicalError {
         String input = "orderBy";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -586,7 +586,7 @@ public class TestLexer {
     @Test
     void nextTokenOrderByWhitespaces() throws IOException, LexicalError {
         String input = "   orderBy   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -598,7 +598,7 @@ public class TestLexer {
     @Test
     void nextTokenDesc() throws IOException, LexicalError {
         String input = "desc";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -610,7 +610,7 @@ public class TestLexer {
     @Test
     void nextTokenDescWhitespaces() throws IOException, LexicalError {
         String input = "   desc   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -622,7 +622,7 @@ public class TestLexer {
     @Test
     void nextTokenAsc() throws IOException, LexicalError {
         String input = "asc";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -634,7 +634,7 @@ public class TestLexer {
     @Test
     void nextTokenAscWhitespaces() throws IOException, LexicalError {
         String input = "   asc   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -646,7 +646,7 @@ public class TestLexer {
     @Test
     void nextTokenTake() throws IOException, LexicalError {
         String input = "take";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -658,7 +658,7 @@ public class TestLexer {
     @Test
     void nextTokenTakeWhitespaces() throws IOException, LexicalError {
         String input = "   take   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -670,7 +670,7 @@ public class TestLexer {
     @Test
     void nextTokenCount() throws IOException, LexicalError {
         String input = "count";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -682,7 +682,7 @@ public class TestLexer {
     @Test
     void nextTokenCountWhitespaces() throws IOException, LexicalError {
         String input = "   count   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -694,7 +694,7 @@ public class TestLexer {
     @Test
     void nextTokenSum() throws IOException, LexicalError {
         String input = "sum";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -706,7 +706,7 @@ public class TestLexer {
     @Test
     void nextTokenSumWhitespaces() throws IOException, LexicalError {
         String input = "   sum   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -718,7 +718,7 @@ public class TestLexer {
     @Test
     void nextTokenMax() throws IOException, LexicalError {
         String input = "max";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -730,7 +730,7 @@ public class TestLexer {
     @Test
     void nextTokenMaxWhitespaces() throws IOException, LexicalError {
         String input = "   max   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -742,7 +742,7 @@ public class TestLexer {
     @Test
     void nextTokenMin() throws IOException, LexicalError {
         String input = "min";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -754,7 +754,7 @@ public class TestLexer {
     @Test
     void nextTokenMinWhitespaces() throws IOException, LexicalError {
         String input = "   min   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -766,7 +766,7 @@ public class TestLexer {
     @Test
     void nextTokenPlus() throws IOException, LexicalError {
         String input = "+";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -778,7 +778,7 @@ public class TestLexer {
     @Test
     void nextTokenPlusWhitespaces() throws IOException, LexicalError {
         String input = "   +   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -790,7 +790,7 @@ public class TestLexer {
     @Test
     void nextTokenMinus() throws IOException, LexicalError {
         String input = "-";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -802,7 +802,7 @@ public class TestLexer {
     @Test
     void nextTokenMinusWhitespaces() throws IOException, LexicalError {
         String input = "   -   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -814,7 +814,7 @@ public class TestLexer {
     @Test
     void nextTokenMultiplication() throws IOException, LexicalError {
         String input = "*";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -826,7 +826,7 @@ public class TestLexer {
     @Test
     void nextTokenMultiplicationWhitespaces() throws IOException, LexicalError {
         String input = "   *   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -838,7 +838,7 @@ public class TestLexer {
     @Test
     void nextTokenDivision() throws IOException, LexicalError {
         String input = "/";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -850,7 +850,7 @@ public class TestLexer {
     @Test
     void nextTokenDivisionWhitespaces() throws IOException, LexicalError {
         String input = "   /   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -862,7 +862,7 @@ public class TestLexer {
     @Test
     void nextTokenAssignment() throws IOException, LexicalError {
         String input = "=";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -874,7 +874,7 @@ public class TestLexer {
     @Test
     void nextTokenAssignmentWhitespaces() throws IOException, LexicalError {
         String input = "   =   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -886,7 +886,7 @@ public class TestLexer {
     @Test
     void nextTokenEqual() throws IOException, LexicalError {
         String input = "==";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -898,7 +898,7 @@ public class TestLexer {
     @Test
     void nextTokenEqualWhitespaces() throws IOException, LexicalError {
         String input = "   ==   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -910,7 +910,7 @@ public class TestLexer {
     @Test
     void nextTokenNotEqual() throws IOException, LexicalError {
         String input = "!=";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -922,7 +922,7 @@ public class TestLexer {
     @Test
     void nextTokenNotEqualWhitespaces() throws IOException, LexicalError {
         String input = "   !=   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -934,7 +934,7 @@ public class TestLexer {
     @Test
     void nextTokenLess() throws IOException, LexicalError {
         String input = "<";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -946,7 +946,7 @@ public class TestLexer {
     @Test
     void nextTokenLessWhitespaces() throws IOException, LexicalError {
         String input = "   <   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -958,7 +958,7 @@ public class TestLexer {
     @Test
     void nextTokenGreater() throws IOException, LexicalError {
         String input = ">";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -970,7 +970,7 @@ public class TestLexer {
     @Test
     void nextTokenGreaterWhitespaces() throws IOException, LexicalError {
         String input = "   >   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -982,7 +982,7 @@ public class TestLexer {
     @Test
     void nextTokenLessEqual() throws IOException, LexicalError {
         String input = "<=";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -994,7 +994,7 @@ public class TestLexer {
     @Test
     void nextTokenLessEqualWhitespaces() throws IOException, LexicalError {
         String input = "   <=   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1006,7 +1006,7 @@ public class TestLexer {
     @Test
     void nextTokenGreaterEqual() throws IOException, LexicalError {
         String input = ">=";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1018,7 +1018,7 @@ public class TestLexer {
     @Test
     void nextTokenGreaterEqualWhitespaces() throws IOException, LexicalError {
         String input = "   >=   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1030,7 +1030,7 @@ public class TestLexer {
     @Test
     void nextTokenAnd() throws IOException, LexicalError {
         String input = "and";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1042,7 +1042,7 @@ public class TestLexer {
     @Test
     void nextTokenAndWhitespaces() throws IOException, LexicalError {
         String input = "   and   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1054,7 +1054,7 @@ public class TestLexer {
     @Test
     void nextTokenOr() throws IOException, LexicalError {
         String input = "or";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1066,7 +1066,7 @@ public class TestLexer {
     @Test
     void nextTokenOrWhitespaces() throws IOException, LexicalError {
         String input = "   or   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1078,7 +1078,7 @@ public class TestLexer {
     @Test
     void nextTokenSemicolon() throws IOException, LexicalError {
         String input = ";";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1090,7 +1090,7 @@ public class TestLexer {
     @Test
     void nextTokenSemicolonWhitespaces() throws IOException, LexicalError {
         String input = "   ;   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1102,7 +1102,7 @@ public class TestLexer {
     @Test
     void nextTokenColon() throws IOException, LexicalError {
         String input = ":";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1114,7 +1114,7 @@ public class TestLexer {
     @Test
     void nextTokenColonWhitespaces() throws IOException, LexicalError {
         String input = "   :   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1126,7 +1126,7 @@ public class TestLexer {
     @Test
     void nextTokenComma() throws IOException, LexicalError {
         String input = ",";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1138,7 +1138,7 @@ public class TestLexer {
     @Test
     void nextTokenCommaWhitespaces() throws IOException, LexicalError {
         String input = "   ,   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1150,7 +1150,7 @@ public class TestLexer {
     @Test
     void nextTokenDot() throws IOException, LexicalError {
         String input = ".";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1162,7 +1162,7 @@ public class TestLexer {
     @Test
     void nextTokenDotWhitespaces() throws IOException, LexicalError {
         String input = "   .   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1174,7 +1174,7 @@ public class TestLexer {
     @Test
     void nextTokenLeftBracket() throws IOException, LexicalError {
         String input = "(";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1186,7 +1186,7 @@ public class TestLexer {
     @Test
     void nextTokenLeftBracketWhitespaces() throws IOException, LexicalError {
         String input = "   (   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1198,7 +1198,7 @@ public class TestLexer {
     @Test
     void nextTokenRightBracket() throws IOException, LexicalError {
         String input = ")";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1210,7 +1210,7 @@ public class TestLexer {
     @Test
     void nextTokenRightBracketWhitespaces() throws IOException, LexicalError {
         String input = "   )   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1222,7 +1222,7 @@ public class TestLexer {
     @Test
     void nextTokenLeftSquareBracket() throws IOException, LexicalError {
         String input = "[";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1234,7 +1234,7 @@ public class TestLexer {
     @Test
     void nextTokenLeftSquareBracketWhitespaces() throws IOException, LexicalError {
         String input = "   [   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1246,7 +1246,7 @@ public class TestLexer {
     @Test
     void nextTokenRightSquareBracket() throws IOException, LexicalError {
         String input = "]";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1258,7 +1258,7 @@ public class TestLexer {
     @Test
     void nextTokenRightSquareBracketWhitespaces() throws IOException, LexicalError {
         String input = "   ]   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1270,7 +1270,7 @@ public class TestLexer {
     @Test
     void nextTokenLeftCurlyBracket() throws IOException, LexicalError {
         String input = "{";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1282,7 +1282,7 @@ public class TestLexer {
     @Test
     void nextTokenLeftCurlyBracketWhitespaces() throws IOException, LexicalError {
         String input = "   {   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1294,7 +1294,7 @@ public class TestLexer {
     @Test
     void nextTokenRightCurlyBracket() throws IOException, LexicalError {
         String input = "}";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1306,7 +1306,7 @@ public class TestLexer {
     @Test
     void nextTokenRightCurlyBracketWhitespaces() throws IOException, LexicalError {
         String input = "   }   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1318,7 +1318,7 @@ public class TestLexer {
     @Test
     void nextTokenComment() throws IOException, LexicalError {
         String input = "//\n";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1330,7 +1330,7 @@ public class TestLexer {
     @Test
     void nextTokenCommentWhitespaces() throws IOException, LexicalError {
         String input = "   //   \n";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1342,7 +1342,7 @@ public class TestLexer {
     @Test
     void nextTokenCommentValue() throws IOException, LexicalError {
         String input = "// This is a comment@\n";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1355,7 +1355,7 @@ public class TestLexer {
     @Test
     void nextTokenCommentNewLine() throws IOException, LexicalError {
         String input = "// This is a comment\n int";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1374,7 +1374,7 @@ public class TestLexer {
     @Test
     void nextTokenIntLitSingle() throws IOException, LexicalError {
         String input = "1";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1386,7 +1386,7 @@ public class TestLexer {
     @Test
     void nextTokenIntLitSingleWhitespaces() throws IOException, LexicalError {
         String input = "   1   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1398,7 +1398,7 @@ public class TestLexer {
     @Test
     void nextTokenIntLitMultiple() throws IOException, LexicalError {
         String input = "123";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1410,7 +1410,7 @@ public class TestLexer {
     @Test
     void nextTokenIntMax() throws IOException, LexicalError {
         String input = "2147483647";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1423,7 +1423,7 @@ public class TestLexer {
     @Test
     void nextTokenIntMin() throws IOException, LexicalError {
         String input = "0";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1435,7 +1435,7 @@ public class TestLexer {
     @Test
     void nextTokenFloatLitBasicLeadingZero() throws IOException, LexicalError {
         String input = "0.0";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1452,7 +1452,7 @@ public class TestLexer {
     @Test
     void nextTokenFloatLitBasicLeadingZeroWhitespaces() throws IOException, LexicalError {
         String input = "   0.0   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1469,7 +1469,7 @@ public class TestLexer {
     @Test
     void nextTokenFloatLitBasicLeadingOtherNumber() throws IOException, LexicalError {
         String input = "1.0";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1486,7 +1486,7 @@ public class TestLexer {
     @Test
     void nextTokenFloatLitLeadingOtherNumbers() throws IOException, LexicalError {
         String input = "10.0";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1503,7 +1503,7 @@ public class TestLexer {
     @Test
     void nextTokenFloatLitBackExtensions() throws IOException, LexicalError {
         String input = "1.024";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1520,7 +1520,7 @@ public class TestLexer {
     @Test
     void nextTokenFloatLitBothExtensions() throws IOException, LexicalError {
         String input = "103.024";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1537,7 +1537,7 @@ public class TestLexer {
     @Test
     void nextTokenFloatVerySmall() throws IOException, LexicalError {
         String input = "0.00001";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1554,7 +1554,7 @@ public class TestLexer {
     @Test
     void nextTokenBoolLitTrue() throws IOException, LexicalError {
         String input = "true";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1567,7 +1567,7 @@ public class TestLexer {
     @Test
     void nextTokenBoolLitTrueWhitespaces() throws IOException, LexicalError {
         String input = "   true   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1580,7 +1580,7 @@ public class TestLexer {
     @Test
     void nextTokenBoolLitFalse() throws IOException, LexicalError {
         String input = "false";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1593,7 +1593,7 @@ public class TestLexer {
     @Test
     void nextTokenBoolLitFalseWhitespaces() throws IOException, LexicalError {
         String input = "   false   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1606,7 +1606,7 @@ public class TestLexer {
     @Test
     void nextTokenCharLit() throws IOException, LexicalError {
         String input = "'a'";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1619,7 +1619,7 @@ public class TestLexer {
     @Test
     void nextTokenCharLitWhitespaces() throws IOException, LexicalError {
         String input = "   'a'   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1632,7 +1632,7 @@ public class TestLexer {
     @Test
     void nextTokenCharLitNewLine() throws IOException, LexicalError {
         String input = "'\n'";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1645,7 +1645,7 @@ public class TestLexer {
     @Test
     void nextTokenCharLitTab() throws IOException, LexicalError {
         String input = "'\t'";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1658,7 +1658,7 @@ public class TestLexer {
     @Test
     void nextTokenCharLitSingleQuote() throws IOException, LexicalError {
         String input = "'''";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1671,7 +1671,7 @@ public class TestLexer {
     @Test
     void nextTokenCharLitDoubleQuotes() throws IOException, LexicalError {
         String input = "'\"'";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1684,7 +1684,7 @@ public class TestLexer {
     @Test
     void nextTokenCharLitBackslash() throws IOException, LexicalError {
         String input = "'\\'";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1696,7 +1696,7 @@ public class TestLexer {
     @Test
     void nextTokenStringLitSingleChar() throws IOException, LexicalError {
         String input = "\"a\"";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1708,7 +1708,7 @@ public class TestLexer {
     @Test
     void nextTokenStringLitSingleCharWhitespaces() throws IOException, LexicalError {
         String input = "   \"a\"   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1720,7 +1720,7 @@ public class TestLexer {
     @Test
     void nextTokenStringLitMultipleChars() throws IOException, LexicalError {
         String input = "\"abc\"";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1732,7 +1732,7 @@ public class TestLexer {
     @Test
     void nextTokenStringLitSpecialChars() throws IOException, LexicalError {
         String input = "\"a\\\"b\\\\c\"";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1744,7 +1744,7 @@ public class TestLexer {
     @Test
     void nextTokenStringLitCommentSymbolInside() throws IOException, LexicalError {
         String input = "\"This is // a  string\"";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1757,7 +1757,7 @@ public class TestLexer {
     @Test
     void nextTokenStringMaxLength() throws IOException, LexicalError {
         String input = "\"" + "a".repeat(1024) + "\"";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1770,7 +1770,7 @@ public class TestLexer {
     @Test
     void nextTokenStringLitEmptyString() throws IOException, LexicalError {
         String input = "\"\"";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1783,7 +1783,7 @@ public class TestLexer {
     @Test
     void nextTokenIdentifierSingleChar() throws IOException, LexicalError {
         String input = "A";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1795,7 +1795,7 @@ public class TestLexer {
     @Test
     void nextTokenIdentifierSingleCharWhitespaces() throws IOException, LexicalError {
         String input = "   A   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1807,7 +1807,7 @@ public class TestLexer {
     @Test
     void nextTokenIdentifierSingleCharSmallLetter() throws IOException, LexicalError {
         String input = "a";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1819,7 +1819,7 @@ public class TestLexer {
     @Test
     void nextTokenIdentifierUnderscore() throws IOException, LexicalError {
         String input = "_";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1831,7 +1831,7 @@ public class TestLexer {
     @Test
     void nextTokenIdentifierMultipleChars() throws IOException, LexicalError {
         String input = "example_FunctioN6";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1843,7 +1843,7 @@ public class TestLexer {
     @Test
     void nextTokenIdentifierKeywordsConcat() throws IOException, LexicalError {
         String input = "ifwhile";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1855,7 +1855,7 @@ public class TestLexer {
     @Test
     void nextTokenIdentifierMaxLength() throws IOException, LexicalError {
         String input = "\"" + "a".repeat(128) + "\"";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1868,7 +1868,7 @@ public class TestLexer {
     @Test
     void nextTokenEOF() throws IOException, LexicalError {
         String input = "";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1880,7 +1880,7 @@ public class TestLexer {
     @Test
     void nextTokenEOFWhitespaces() throws IOException, LexicalError {
         String input = "   ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
@@ -1892,7 +1892,7 @@ public class TestLexer {
     @Test
     void nextTokenInvalidLiteralErrorTooLongChar() {
         String input = "'ab'";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         InvalidLiteralError error = assertThrows(InvalidLiteralError.class, lexer::nextToken);
@@ -1906,7 +1906,7 @@ public class TestLexer {
     @Test
     void nextTokenUnterminatedElementErrorChar() {
         String input = "'a";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         UnterminatedElementError error = assertThrows(UnterminatedElementError.class, lexer::nextToken);
@@ -1920,7 +1920,7 @@ public class TestLexer {
     @Test
     void nextTokenUnterminatedElementErrorString() {
         String input = "\"abc";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         UnterminatedElementError error = assertThrows(UnterminatedElementError.class, lexer::nextToken);
@@ -1934,7 +1934,7 @@ public class TestLexer {
     @Test
     void nextTokenInvalidTokenErrorInvalidIdentifierSymbol() {
         String input = "&";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         InvalidLiteralError error = assertThrows(InvalidLiteralError.class, lexer::nextToken);
@@ -1948,7 +1948,7 @@ public class TestLexer {
     @Test
     void nextTokenInvalidTokenErrorInvalidIdentifierLeadingDigit() {
         String input = "2temp";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         NumberStructureError error = assertThrows(NumberStructureError.class, lexer::nextToken);
@@ -1962,7 +1962,7 @@ public class TestLexer {
     @Test
     void nextTokenInvalidTokenErrorIdentifierTooLong() {
         String input = "a".repeat(129);
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         IdentifierTooLongError error = assertThrows(IdentifierTooLongError.class, lexer::nextToken);
@@ -1976,7 +1976,7 @@ public class TestLexer {
     @Test
     void nextTokenInvalidTokenErrorIntLeadingZero() {
         String input = "012";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         NumberStructureError error = assertThrows(NumberStructureError.class, lexer::nextToken);
@@ -1990,7 +1990,7 @@ public class TestLexer {
     @Test
     void nextTokenIntMinimalOverflow() {
         String input = "2147483648";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         NumberOverflowError error = assertThrows(NumberOverflowError.class, lexer::nextToken);
@@ -2004,7 +2004,7 @@ public class TestLexer {
     @Test
     void nextTokenIntBigOverflow() {
         String input = "212424423474622348";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         NumberOverflowError error = assertThrows(NumberOverflowError.class, lexer::nextToken);
@@ -2018,7 +2018,7 @@ public class TestLexer {
     @Test
     void nextTokenInvalidTokenErrorFloatDotEnding() {
         String input = "3.";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         NumberStructureError error = assertThrows(NumberStructureError.class, lexer::nextToken);
@@ -2032,7 +2032,7 @@ public class TestLexer {
     @Test
     void nextTokenInvalidTokenErrorFloatDotEndingNextLetter() {
         String input = "3.a";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         NumberStructureError error = assertThrows(NumberStructureError.class, lexer::nextToken);
@@ -2046,7 +2046,7 @@ public class TestLexer {
     @Test
     void nextTokenInvalidTokenErrorFloatManyDots() {
         String input = "1.5.4";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         NumberStructureError error = assertThrows(NumberStructureError.class, lexer::nextToken);
@@ -2060,7 +2060,7 @@ public class TestLexer {
     @Test
     void nextTokenInvalidTokenErrorFloatTooManyNumbersBeforeDot() {
         String input = "01.1";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         NumberStructureError error = assertThrows(NumberStructureError.class, lexer::nextToken);
@@ -2074,7 +2074,7 @@ public class TestLexer {
     @Test
     void nextTokenInvalidTokenErrorStringTooLong() {
         String input = "\"" + "a".repeat(1025) + "\"";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         StringTooLongError error = assertThrows(StringTooLongError.class, lexer::nextToken);
@@ -2088,7 +2088,7 @@ public class TestLexer {
     @Test
     void nextTokenTestMultipleLinesAndColumns() throws IOException, LexicalError {
         String input = "int while \n 3232 \t == ";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         lexer.nextToken();
@@ -2104,7 +2104,7 @@ public class TestLexer {
     @Test
     void nextTokenTestCommaAfterNumber() throws LexicalError, IOException {
         String input = "3,";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         lexer.nextToken();
@@ -2118,7 +2118,7 @@ public class TestLexer {
     @Test
     void nextTokenTestMultipleTokensInRowIdentifierCheck() throws IOException, LexicalError {
         String input = "x=name;";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         lexer.nextToken();
@@ -2134,7 +2134,7 @@ public class TestLexer {
     @Test
     void nextTokenTestMultipleTokensInRowKeywordCheck() throws IOException, LexicalError {
         String input = "x=if;";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         lexer.nextToken();
@@ -2150,7 +2150,7 @@ public class TestLexer {
     @Test
     void nextTokenTestMultipleTokensInRowNumberCheck() throws IOException, LexicalError {
         String input = "x=5;";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         lexer.nextToken();
@@ -2166,7 +2166,7 @@ public class TestLexer {
     @Test
     void nextTokenTestMultipleTokensInRowStringCheck() throws IOException, LexicalError {
         String input = "x=\"word\";";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         lexer.nextToken();
@@ -2182,7 +2182,7 @@ public class TestLexer {
     @Test
     void nextTokenTestMultipleTokensInRowCharCheck() throws IOException, LexicalError {
         String input = "x='a';";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         lexer.nextToken();
@@ -2198,7 +2198,7 @@ public class TestLexer {
     @Test
     void nextTokenTestMultipleTokensInRowSymbolCheck() throws IOException, LexicalError {
         String input = "x=5";
-        SourceReader sr = new SourceReader(new StringReader(input));
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
         lexer.nextToken();

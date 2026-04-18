@@ -4,6 +4,7 @@ import lexer.LexerGuard;
 import lexer.Token;
 import lexer.TokenType;
 import lexer.exceptions.LexicalError;
+import lexer.exceptions.UnknownEscapeSequenceError;
 import source_reader.Position;
 import source_reader.SourceChar;
 import source_reader.SourceReader;
@@ -58,18 +59,21 @@ public class StringHandler extends TypeHandler {
 
             guard.checkIfEndOfFile(charValue, position);
 
-            charValue = findCharValueToAdd(charValue);
+            charValue = findCharValueToAdd(charValue, position);
         }
         return (char) charValue;
     }
 
-    private int findCharValueToAdd(int charValue) {
-        if (charValue == 'n') {
-            return '\n';
-        }
-        else if (charValue == 't') {
-            return '\t';
-        }
-        return charValue;
+    private int findCharValueToAdd(int charValue, Position position) throws LexicalError {
+        char symbol = (char) charValue;
+        return switch (symbol) {
+            case 'n' -> '\n';
+            case 't' -> '\t';
+            case 'r' -> '\r';
+            case '\"' -> '\"';
+            case '\\' -> '\\';
+            default -> throw new UnknownEscapeSequenceError(filename, position,
+                    "Unknown escape sequence. Found: '\\" + symbol + "'");
+        };
     }
 }

@@ -1742,6 +1742,54 @@ public class TestLexer {
     }
 
     @Test
+    void nextTokenStringLitSpecialCharsTab() throws IOException, LexicalError {
+        String input = "\"a\\\\\\\"b\\t\\\\c\"";
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
+        Lexer lexer = new Lexer(sr, "test.ls");
+
+        Token result = lexer.nextToken();
+        Token correct = new Token(TokenType.T_STRING_LIT, "a\\\"b\t\\c", new Position(1, 1));
+
+        assertEquals(correct, result);
+    }
+
+    @Test
+    void nextTokenStringLitSpecialCharsDoubleQuotes() throws IOException, LexicalError {
+        String input = "\"a\\\"b\\\\\\\"\\\\c\"";
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
+        Lexer lexer = new Lexer(sr, "test.ls");
+
+        Token result = lexer.nextToken();
+        Token correct = new Token(TokenType.T_STRING_LIT, "a\"b\\\"\\c", new Position(1, 1));
+
+        assertEquals(correct, result);
+    }
+
+    @Test
+    void nextTokenStringLitSpecialCharsPosixNewLine() throws IOException, LexicalError {
+        String input = "\"a\\\"b\\\\\\n\\\\c\"";
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
+        Lexer lexer = new Lexer(sr, "test.ls");
+
+        Token result = lexer.nextToken();
+        Token correct = new Token(TokenType.T_STRING_LIT, "a\"b\\\n\\c", new Position(1, 1));
+
+        assertEquals(correct, result);
+    }
+
+    @Test
+    void nextTokenStringLitSpecialCharsWindowsNewLine() throws IOException, LexicalError {
+        String input = "\"a\\\"b\\\\\\r\\n\\\\c\"";
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
+        Lexer lexer = new Lexer(sr, "test.ls");
+
+        Token result = lexer.nextToken();
+        Token correct = new Token(TokenType.T_STRING_LIT, "a\"b\\\r\n\\c", new Position(1, 1));
+
+        assertEquals(correct, result);
+    }
+
+    @Test
     void nextTokenStringLitCommentSymbolInside() throws IOException, LexicalError {
         String input = "\"This is // a  string\"";
         SourceReader sr = new SourceReader("test.ls", new StringReader(input));
@@ -2084,6 +2132,21 @@ public class TestLexer {
 
         assertEquals(correctMessage, expectedMessage);
     }
+
+    @Test
+    void nextTokenInvalidTokenErrorStringInvalidEscapeChar() {
+        String input = "\"\\c\"";
+        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
+        Lexer lexer = new Lexer(sr, "test.ls");
+
+        UnknownEscapeSequenceError error = assertThrows(UnknownEscapeSequenceError.class, lexer::nextToken);
+        String expectedMessage = error.getMessage();
+        String correctMessage = "[UnknownEscapeSequenceError] file: test.ls line: 1 column: 1 "
+                + "communicate: Unknown escape sequence. Found: '\\c'";
+
+        assertEquals(correctMessage, expectedMessage);
+    }
+
 
     @Test
     void nextTokenTestMultipleLinesAndColumns() throws IOException, LexicalError {

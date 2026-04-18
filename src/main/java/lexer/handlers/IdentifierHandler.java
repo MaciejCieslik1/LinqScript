@@ -33,7 +33,7 @@ public class IdentifierHandler extends TypeHandler {
         return Optional.of(new Token(keywordType == null ? TokenType.T_IDENTIFIER : keywordType, label, position));
     }
 
-    private String concat(int charValue) throws IOException {
+    private String concat(int charValue) throws IOException, LexicalError {
         StringBuilder label = new StringBuilder();
 
         label.append((char) charValue);

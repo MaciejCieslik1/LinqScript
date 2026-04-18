@@ -54,7 +54,7 @@ public class SymbolHandler extends TypeHandler {
     }
 
     private Token findCommentOrDivisionSymbol(SourceChar currChar, Position position) throws
-            IOException {
+            IOException, LexicalError {
         int currValue = currChar.value();
 
         if (currValue == '/') {
@@ -67,7 +67,7 @@ public class SymbolHandler extends TypeHandler {
         return new Token(TokenType.T_DIVISION, "/", position);
     }
 
-    private String concatComment(int charValue) throws IOException {
+    private String concatComment(int charValue) throws IOException, LexicalError {
         StringBuilder label = new StringBuilder("/");
 
         while(charValue != '\n') {
@@ -91,14 +91,14 @@ public class SymbolHandler extends TypeHandler {
     }
 
     private Token findRelationalSymbol(int charValue, SourceChar currChar, Position position) throws
-            IOException {
+            IOException, LexicalError {
         String tokenId = createTokenId(charValue, currChar);
         TokenType symbolType = SymbolsConfig.SYMBOLS.get(tokenId);
 
         return new Token(symbolType, tokenId, position);
     }
 
-    private String createTokenId(int charValue, SourceChar currChar) throws IOException {
+    private String createTokenId(int charValue, SourceChar currChar) throws IOException, LexicalError {
         if (currChar.value() == '=') {
             setLastChar();
             return (char) charValue + "=";
@@ -108,7 +108,7 @@ public class SymbolHandler extends TypeHandler {
         return String.valueOf((char) charValue);
     }
 
-    private void setLastChar() throws IOException {
+    private void setLastChar() throws IOException, LexicalError {
         SourceChar currChar = sourceReader.nextChar();
         int currValue = currChar.value();
 

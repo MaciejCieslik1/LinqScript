@@ -34,7 +34,7 @@ public class Lexer {
         return recognizeToken(getFirstChar());
     }
 
-    private SourceChar getFirstChar() throws IOException {
+    private SourceChar getFirstChar() throws IOException, LexicalError {
         SourceChar currentChar = readChar();
 
         while (Character.isWhitespace(currentChar.value())) {
@@ -44,7 +44,7 @@ public class Lexer {
         return currentChar;
     }
 
-    private SourceChar readChar() throws IOException {
+    private SourceChar readChar() throws IOException, LexicalError {
         if (lastChar != null) {
             SourceChar currentChar = lastChar;
             lastChar = null;

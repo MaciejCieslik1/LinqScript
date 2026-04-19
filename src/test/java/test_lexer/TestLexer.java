@@ -1631,7 +1631,7 @@ public class TestLexer {
 
     @Test
     void nextTokenCharLitNewLine() throws IOException, LexicalError {
-        String input = "'\n'";
+        String input = "'\\n'";
         SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
@@ -1644,7 +1644,7 @@ public class TestLexer {
 
     @Test
     void nextTokenCharLitTab() throws IOException, LexicalError {
-        String input = "'\t'";
+        String input = "'\\t'";
         SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
@@ -1670,7 +1670,7 @@ public class TestLexer {
 
     @Test
     void nextTokenCharLitDoubleQuotes() throws IOException, LexicalError {
-        String input = "'\"'";
+        String input = "'\\\"'";
         SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
@@ -1683,7 +1683,7 @@ public class TestLexer {
 
     @Test
     void nextTokenCharLitBackslash() throws IOException, LexicalError {
-        String input = "'\\'";
+        String input = "'\\\\'";
         SourceReader sr = new SourceReader("test.ls", new StringReader(input));
         Lexer lexer = new Lexer(sr, "test.ls");
 
@@ -2146,7 +2146,6 @@ public class TestLexer {
 
         assertEquals(correctMessage, expectedMessage);
     }
-
 
     @Test
     void nextTokenTestMultipleLinesAndColumns() throws IOException, LexicalError {

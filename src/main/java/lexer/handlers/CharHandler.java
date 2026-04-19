@@ -5,6 +5,7 @@ import lexer.Token;
 import lexer.TokenType;
 import lexer.exceptions.InvalidLiteralError;
 import lexer.exceptions.LexicalError;
+import lexer.exceptions.UnknownEscapeSequenceError;
 import source_reader.Position;
 import source_reader.SourceChar;
 import source_reader.SourceReader;
@@ -38,7 +39,8 @@ public class CharHandler extends TypeHandler {
         return Optional.of(new Token(TokenType.T_CHAR_LIT, label, position));
     }
 
-    private char extractChar(int lastCharValue, int charValue, Position position) throws LexicalError {
+    private char extractChar(int lastCharValue, int charValue, Position position) throws IOException,
+            LexicalError {
         if (charValue == '\'') {
             return (char) lastCharValue;
         }
@@ -46,9 +48,39 @@ public class CharHandler extends TypeHandler {
             guard.checkIfCharNotBackslash(lastCharValue, position);
             return '\0';
         }
+        else if (lastCharValue == '\\') {
+            return createEscapeChar(charValue, position);
+        }
+
         guard.checkIfCharNotClosed(charValue, position);
 
         throw new InvalidLiteralError(filename, position,
                 "char must have exactly one symbol. Found: '" + (char) charValue + "'");
+    }
+
+    private char createEscapeChar(int charValue, Position position) throws IOException, LexicalError {
+        char symbol = (char) charValue;
+        char escapeChar;
+        switch (symbol) {
+            case 'n' -> escapeChar = '\n';
+            case 't' -> escapeChar = '\t';
+            case 'r' -> escapeChar = '\r';
+            case '\"' -> escapeChar = '\"';
+            case '\\' -> escapeChar = '\\';
+            default -> throw new UnknownEscapeSequenceError(filename, position,
+                    "Unknown escape sequence. Found: '\\" + symbol + "'");
+        }
+
+        lastChar = sourceReader.nextChar();
+        charValue = lastChar.value();
+
+        guard.checkIfCharNotClosed(charValue, position);
+
+        if (charValue != '\'') {
+            throw new InvalidLiteralError(filename, position,
+                    "char must have exactly one symbol. Found: '" + (char) charValue + "'");
+        }
+
+        return escapeChar;
     }
 }

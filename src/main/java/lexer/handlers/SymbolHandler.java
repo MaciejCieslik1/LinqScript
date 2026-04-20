@@ -68,7 +68,10 @@ public class SymbolHandler extends TypeHandler {
     }
 
     private String concatComment(int charValue) throws IOException, LexicalError {
-        StringBuilder label = new StringBuilder("/");
+        StringBuilder label = new StringBuilder();
+
+        lastChar = sourceReader.nextChar();
+        charValue = lastChar.value();
 
         while(charValue != '\n') {
             label.append((char) charValue);

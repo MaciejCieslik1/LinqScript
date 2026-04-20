@@ -1322,7 +1322,7 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_COMMENT, "//", new Position(1, 1));
+        Token correct = new Token(TokenType.T_COMMENT, "", new Position(1, 1));
 
         assertEquals(correct, result);
     }
@@ -1334,7 +1334,7 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_COMMENT, "//   ", new Position(1, 4));
+        Token correct = new Token(TokenType.T_COMMENT, "   ", new Position(1, 4));
 
         assertEquals(correct, result);
     }
@@ -1346,7 +1346,7 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_COMMENT, "// This is a comment@",
+        Token correct = new Token(TokenType.T_COMMENT, " This is a comment@",
                 new Position(1, 1));
 
         assertEquals(correct, result);
@@ -1359,7 +1359,7 @@ public class TestLexer {
         Lexer lexer = new Lexer(sr, "test.ls");
 
         Token result = lexer.nextToken();
-        Token correct = new Token(TokenType.T_COMMENT, "// This is a comment",
+        Token correct = new Token(TokenType.T_COMMENT, " This is a comment",
                 new Position(1, 1));
 
         assertEquals(correct, result);

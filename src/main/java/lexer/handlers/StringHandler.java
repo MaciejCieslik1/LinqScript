@@ -30,8 +30,6 @@ public class StringHandler extends TypeHandler {
 
         String label = concatString(charValue, position);
 
-        guard.checkStringLength(label, position);
-
         return Optional.of(new Token(TokenType.T_STRING_LIT, label, position));
     }
 
@@ -40,6 +38,7 @@ public class StringHandler extends TypeHandler {
 
         while(charValue != '"') {
             guard.checkIfEndOfFile(charValue, position);
+            guard.checkStringLength(label.length() + 1, position);
 
             char extractedChar = handleBackslashInString(charValue, position);
             label.append(extractedChar);

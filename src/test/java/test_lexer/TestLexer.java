@@ -2016,7 +2016,7 @@ public class TestLexer {
         IdentifierTooLongError error = assertThrows(IdentifierTooLongError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
         String correctMessage = "[IdentifierTooLongError] file: test.ls line: 1 column: 1 "
-                + "communicate: Identifier cannot be longer than 128 chars. Found: '" + input + "'";
+                + "communicate: Identifier cannot be longer than 128 chars. Current length: 129";
 
         assertEquals(correctMessage, expectedMessage);
     }
@@ -2128,7 +2128,7 @@ public class TestLexer {
         StringTooLongError error = assertThrows(StringTooLongError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
         String correctMessage = "[StringTooLongError] file: test.ls line: 1 column: 1 "
-                + "communicate: String cannot be longer than 1024 chars. Found: '" + "a".repeat(1025) + "'";
+                + "communicate: String cannot be longer than 1024 chars. Current length: 1025";
 
         assertEquals(correctMessage, expectedMessage);
     }

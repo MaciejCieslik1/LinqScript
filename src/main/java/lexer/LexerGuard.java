@@ -4,11 +4,11 @@ import lexer.exceptions.*;
 import source_reader.Position;
 
 public record LexerGuard(String filename) {
-    public void checkIdentifierLength(String label, Position position) throws LexicalError {
-        if (label.length() > GlobalConfig.MAX_IDENTIFIER_LENGTH) {
+    public void checkIdentifierLength(int length, Position position) throws LexicalError {
+        if (length > GlobalConfig.MAX_IDENTIFIER_LENGTH) {
             throw new IdentifierTooLongError(filename, position,
                     "Identifier cannot be longer than " + GlobalConfig.MAX_IDENTIFIER_LENGTH +
-                            " chars. Found: '" + label + "'");
+                            " chars. Current length: " + length);
         }
     }
 
@@ -41,11 +41,11 @@ public record LexerGuard(String filename) {
         }
     }
 
-    public void checkStringLength(String label, Position position) throws LexicalError {
-        if (label.length() > GlobalConfig.MAX_STRING_LENGTH) {
+    public void checkStringLength(int length, Position position) throws LexicalError {
+        if (length > GlobalConfig.MAX_STRING_LENGTH) {
             throw new StringTooLongError(filename, position,
                     "String cannot be longer than " + GlobalConfig.MAX_STRING_LENGTH
-                            + " chars. Found: '" + label + "'");
+                            + " chars. Current length: " + length);
         }
     }
 

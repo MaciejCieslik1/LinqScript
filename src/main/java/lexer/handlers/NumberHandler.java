@@ -47,8 +47,9 @@ public class NumberHandler extends TypeHandler{
     }
 
     private float buildFractionalPart(int integralPart, Position position) throws IOException, LexicalError {
-        double value = integralPart;
-        double divisor = 10.0;
+        double fractionalAsIntegerPart = 0;
+        int digitsAfterDot = 0;
+        double MULTIPLIER = 10;
 
         lastChar = sourceReader.nextChar();
         int charValue = lastChar.value();
@@ -56,16 +57,20 @@ public class NumberHandler extends TypeHandler{
         guard.checkIfFractionalPartExists(charValue, position);
 
         while(Character.isDigit(charValue)) {
-            value +=  Character.getNumericValue(charValue) / divisor;
-            divisor *= 10;
+            fractionalAsIntegerPart = fractionalAsIntegerPart * MULTIPLIER +
+                    Character.getNumericValue(charValue);
+            digitsAfterDot++;
 
             lastChar = sourceReader.nextChar();
             charValue = lastChar.value();
         }
 
+        double fractionalValue = fractionalAsIntegerPart / (Math.pow(10.0, digitsAfterDot));
+        double value = integralPart + fractionalValue;
+
+        guard.checkFloatOverflow(value, position);
         guard.checkIfMultipleDots(charValue, position);
         guard.checkIfLastCharIsLetter(charValue, position);
-        guard.checkFloatOverflow(value, position);
 
         return (float) value;
     }
@@ -91,12 +96,13 @@ public class NumberHandler extends TypeHandler{
         while(Character.isDigit(charValue)) {
             integral = integral * 10 + Character.getNumericValue(charValue);
 
+            guard.checkIntOverflow(integral, position);
+
             lastChar = sourceReader.nextChar();
             charValue = lastChar.value();
         }
 
         guard.checkIfLastCharIsLetter(charValue, position);
-        guard.checkIntOverflow(integral, position);
 
         return (int) integral;
     }

@@ -2058,7 +2058,7 @@ public class TestLexer {
         NumberOverflowError error = assertThrows(NumberOverflowError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
         String correctMessage = "[NumberOverflowError] file: test.ls line: 1 column: 1 "
-                + "communicate: int overflow, value of the number is too big. Found: '" + input + "'" ;
+                + "communicate: int overflow, value of the number is too big. Found: '21242442347'" ;
 
         assertEquals(correctMessage, expectedMessage);
     }

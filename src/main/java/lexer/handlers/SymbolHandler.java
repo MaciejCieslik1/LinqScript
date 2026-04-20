@@ -58,7 +58,7 @@ public class SymbolHandler extends TypeHandler {
         int currValue = currChar.value();
 
         if (currValue == '/') {
-            String label = concatComment(currValue);
+            String label = concatComment();
 
             return new Token(TokenType.T_COMMENT, label, position);
         }
@@ -67,11 +67,11 @@ public class SymbolHandler extends TypeHandler {
         return new Token(TokenType.T_DIVISION, "/", position);
     }
 
-    private String concatComment(int charValue) throws IOException, LexicalError {
+    private String concatComment() throws IOException, LexicalError {
         StringBuilder label = new StringBuilder();
 
         lastChar = sourceReader.nextChar();
-        charValue = lastChar.value();
+        int charValue = lastChar.value();
 
         while(charValue != '\n') {
             label.append((char) charValue);

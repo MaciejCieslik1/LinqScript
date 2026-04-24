@@ -2277,9 +2277,9 @@ public class TestLexer {
         SourceReader sr = new SourceReader(null, new StringReader(input));
         Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
-        lexer.nextToken();
-        lexer.nextToken();
-        lexer.nextToken();
+        System.out.println(lexer.nextToken());
+        System.out.println(lexer.nextToken());
+        System.out.println(lexer.nextToken());
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_SEMICOLON, ";",
                 new Position(1, 6));
@@ -2312,6 +2312,132 @@ public class TestLexer {
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_ASSIGNMENT, "=",
                 new Position(1, 5));
+
+        assertEquals(correct, result);
+    }
+
+    @Test
+    void nextTokenTestMultipleTokensInRowIntEOF() throws IOException, SourceReaderError, LexicalError {
+        String input = "5234";
+        SourceReader sr = new SourceReader(null, new StringReader(input));
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
+
+        lexer.nextToken();
+        Token result = lexer.nextToken();
+        Token correct = new Token(TokenType.T_EOF, -1,
+                new Position(1, 5));
+
+        assertEquals(correct, result);
+    }
+
+    @Test
+    void nextTokenTestMultipleTokensInRowFloatEOF() throws IOException, SourceReaderError, LexicalError {
+        String input = "52.5";
+        SourceReader sr = new SourceReader(null, new StringReader(input));
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
+
+        lexer.nextToken();
+        Token result = lexer.nextToken();
+        Token correct = new Token(TokenType.T_EOF, -1,
+                new Position(1, 5));
+
+        assertEquals(correct, result);
+    }
+
+    @Test
+    void nextTokenTestMultipleTokensInRowIdentifierEOF() throws IOException, SourceReaderError, LexicalError {
+        String input = "identifier";
+        SourceReader sr = new SourceReader(null, new StringReader(input));
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
+
+        lexer.nextToken();
+        Token result = lexer.nextToken();
+        Token correct = new Token(TokenType.T_EOF, -1,
+                new Position(1, 11));
+
+        assertEquals(correct, result);
+    }
+
+    @Test
+    void nextTokenTestMultipleTokensInRowCharEOF() throws IOException, SourceReaderError, LexicalError {
+        String input = "'a'";
+        SourceReader sr = new SourceReader(null, new StringReader(input));
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
+
+        lexer.nextToken();
+        Token result = lexer.nextToken();
+        Token correct = new Token(TokenType.T_EOF, -1,
+                new Position(1, 4));
+
+        assertEquals(correct, result);
+    }
+
+    @Test
+    void nextTokenTestMultipleTokensInRowEOF() throws IOException, SourceReaderError, LexicalError {
+        String input = "\"abc\"";
+        SourceReader sr = new SourceReader(null, new StringReader(input));
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
+
+        lexer.nextToken();
+        Token result = lexer.nextToken();
+        Token correct = new Token(TokenType.T_EOF, -1,
+                new Position(1, 6));
+
+        assertEquals(correct, result);
+    }
+
+    @Test
+    void nextTokenTestMultipleTokensSymbolLessEqualEOF() throws IOException, SourceReaderError, LexicalError {
+        String input = "<=";
+        SourceReader sr = new SourceReader(null, new StringReader(input));
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
+
+        lexer.nextToken();
+        Token result = lexer.nextToken();
+        Token correct = new Token(TokenType.T_EOF, -1,
+                new Position(1, 3));
+
+        assertEquals(correct, result);
+    }
+
+    @Test
+    void nextTokenTestMultipleTokensSymbolLessEOF() throws IOException, SourceReaderError, LexicalError {
+        String input = "<";
+        SourceReader sr = new SourceReader(null, new StringReader(input));
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
+
+        lexer.nextToken();
+        Token result = lexer.nextToken();
+        Token correct = new Token(TokenType.T_EOF, -1,
+                new Position(1, 2));
+
+        assertEquals(correct, result);
+    }
+
+    @Test
+    void nextTokenTestMultipleTokensSymbolNotEqualEOF() throws IOException, SourceReaderError, LexicalError {
+        String input = "!=";
+        SourceReader sr = new SourceReader(null, new StringReader(input));
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
+
+        lexer.nextToken();
+        Token result = lexer.nextToken();
+        Token correct = new Token(TokenType.T_EOF, -1,
+                new Position(1, 3));
+
+        assertEquals(correct, result);
+    }
+
+    @Test
+    void nextTokenTestMultipleTokensCommentEOF() throws IOException, SourceReaderError, LexicalError {
+        String input = "// comment";
+        SourceReader sr = new SourceReader(null, new StringReader(input));
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
+
+        lexer.nextToken();
+        Token result = lexer.nextToken();
+        Token correct = new Token(TokenType.T_EOF, -1,
+                new Position(1, 11));
 
         assertEquals(correct, result);
     }

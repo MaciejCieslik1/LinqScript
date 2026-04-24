@@ -1,9 +1,6 @@
 package lexer.handlers;
 
-import lexer.LexerGuard;
-import lexer.SymbolsConfig;
-import lexer.Token;
-import lexer.TokenType;
+import lexer.*;
 import lexer.exceptions.InvalidTokenError;
 import lexer.exceptions.LexicalError;
 import source_reader.Position;
@@ -76,7 +73,7 @@ public class SymbolHandler extends TypeHandler {
         lastChar = sourceReader.nextChar();
         int charValue = lastChar.value();
 
-        while(charValue != '\n') {
+        while(charValue != '\n' && charValue != GlobalConfig.EOF_VALUE) {
             label.append((char) charValue);
             lastChar = sourceReader.nextChar();
             charValue = lastChar.value();
@@ -85,8 +82,10 @@ public class SymbolHandler extends TypeHandler {
         return label.toString();
     }
 
-    private Token findNotEqualSymbol(SourceChar currChar, Position position) throws LexicalError {
+    private Token findNotEqualSymbol(SourceChar currChar, Position position) throws IOException,
+            SourceReaderError, LexicalError {
         if (currChar.value() == '=') {
+            lastChar = sourceReader.nextChar();
             return new Token(TokenType.T_NOT_EQUAL, "!=", position);
         }
 
@@ -94,15 +93,17 @@ public class SymbolHandler extends TypeHandler {
                 currChar.value() + "'");
     }
 
-    private Token findRelationalSymbol(int charValue, SourceChar currChar, Position position) {
+    private Token findRelationalSymbol(int charValue, SourceChar currChar, Position position) throws
+            IOException, SourceReaderError {
         String tokenId = createTokenId(charValue, currChar);
         TokenType symbolType = SymbolsConfig.SYMBOLS.get(tokenId);
 
         return new Token(symbolType, tokenId, position);
     }
 
-    private String createTokenId(int charValue, SourceChar currChar) {
+    private String createTokenId(int charValue, SourceChar currChar) throws IOException, SourceReaderError {
         if (currChar.value() == '=') {
+            lastChar = sourceReader.nextChar();
             return (char) charValue + "=";
         }
 

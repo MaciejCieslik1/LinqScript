@@ -51,9 +51,9 @@ public class NumberHandler extends TypeHandler{
 
     private float buildFractionalPart(int integralPart, Position position) throws IOException,
             SourceReaderError, LexicalError {
-        double fractionalAsIntegerPart = 0;
+        int fractionalAsIntegerPart = 0;
         int digitsAfterDot = 0;
-        double MULTIPLIER = 10;
+        int MULTIPLIER = 10;
 
         lastChar = sourceReader.nextChar();
         int charValue = lastChar.value();

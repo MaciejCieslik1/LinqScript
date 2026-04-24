@@ -62,17 +62,7 @@ public class CharHandler extends TypeHandler {
 
     private char createEscapeChar(int charValue, Position position) throws IOException, SourceReaderError,
             LexicalError {
-        char symbol = (char) charValue;
-        char escapeChar;
-        switch (symbol) {
-            case 'n' -> escapeChar = '\n';
-            case 't' -> escapeChar = '\t';
-            case 'r' -> escapeChar = '\r';
-            case '\"' -> escapeChar = '\"';
-            case '\\' -> escapeChar = '\\';
-            default -> throw new UnknownEscapeSequenceError(filename, position,
-                    "Unknown escape sequence. Found: '\\" + symbol + "'");
-        }
+        char escapeChar = CharHandler.createEscapeSequence((char) charValue, filename, position);
 
         lastChar = sourceReader.nextChar();
         charValue = lastChar.value();
@@ -81,5 +71,18 @@ public class CharHandler extends TypeHandler {
         guard.checkIfCharHasMultipleSymbols(charValue, position);
 
         return escapeChar;
+    }
+
+    public static char createEscapeSequence(char symbol, String filename, Position position) throws
+            LexicalError {
+        return switch (symbol) {
+            case 'n' -> '\n';
+            case 't' -> '\t';
+            case 'r' -> '\r';
+            case '\"' -> '\"';
+            case '\\' -> '\\';
+            default -> throw new UnknownEscapeSequenceError(filename, position,
+                    "Unknown escape sequence. Found: '\\" + symbol + "'");
+        };
     }
 }

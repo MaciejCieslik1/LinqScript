@@ -18,7 +18,7 @@ class TestSourceReader {
     @Test
     void nextCharDefaultChar() throws IOException, SourceReaderError {
         String input = "test";
-        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
+        SourceReader sr = new SourceReader(null, new StringReader(input));
 
         SourceChar result = sr.nextChar();
         SourceChar correct = new SourceChar('t', new Position(1, 1));
@@ -34,7 +34,7 @@ class TestSourceReader {
     @Test
     void nextCharSpecialPosixNewLine() throws IOException, SourceReaderError {
         String input = "\ntest";
-        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
+        SourceReader sr = new SourceReader(null, new StringReader(input));
 
         SourceChar result = sr.nextChar();
         SourceChar correct = new SourceChar('\n', new Position(1, 1));
@@ -50,7 +50,7 @@ class TestSourceReader {
     @Test
     void nextCharSpecialWindowsCarriage() throws IOException, SourceReaderError {
         String input = "\r\ntest";
-        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
+        SourceReader sr = new SourceReader(null, new StringReader(input));
 
         SourceChar result = sr.nextChar();
         SourceChar correct = new SourceChar('\n', new Position(1, 1));
@@ -67,7 +67,7 @@ class TestSourceReader {
     @Test
     void nextCharSpecialWindowsCarriageNextChar() throws IOException, SourceReaderError {
         String input = "\r\ntest";
-        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
+        SourceReader sr = new SourceReader(null, new StringReader(input));
 
         sr.nextChar();
         SourceChar result = sr.nextChar();
@@ -85,7 +85,7 @@ class TestSourceReader {
     @Test
     void nextCharSpecialTab() throws IOException, SourceReaderError {
         String input = "\ttest";
-        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
+        SourceReader sr = new SourceReader(null, new StringReader(input));
 
         SourceChar result = sr.nextChar();
         SourceChar correct = new SourceChar('\t', new Position(1, 1));
@@ -100,7 +100,7 @@ class TestSourceReader {
     @Test
     void nextCharSpecialSingleQuote() throws IOException, SourceReaderError {
         String input = "'test";
-        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
+        SourceReader sr = new SourceReader(null, new StringReader(input));
 
         SourceChar result = sr.nextChar();
         SourceChar correct = new SourceChar('\'', new Position(1, 1));
@@ -115,7 +115,7 @@ class TestSourceReader {
     @Test
     void nextCharSpecialDoubleQuotes() throws IOException, SourceReaderError {
         String input = "\"test";
-        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
+        SourceReader sr = new SourceReader(null, new StringReader(input));
 
         SourceChar result = sr.nextChar();
         SourceChar correct = new SourceChar('"', new Position(1, 1));
@@ -130,7 +130,7 @@ class TestSourceReader {
     @Test
     void nextCharSpecialBackslash() throws IOException, SourceReaderError {
         String input = "\\test";
-        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
+        SourceReader sr = new SourceReader(null, new StringReader(input));
 
         SourceChar result = sr.nextChar();
         SourceChar correct = new SourceChar('\\', new Position(1, 1));
@@ -145,7 +145,7 @@ class TestSourceReader {
     @Test
     void nextCharSpecialEndOfFile() throws IOException, SourceReaderError {
         String input = "";
-        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
+        SourceReader sr = new SourceReader(null, new StringReader(input));
 
         SourceChar result = sr.nextChar();
         SourceChar correct = new SourceChar(-1, new Position(1, 1));
@@ -158,13 +158,13 @@ class TestSourceReader {
     }
 
     @Test
-    void nextCharInvalidSingleCarriageReturn() throws IOException, SourceReaderError {
+    void nextCharInvalidSingleCarriageReturn() {
         String input = "\rtest";
-        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
+        SourceReader sr = new SourceReader(null, new StringReader(input));
 
         SingleCarriageReturnError error = assertThrows(SingleCarriageReturnError.class, sr::nextChar);
         String expectedMessage = error.getMessage();
-        String correctMessage = "[SingleCarriageReturnError] file: test.ls line: 1 column: 1 "
+        String correctMessage = "[SingleCarriageReturnError] line: 1 column: 1 "
                 + "communicate: Invalid file structure. Found abandoned '\\r' char";
 
         assertEquals(correctMessage, expectedMessage);
@@ -173,14 +173,14 @@ class TestSourceReader {
     @Test
     void nextCharInvalidPosixWindowsNewLineMismatch() throws IOException, SourceReaderError {
         String input = "\nt\r\ntest";
-        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
+        SourceReader sr = new SourceReader(null, new StringReader(input));
 
         sr.nextChar();
         sr.nextChar();
 
         NewLineTypeMismatchError error = assertThrows(NewLineTypeMismatchError.class, sr::nextChar);
         String expectedMessage = error.getMessage();
-        String correctMessage = "[NewLineTypeMismatchError] file: test.ls line: 2 column: 2 "
+        String correctMessage = "[NewLineTypeMismatchError] line: 2 column: 2 "
                 + "communicate: Invalid file structure. Found windows new line symbol after posix's one";
 
         assertEquals(correctMessage, expectedMessage);
@@ -189,14 +189,14 @@ class TestSourceReader {
     @Test
     void nextCharInvalidWindowsPosixNewLineMismatch() throws IOException, SourceReaderError {
         String input = "\r\nt\ntest";
-        SourceReader sr = new SourceReader("test.ls", new StringReader(input));
+        SourceReader sr = new SourceReader(null, new StringReader(input));
 
         sr.nextChar();
         sr.nextChar();
 
         NewLineTypeMismatchError error = assertThrows(NewLineTypeMismatchError.class, sr::nextChar);
         String expectedMessage = error.getMessage();
-        String correctMessage = "[NewLineTypeMismatchError] file: test.ls line: 2 column: 2 "
+        String correctMessage = "[NewLineTypeMismatchError] line: 2 column: 2 "
                 + "communicate: Invalid file structure. Found posix new line symbol after windows's one";
 
         assertEquals(correctMessage, expectedMessage);

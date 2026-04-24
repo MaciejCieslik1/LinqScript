@@ -17,6 +17,10 @@ public abstract class SourceReaderError extends Exception {
 
     @Override
     public String getMessage() {
-        return "file: " + filename + " line: " + line + " column: " + column + " communicate: " + communicate;
+        String message = "line: " + line + " column: " + column + " communicate: " + communicate;
+        if (filename != null) {
+            message += "filename: " + filename + message;
+        }
+        return message;
     }
 }

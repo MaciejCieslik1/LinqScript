@@ -9,6 +9,7 @@ import lexer.exceptions.UnknownEscapeSequenceError;
 import source_reader.Position;
 import source_reader.SourceChar;
 import source_reader.SourceReader;
+import source_reader.exceptions.SourceReaderError;
 
 import java.io.IOException;
 import java.util.Optional;
@@ -18,7 +19,8 @@ public class CharHandler extends TypeHandler {
         super(filename, guard, sourceReader);
     }
 
-    public Optional<Token> tryBuild(SourceChar currentSourceChar) throws IOException, LexicalError {
+    public Optional<Token> tryBuild(SourceChar currentSourceChar) throws IOException,
+            SourceReaderError, LexicalError {
         int charValue = currentSourceChar.value();
         Position position = currentSourceChar.position();
 
@@ -32,6 +34,10 @@ public class CharHandler extends TypeHandler {
         lastChar = sourceReader.nextChar();
         charValue = lastChar.value();
 
+        if (lastCharValue == '\'' && charValue != '\'') {
+            return Optional.of(new Token(TokenType.T_CHAR_LIT, '\0', position));
+        }
+
         char label = extractChar(lastCharValue, charValue, position);
 
         lastChar = sourceReader.nextChar();
@@ -40,13 +46,9 @@ public class CharHandler extends TypeHandler {
     }
 
     private char extractChar(int lastCharValue, int charValue, Position position) throws IOException,
-            LexicalError {
+            SourceReaderError, LexicalError {
         if (charValue == '\'') {
             return (char) lastCharValue;
-        }
-        else if (Character.isWhitespace(charValue)) {
-            guard.checkIfCharNotBackslash(lastCharValue, position);
-            return '\0';
         }
         else if (lastCharValue == '\\') {
             return createEscapeChar(charValue, position);
@@ -58,29 +60,29 @@ public class CharHandler extends TypeHandler {
                 "char must have exactly one symbol. Found: '" + (char) charValue + "'");
     }
 
-    private char createEscapeChar(int charValue, Position position) throws IOException, LexicalError {
-        char symbol = (char) charValue;
-        char escapeChar;
-        switch (symbol) {
-            case 'n' -> escapeChar = '\n';
-            case 't' -> escapeChar = '\t';
-            case 'r' -> escapeChar = '\r';
-            case '\"' -> escapeChar = '\"';
-            case '\\' -> escapeChar = '\\';
-            default -> throw new UnknownEscapeSequenceError(filename, position,
-                    "Unknown escape sequence. Found: '\\" + symbol + "'");
-        }
+    private char createEscapeChar(int charValue, Position position) throws IOException, SourceReaderError,
+            LexicalError {
+        char escapeChar = CharHandler.createEscapeSequence((char) charValue, filename, position);
 
         lastChar = sourceReader.nextChar();
         charValue = lastChar.value();
 
         guard.checkIfCharNotClosed(charValue, position);
-
-        if (charValue != '\'') {
-            throw new InvalidLiteralError(filename, position,
-                    "char must have exactly one symbol. Found: '" + (char) charValue + "'");
-        }
+        guard.checkIfCharHasMultipleSymbols(charValue, position);
 
         return escapeChar;
+    }
+
+    public static char createEscapeSequence(char symbol, String filename, Position position) throws
+            LexicalError {
+        return switch (symbol) {
+            case 'n' -> '\n';
+            case 't' -> '\t';
+            case 'r' -> '\r';
+            case '\"' -> '\"';
+            case '\\' -> '\\';
+            default -> throw new UnknownEscapeSequenceError(filename, position,
+                    "Unknown escape sequence. Found: '\\" + symbol + "'");
+        };
     }
 }

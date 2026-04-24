@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import source_reader.SourceChar;
 import source_reader.SourceReader;
+import source_reader.exceptions.SourceReaderError;
 
 import java.io.IOException;
 import java.util.Optional;
@@ -19,5 +20,5 @@ public abstract class TypeHandler {
     protected final SourceReader sourceReader;
     protected SourceChar lastChar = null;
 
-    public abstract Optional<Token> tryBuild(SourceChar currentSourceChar) throws IOException, LexicalError;
+    public abstract Optional<Token> tryBuild(SourceChar currentSourceChar) throws IOException, LexicalError, SourceReaderError;
 }

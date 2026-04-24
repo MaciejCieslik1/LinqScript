@@ -5,6 +5,7 @@ import lexer.handlers.*;
 import source_reader.Position;
 import source_reader.SourceChar;
 import source_reader.SourceReader;
+import source_reader.exceptions.SourceReaderError;
 
 import java.io.IOException;
 import java.util.List;
@@ -30,11 +31,11 @@ public class Lexer {
                                 new SymbolHandler(filename, guard, sourceReader));
     }
 
-    public Token nextToken() throws IOException, LexicalError {
+    public Token nextToken() throws IOException, SourceReaderError, LexicalError {
         return recognizeToken(getFirstChar());
     }
 
-    private SourceChar getFirstChar() throws IOException, LexicalError {
+    private SourceChar getFirstChar() throws IOException, SourceReaderError {
         SourceChar currentChar = readChar();
 
         while (Character.isWhitespace(currentChar.value())) {
@@ -44,7 +45,7 @@ public class Lexer {
         return currentChar;
     }
 
-    private SourceChar readChar() throws IOException, LexicalError {
+    private SourceChar readChar() throws IOException, SourceReaderError {
         if (lastChar != null) {
             SourceChar currentChar = lastChar;
             lastChar = null;
@@ -53,7 +54,7 @@ public class Lexer {
         return sourceReader.nextChar();
     }
 
-    private Token recognizeToken(SourceChar currentChar) throws IOException, LexicalError {
+    private Token recognizeToken(SourceChar currentChar) throws IOException, SourceReaderError, LexicalError  {
         int charValue = currentChar.value();
         Position position = currentChar.position();
 

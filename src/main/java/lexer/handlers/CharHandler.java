@@ -9,6 +9,7 @@ import lexer.exceptions.UnknownEscapeSequenceError;
 import source_reader.Position;
 import source_reader.SourceChar;
 import source_reader.SourceReader;
+import source_reader.exceptions.SourceReaderError;
 
 import java.io.IOException;
 import java.util.Optional;
@@ -18,7 +19,8 @@ public class CharHandler extends TypeHandler {
         super(filename, guard, sourceReader);
     }
 
-    public Optional<Token> tryBuild(SourceChar currentSourceChar) throws IOException, LexicalError {
+    public Optional<Token> tryBuild(SourceChar currentSourceChar) throws IOException,
+            SourceReaderError, LexicalError {
         int charValue = currentSourceChar.value();
         Position position = currentSourceChar.position();
 
@@ -40,7 +42,7 @@ public class CharHandler extends TypeHandler {
     }
 
     private char extractChar(int lastCharValue, int charValue, Position position) throws IOException,
-            LexicalError {
+            SourceReaderError, LexicalError {
         if (charValue == '\'') {
             return (char) lastCharValue;
         }
@@ -58,7 +60,8 @@ public class CharHandler extends TypeHandler {
                 "char must have exactly one symbol. Found: '" + (char) charValue + "'");
     }
 
-    private char createEscapeChar(int charValue, Position position) throws IOException, LexicalError {
+    private char createEscapeChar(int charValue, Position position) throws IOException, SourceReaderError,
+            LexicalError {
         char symbol = (char) charValue;
         char escapeChar;
         switch (symbol) {

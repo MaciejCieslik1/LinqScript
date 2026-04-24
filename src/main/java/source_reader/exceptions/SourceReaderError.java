@@ -1,11 +1,22 @@
 package source_reader.exceptions;
 
-import lexer.exceptions.LexicalError;
 import source_reader.Position;
 
-public abstract class SourceReaderError extends LexicalError {
+public abstract class SourceReaderError extends Exception {
+    protected final String filename;
+    protected final int line;
+    protected final int column;
+    protected final String communicate;
+
     public SourceReaderError(String filename, Position position, String communicate) {
-        super(filename, position, communicate);
+        this.filename = filename;
+        this.line = position.line();
+        this.column = position.column();
+        this.communicate = communicate;
+    }
+
+    @Override
+    public String getMessage() {
+        return "file: " + filename + " line: " + line + " column: " + column + " communicate: " + communicate;
     }
 }
-

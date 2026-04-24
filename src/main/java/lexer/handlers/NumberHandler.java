@@ -7,6 +7,7 @@ import lexer.exceptions.LexicalError;
 import source_reader.Position;
 import source_reader.SourceChar;
 import source_reader.SourceReader;
+import source_reader.exceptions.SourceReaderError;
 
 import java.io.IOException;
 import java.util.Optional;
@@ -16,7 +17,8 @@ public class NumberHandler extends TypeHandler{
         super(filename, guard, sourceReader);
     }
 
-    public Optional<Token> tryBuild(SourceChar currentSourceChar) throws IOException, LexicalError {
+    public Optional<Token> tryBuild(SourceChar currentSourceChar) throws IOException, SourceReaderError,
+            LexicalError {
         int charValue = currentSourceChar.value();
         Position position = currentSourceChar.position();
 
@@ -29,7 +31,8 @@ public class NumberHandler extends TypeHandler{
         return Optional.of(buildNotLeadingZeroNumber(charValue, position));
     }
 
-    private Token buildLeadingZeroNumber(Position position) throws IOException, LexicalError {
+    private Token buildLeadingZeroNumber(Position position) throws IOException, SourceReaderError,
+            LexicalError {
         int integralPart = 0;
 
         lastChar = sourceReader.nextChar();
@@ -46,7 +49,8 @@ public class NumberHandler extends TypeHandler{
         return new Token(TokenType.T_INT_LIT, integralPart, position);
     }
 
-    private float buildFractionalPart(int integralPart, Position position) throws IOException, LexicalError {
+    private float buildFractionalPart(int integralPart, Position position) throws IOException,
+            SourceReaderError, LexicalError {
         double fractionalAsIntegerPart = 0;
         int digitsAfterDot = 0;
         double MULTIPLIER = 10;
@@ -76,7 +80,7 @@ public class NumberHandler extends TypeHandler{
     }
 
     private Token buildNotLeadingZeroNumber(int charValue, Position position) throws IOException,
-            LexicalError {
+            SourceReaderError, LexicalError {
         int integralPart = buildIntegralPart(charValue, position);
 
         if (lastChar.value() == '.') {
@@ -87,7 +91,8 @@ public class NumberHandler extends TypeHandler{
         return new Token(TokenType.T_INT_LIT, integralPart, position);
     }
 
-    private int buildIntegralPart(int charValue, Position position) throws IOException, LexicalError {
+    private int buildIntegralPart(int charValue, Position position) throws IOException, SourceReaderError,
+            LexicalError {
         long integral = Character.getNumericValue(charValue);
 
         lastChar = sourceReader.nextChar();

@@ -8,6 +8,7 @@ import lexer.exceptions.LexicalError;
 import source_reader.Position;
 import source_reader.SourceChar;
 import source_reader.SourceReader;
+import source_reader.exceptions.SourceReaderError;
 
 import java.io.IOException;
 import java.util.Optional;
@@ -17,7 +18,8 @@ public class IdentifierHandler extends TypeHandler {
         super(filename, guard, sourceReader);
     }
 
-    public Optional<Token> tryBuild(SourceChar currentSourceChar) throws IOException, LexicalError {
+    public Optional<Token> tryBuild(SourceChar currentSourceChar) throws IOException, SourceReaderError,
+            LexicalError {
         int charValue = currentSourceChar.value();
         Position position = currentSourceChar.position();
 
@@ -32,7 +34,8 @@ public class IdentifierHandler extends TypeHandler {
         return Optional.of(new Token(keywordType == null ? TokenType.T_IDENTIFIER : keywordType, label, position));
     }
 
-    private String concat(int charValue, Position position) throws IOException, LexicalError {
+    private String concat(int charValue, Position position) throws IOException, SourceReaderError,
+            LexicalError {
         StringBuilder label = new StringBuilder();
 
         label.append((char) charValue);

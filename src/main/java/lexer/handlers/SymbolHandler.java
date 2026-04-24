@@ -9,6 +9,7 @@ import lexer.exceptions.LexicalError;
 import source_reader.Position;
 import source_reader.SourceChar;
 import source_reader.SourceReader;
+import source_reader.exceptions.SourceReaderError;
 
 import java.io.IOException;
 import java.util.Optional;
@@ -18,7 +19,8 @@ public class SymbolHandler extends TypeHandler {
         super(filename, guard, sourceReader);
     }
 
-    public Optional<Token> tryBuild(SourceChar currentSourceChar) throws LexicalError, IOException {
+    public Optional<Token> tryBuild(SourceChar currentSourceChar) throws IOException, SourceReaderError,
+            LexicalError{
         int charValue = currentSourceChar.value();
         Position position = currentSourceChar.position();
 
@@ -41,7 +43,8 @@ public class SymbolHandler extends TypeHandler {
         return new Token(symbolType, String.valueOf((char) charValue), position);
     }
 
-    private Token buildAdvancedSymbol(int charValue, Position position) throws IOException, LexicalError {
+    private Token buildAdvancedSymbol(int charValue, Position position) throws IOException, SourceReaderError,
+            LexicalError {
         SourceChar currChar = sourceReader.nextChar();
 
         if (charValue == '/') {
@@ -54,7 +57,7 @@ public class SymbolHandler extends TypeHandler {
     }
 
     private Token findCommentOrDivisionSymbol(SourceChar currChar, Position position) throws
-            IOException, LexicalError {
+            IOException, SourceReaderError {
         int currValue = currChar.value();
 
         if (currValue == '/') {
@@ -67,7 +70,7 @@ public class SymbolHandler extends TypeHandler {
         return new Token(TokenType.T_DIVISION, "/", position);
     }
 
-    private String concatComment() throws IOException, LexicalError {
+    private String concatComment() throws IOException, SourceReaderError {
         StringBuilder label = new StringBuilder();
 
         lastChar = sourceReader.nextChar();
@@ -83,7 +86,7 @@ public class SymbolHandler extends TypeHandler {
     }
 
     private Token findNotEqualSymbol(SourceChar currChar, Position position) throws IOException,
-            LexicalError {
+            SourceReaderError, LexicalError {
         if (currChar.value() == '=') {
             setLastChar();
             return new Token(TokenType.T_NOT_EQUAL, "!=", position);
@@ -94,14 +97,14 @@ public class SymbolHandler extends TypeHandler {
     }
 
     private Token findRelationalSymbol(int charValue, SourceChar currChar, Position position) throws
-            IOException, LexicalError {
+            IOException, SourceReaderError {
         String tokenId = createTokenId(charValue, currChar);
         TokenType symbolType = SymbolsConfig.SYMBOLS.get(tokenId);
 
         return new Token(symbolType, tokenId, position);
     }
 
-    private String createTokenId(int charValue, SourceChar currChar) throws IOException, LexicalError {
+    private String createTokenId(int charValue, SourceChar currChar) throws IOException, SourceReaderError {
         if (currChar.value() == '=') {
             setLastChar();
             return (char) charValue + "=";
@@ -111,7 +114,7 @@ public class SymbolHandler extends TypeHandler {
         return String.valueOf((char) charValue);
     }
 
-    private void setLastChar() throws IOException, LexicalError {
+    private void setLastChar() throws IOException, SourceReaderError {
         SourceChar currChar = sourceReader.nextChar();
         int currValue = currChar.value();
 

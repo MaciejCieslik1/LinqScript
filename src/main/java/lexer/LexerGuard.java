@@ -3,12 +3,11 @@ package lexer;
 import lexer.exceptions.*;
 import source_reader.Position;
 
-public record LexerGuard(String filename) {
+public record LexerGuard(String filename, int maxIdentifierLength, int maxStringLength,
+        int maxFractionLength) {
     public void checkIdentifierLength(int length, Position position) throws LexicalError {
-        if (length > GlobalConfig.MAX_IDENTIFIER_LENGTH) {
-            throw new IdentifierTooLongError(filename, position,
-                    "Identifier cannot be longer than " + GlobalConfig.MAX_IDENTIFIER_LENGTH +
-                            " chars. Current length: " + length);
+        if (length > maxIdentifierLength) {
+            throw new IdentifierTooLongError(filename, position, maxIdentifierLength, length);
         }
     }
 
@@ -23,6 +22,12 @@ public record LexerGuard(String filename) {
         if (charValue == '.') {
             throw new NumberStructureError(filename, position,
                     "Multiple dots are forbidden. Found: " + formatChar(charValue));
+        }
+    }
+
+    public void checkFractionLength(int length, Position position) throws LexicalError {
+        if (length > maxFractionLength) {
+            throw new FractionTooLongError(filename, position, maxFractionLength, length);
         }
     }
 
@@ -42,10 +47,8 @@ public record LexerGuard(String filename) {
     }
 
     public void checkStringLength(int length, Position position) throws LexicalError {
-        if (length > GlobalConfig.MAX_STRING_LENGTH) {
-            throw new StringTooLongError(filename, position,
-                    "String cannot be longer than " + GlobalConfig.MAX_STRING_LENGTH
-                            + " chars. Current length: " + length);
+        if (length > maxStringLength) {
+            throw new StringTooLongError(filename, position, maxStringLength, length);
         }
     }
 

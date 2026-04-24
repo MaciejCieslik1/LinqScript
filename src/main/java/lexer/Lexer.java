@@ -18,11 +18,12 @@ public class Lexer {
 
     private final List<TypeHandler> handlers;
 
-    public Lexer(SourceReader sourceReader, String filename) {
+    public Lexer(SourceReader sourceReader, String filename, int maxIdentifierLength, int maxStringLength,
+                 int maxFractionLength) {
         this.sourceReader = sourceReader;
         this.filename = filename;
         this.lastChar = null;
-        LexerGuard guard = new LexerGuard(filename);
+        LexerGuard guard = new LexerGuard(filename, maxIdentifierLength, maxStringLength, maxFractionLength);
 
         this.handlers = List.of(new IdentifierHandler(filename, guard, sourceReader),
                                 new NumberHandler(filename, guard, sourceReader),

@@ -61,9 +61,11 @@ public class NumberHandler extends TypeHandler{
         guard.checkIfFractionalPartExists(charValue, position);
 
         while(Character.isDigit(charValue)) {
+            digitsAfterDot++;
+            guard.checkFractionLength(digitsAfterDot, position);
+
             fractionalAsIntegerPart = fractionalAsIntegerPart * MULTIPLIER +
                     Character.getNumericValue(charValue);
-            digitsAfterDot++;
 
             lastChar = sourceReader.nextChar();
             charValue = lastChar.value();

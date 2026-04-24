@@ -1,5 +1,6 @@
 package test_lexer;
 
+import lexer.GlobalConfig;
 import lexer.Lexer;
 import lexer.Token;
 import lexer.TokenType;
@@ -20,7 +21,7 @@ public class TestLexer {
     void nextTokenIf() throws IOException, SourceReaderError, LexicalError {
         String input = "if";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_IF, "if", new Position(1, 1));
@@ -32,7 +33,7 @@ public class TestLexer {
     void nextTokenIfWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   if   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_IF, "if", new Position(1, 4));
@@ -44,7 +45,7 @@ public class TestLexer {
     void nextTokenElif() throws IOException, SourceReaderError, LexicalError {
         String input = "elif";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_ELIF, "elif", new Position(1, 1));
@@ -56,7 +57,7 @@ public class TestLexer {
     void nextTokenElifWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   elif   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_ELIF, "elif", new Position(1, 4));
@@ -68,7 +69,7 @@ public class TestLexer {
     void nextTokenElse() throws IOException, SourceReaderError, LexicalError {
         String input = "else";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_ELSE, "else", new Position(1, 1));
@@ -80,7 +81,7 @@ public class TestLexer {
     void nextTokenElseWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   else   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_ELSE, "else", new Position(1, 4));
@@ -92,7 +93,7 @@ public class TestLexer {
     void nextTokenWhile() throws IOException, SourceReaderError, LexicalError {
         String input = "while";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_WHILE, "while", new Position(1, 1));
@@ -104,7 +105,7 @@ public class TestLexer {
     void nextTokenWhileWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   while   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_WHILE, "while", new Position(1, 4));
@@ -116,7 +117,7 @@ public class TestLexer {
     void nextTokenForEach() throws IOException, SourceReaderError, LexicalError {
         String input = "forEach";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_FOREACH, "forEach", new Position(1, 1));
@@ -128,7 +129,7 @@ public class TestLexer {
     void nextTokenForEachWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   forEach   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_FOREACH, "forEach", new Position(1, 4));
@@ -140,7 +141,7 @@ public class TestLexer {
     void nextTokenIn() throws IOException, SourceReaderError, LexicalError {
         String input = "in";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_IN, "in", new Position(1, 1));
@@ -152,7 +153,7 @@ public class TestLexer {
     void nextTokenInWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   in   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_IN, "in", new Position(1, 4));
@@ -164,7 +165,7 @@ public class TestLexer {
     void nextTokenFunction() throws IOException, SourceReaderError, LexicalError {
         String input = "func";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_FUNCTION, "func", new Position(1, 1));
@@ -176,7 +177,7 @@ public class TestLexer {
     void nextTokenFunctionWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   func   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_FUNCTION, "func", new Position(1, 4));
@@ -188,7 +189,7 @@ public class TestLexer {
     void nextTokenReturn() throws IOException, SourceReaderError, LexicalError {
         String input = "return";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_RETURN, "return", new Position(1, 1));
@@ -200,7 +201,7 @@ public class TestLexer {
     void nextTokenReturnWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   return   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_RETURN, "return", new Position(1, 4));
@@ -212,7 +213,7 @@ public class TestLexer {
     void nextTokenTrue() throws IOException, SourceReaderError, LexicalError {
         String input = "true";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_BOOL_LIT_TRUE, "true",
@@ -225,7 +226,7 @@ public class TestLexer {
     void nextTokenTrueWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   true   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_BOOL_LIT_TRUE, "true",
@@ -238,7 +239,7 @@ public class TestLexer {
     void nextTokenFalse() throws IOException, SourceReaderError, LexicalError {
         String input = "false";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_BOOL_LIT_FALSE, "false",
@@ -251,7 +252,7 @@ public class TestLexer {
     void nextTokenFalseWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   false   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_BOOL_LIT_FALSE, "false",
@@ -264,7 +265,7 @@ public class TestLexer {
     void nextTokenVoid() throws IOException, SourceReaderError, LexicalError {
         String input = "void";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_VOID, "void", new Position(1, 1));
@@ -276,7 +277,7 @@ public class TestLexer {
     void nextTokenVoidWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   void   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_VOID, "void", new Position(1, 4));
@@ -288,7 +289,7 @@ public class TestLexer {
     void nextTokenInt() throws IOException, SourceReaderError, LexicalError {
         String input = "int";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_INT, "int", new Position(1, 1));
@@ -300,7 +301,7 @@ public class TestLexer {
     void nextTokenIntWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   int   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_INT, "int", new Position(1, 4));
@@ -312,7 +313,7 @@ public class TestLexer {
     void nextTokenFloat() throws IOException, SourceReaderError, LexicalError {
         String input = "float";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_FLOAT, "float", new Position(1, 1));
@@ -324,7 +325,7 @@ public class TestLexer {
     void nextTokenFloatWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   float   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_FLOAT, "float", new Position(1, 4));
@@ -336,7 +337,7 @@ public class TestLexer {
     void nextTokenBool() throws IOException, SourceReaderError, LexicalError {
         String input = "bool";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_BOOL, "bool", new Position(1, 1));
@@ -348,7 +349,7 @@ public class TestLexer {
     void nextTokenBoolWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   bool   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_BOOL, "bool", new Position(1, 4));
@@ -360,7 +361,7 @@ public class TestLexer {
     void nextTokenChar() throws IOException, SourceReaderError, LexicalError {
         String input = "char";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_CHAR, "char", new Position(1, 1));
@@ -372,7 +373,7 @@ public class TestLexer {
     void nextTokenCharWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   char   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_CHAR, "char", new Position(1, 4));
@@ -384,7 +385,7 @@ public class TestLexer {
     void nextTokenFuncid() throws IOException, SourceReaderError, LexicalError {
         String input = "funcid";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_FUNCID, "funcid", new Position(1, 1));
@@ -396,7 +397,7 @@ public class TestLexer {
     void nextTokenFuncidWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   funcid   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_FUNCID, "funcid", new Position(1, 4));
@@ -408,7 +409,7 @@ public class TestLexer {
     void nextTokenString() throws IOException, SourceReaderError, LexicalError {
         String input = "String";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_STRING, "String", new Position(1, 1));
@@ -420,7 +421,7 @@ public class TestLexer {
     void nextTokenStringWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   String   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_STRING, "String", new Position(1, 4));
@@ -432,7 +433,7 @@ public class TestLexer {
     void nextTokenTuple() throws IOException, SourceReaderError, LexicalError {
         String input = "Tuple";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_TUPLE, "Tuple", new Position(1, 1));
@@ -444,7 +445,7 @@ public class TestLexer {
     void nextTokenTupleWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   Tuple   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_TUPLE, "Tuple", new Position(1, 4));
@@ -456,7 +457,7 @@ public class TestLexer {
     void nextTokenList() throws IOException, SourceReaderError, LexicalError {
         String input = "List";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_LIST, "List", new Position(1, 1));
@@ -468,7 +469,7 @@ public class TestLexer {
     void nextTokenListWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   List   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_LIST, "List", new Position(1, 4));
@@ -480,7 +481,7 @@ public class TestLexer {
     void nextTokenDict() throws IOException, SourceReaderError, LexicalError {
         String input = "Dict";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_DICT, "Dict", new Position(1, 1));
@@ -492,7 +493,7 @@ public class TestLexer {
     void nextTokenDictWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   Dict   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_DICT, "Dict", new Position(1, 4));
@@ -504,7 +505,7 @@ public class TestLexer {
     void nextTokenFrom() throws IOException, SourceReaderError, LexicalError {
         String input = "from";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_FROM, "from", new Position(1, 1));
@@ -516,7 +517,7 @@ public class TestLexer {
     void nextTokenFromWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   from   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_FROM, "from", new Position(1, 4));
@@ -528,7 +529,7 @@ public class TestLexer {
     void nextTokenSelect() throws IOException, SourceReaderError, LexicalError {
         String input = "select";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_SELECT, "select", new Position(1, 1));
@@ -540,7 +541,7 @@ public class TestLexer {
     void nextTokenSelectWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   select   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_SELECT, "select", new Position(1, 4));
@@ -552,7 +553,7 @@ public class TestLexer {
     void nextTokenWhere() throws IOException, SourceReaderError, LexicalError {
         String input = "where";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_WHERE, "where", new Position(1, 1));
@@ -564,7 +565,7 @@ public class TestLexer {
     void nextTokenWhereWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   where   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_WHERE, "where", new Position(1, 4));
@@ -576,7 +577,7 @@ public class TestLexer {
     void nextTokenOrderBy() throws IOException, SourceReaderError, LexicalError {
         String input = "orderBy";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_ORDER_BY, "orderBy", new Position(1, 1));
@@ -588,7 +589,7 @@ public class TestLexer {
     void nextTokenOrderByWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   orderBy   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_ORDER_BY, "orderBy", new Position(1, 4));
@@ -600,7 +601,7 @@ public class TestLexer {
     void nextTokenDesc() throws IOException, SourceReaderError, LexicalError {
         String input = "desc";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_DESC, "desc", new Position(1, 1));
@@ -612,7 +613,7 @@ public class TestLexer {
     void nextTokenDescWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   desc   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_DESC, "desc", new Position(1, 4));
@@ -624,7 +625,7 @@ public class TestLexer {
     void nextTokenAsc() throws IOException, SourceReaderError, LexicalError {
         String input = "asc";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_ASC, "asc", new Position(1, 1));
@@ -636,7 +637,7 @@ public class TestLexer {
     void nextTokenAscWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   asc   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_ASC, "asc", new Position(1, 4));
@@ -648,7 +649,7 @@ public class TestLexer {
     void nextTokenTake() throws IOException, SourceReaderError, LexicalError {
         String input = "take";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_TAKE, "take", new Position(1, 1));
@@ -660,7 +661,7 @@ public class TestLexer {
     void nextTokenTakeWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   take   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_TAKE, "take", new Position(1, 4));
@@ -672,7 +673,7 @@ public class TestLexer {
     void nextTokenCount() throws IOException, SourceReaderError, LexicalError {
         String input = "count";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_COUNT, "count", new Position(1, 1));
@@ -684,7 +685,7 @@ public class TestLexer {
     void nextTokenCountWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   count   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_COUNT, "count", new Position(1, 4));
@@ -696,7 +697,7 @@ public class TestLexer {
     void nextTokenSum() throws IOException, SourceReaderError, LexicalError {
         String input = "sum";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_SUM, "sum", new Position(1, 1));
@@ -708,7 +709,7 @@ public class TestLexer {
     void nextTokenSumWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   sum   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_SUM, "sum", new Position(1, 4));
@@ -720,7 +721,7 @@ public class TestLexer {
     void nextTokenMax() throws IOException, SourceReaderError, LexicalError {
         String input = "max";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_MAX, "max", new Position(1, 1));
@@ -732,7 +733,7 @@ public class TestLexer {
     void nextTokenMaxWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   max   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_MAX, "max", new Position(1, 4));
@@ -744,7 +745,7 @@ public class TestLexer {
     void nextTokenMin() throws IOException, SourceReaderError, LexicalError {
         String input = "min";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_MIN, "min", new Position(1, 1));
@@ -756,7 +757,7 @@ public class TestLexer {
     void nextTokenMinWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   min   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_MIN, "min", new Position(1, 4));
@@ -768,7 +769,7 @@ public class TestLexer {
     void nextTokenPlus() throws IOException, SourceReaderError, LexicalError {
         String input = "+";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_PLUS, "+", new Position(1, 1));
@@ -780,7 +781,7 @@ public class TestLexer {
     void nextTokenPlusWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   +   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_PLUS, "+", new Position(1, 4));
@@ -792,7 +793,7 @@ public class TestLexer {
     void nextTokenMinus() throws IOException, SourceReaderError, LexicalError {
         String input = "-";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_MINUS, "-", new Position(1, 1));
@@ -804,7 +805,7 @@ public class TestLexer {
     void nextTokenMinusWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   -   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_MINUS, "-", new Position(1, 4));
@@ -816,7 +817,7 @@ public class TestLexer {
     void nextTokenMultiplication() throws IOException, SourceReaderError, LexicalError {
         String input = "*";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_MULTIPLICATION, "*", new Position(1, 1));
@@ -828,7 +829,7 @@ public class TestLexer {
     void nextTokenMultiplicationWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   *   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_MULTIPLICATION, "*", new Position(1, 4));
@@ -840,7 +841,7 @@ public class TestLexer {
     void nextTokenDivision() throws IOException, SourceReaderError, LexicalError {
         String input = "/";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_DIVISION, "/", new Position(1, 1));
@@ -852,7 +853,7 @@ public class TestLexer {
     void nextTokenDivisionWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   /   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_DIVISION, "/", new Position(1, 4));
@@ -864,7 +865,7 @@ public class TestLexer {
     void nextTokenAssignment() throws IOException, SourceReaderError, LexicalError {
         String input = "=";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_ASSIGNMENT, "=", new Position(1, 1));
@@ -876,7 +877,7 @@ public class TestLexer {
     void nextTokenAssignmentWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   =   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_ASSIGNMENT, "=", new Position(1, 4));
@@ -888,7 +889,7 @@ public class TestLexer {
     void nextTokenEqual() throws IOException, SourceReaderError, LexicalError {
         String input = "==";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_EQUAL, "==", new Position(1, 1));
@@ -900,7 +901,7 @@ public class TestLexer {
     void nextTokenEqualWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   ==   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_EQUAL, "==", new Position(1, 4));
@@ -912,7 +913,7 @@ public class TestLexer {
     void nextTokenNotEqual() throws IOException, SourceReaderError, LexicalError {
         String input = "!=";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_NOT_EQUAL, "!=", new Position(1, 1));
@@ -924,7 +925,7 @@ public class TestLexer {
     void nextTokenNotEqualWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   !=   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_NOT_EQUAL, "!=", new Position(1, 4));
@@ -936,7 +937,7 @@ public class TestLexer {
     void nextTokenLess() throws IOException, SourceReaderError, LexicalError {
         String input = "<";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_LESS, "<", new Position(1, 1));
@@ -948,7 +949,7 @@ public class TestLexer {
     void nextTokenLessWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   <   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_LESS, "<", new Position(1, 4));
@@ -960,7 +961,7 @@ public class TestLexer {
     void nextTokenGreater() throws IOException, SourceReaderError, LexicalError {
         String input = ">";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_GREATER, ">", new Position(1, 1));
@@ -972,7 +973,7 @@ public class TestLexer {
     void nextTokenGreaterWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   >   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_GREATER, ">", new Position(1, 4));
@@ -984,7 +985,7 @@ public class TestLexer {
     void nextTokenLessEqual() throws IOException, SourceReaderError, LexicalError {
         String input = "<=";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_LESS_EQUAL, "<=", new Position(1, 1));
@@ -996,7 +997,7 @@ public class TestLexer {
     void nextTokenLessEqualWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   <=   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_LESS_EQUAL, "<=", new Position(1, 4));
@@ -1008,7 +1009,7 @@ public class TestLexer {
     void nextTokenGreaterEqual() throws IOException, SourceReaderError, LexicalError {
         String input = ">=";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_GREATER_EQUAL, ">=", new Position(1, 1));
@@ -1020,7 +1021,7 @@ public class TestLexer {
     void nextTokenGreaterEqualWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   >=   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_GREATER_EQUAL, ">=", new Position(1, 4));
@@ -1032,7 +1033,7 @@ public class TestLexer {
     void nextTokenAnd() throws IOException, SourceReaderError, LexicalError {
         String input = "and";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_AND, "and", new Position(1, 1));
@@ -1044,7 +1045,7 @@ public class TestLexer {
     void nextTokenAndWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   and   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_AND, "and", new Position(1, 4));
@@ -1056,7 +1057,7 @@ public class TestLexer {
     void nextTokenOr() throws IOException, SourceReaderError, LexicalError {
         String input = "or";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_OR, "or", new Position(1, 1));
@@ -1068,7 +1069,7 @@ public class TestLexer {
     void nextTokenOrWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   or   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_OR, "or", new Position(1, 4));
@@ -1080,7 +1081,7 @@ public class TestLexer {
     void nextTokenSemicolon() throws IOException, SourceReaderError, LexicalError {
         String input = ";";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_SEMICOLON, ";", new Position(1, 1));
@@ -1092,7 +1093,7 @@ public class TestLexer {
     void nextTokenSemicolonWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   ;   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_SEMICOLON, ";", new Position(1, 4));
@@ -1104,7 +1105,7 @@ public class TestLexer {
     void nextTokenColon() throws IOException, SourceReaderError, LexicalError {
         String input = ":";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_COLON, ":", new Position(1, 1));
@@ -1116,7 +1117,7 @@ public class TestLexer {
     void nextTokenColonWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   :   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_COLON, ":", new Position(1, 4));
@@ -1128,7 +1129,7 @@ public class TestLexer {
     void nextTokenComma() throws IOException, SourceReaderError, LexicalError {
         String input = ",";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_COMMA, ",", new Position(1, 1));
@@ -1140,7 +1141,7 @@ public class TestLexer {
     void nextTokenCommaWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   ,   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_COMMA, ",", new Position(1, 4));
@@ -1152,7 +1153,7 @@ public class TestLexer {
     void nextTokenDot() throws IOException, SourceReaderError, LexicalError {
         String input = ".";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_DOT, ".", new Position(1, 1));
@@ -1164,7 +1165,7 @@ public class TestLexer {
     void nextTokenDotWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   .   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_DOT, ".", new Position(1, 4));
@@ -1176,7 +1177,7 @@ public class TestLexer {
     void nextTokenLeftBracket() throws IOException, SourceReaderError, LexicalError {
         String input = "(";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_L_BRACKET, "(", new Position(1, 1));
@@ -1188,7 +1189,7 @@ public class TestLexer {
     void nextTokenLeftBracketWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   (   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_L_BRACKET, "(", new Position(1, 4));
@@ -1200,7 +1201,7 @@ public class TestLexer {
     void nextTokenRightBracket() throws IOException, SourceReaderError, LexicalError {
         String input = ")";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_R_BRACKET, ")", new Position(1, 1));
@@ -1212,7 +1213,7 @@ public class TestLexer {
     void nextTokenRightBracketWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   )   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_R_BRACKET, ")", new Position(1, 4));
@@ -1224,7 +1225,7 @@ public class TestLexer {
     void nextTokenLeftSquareBracket() throws IOException, SourceReaderError, LexicalError {
         String input = "[";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_L_S_BRACKET, "[", new Position(1, 1));
@@ -1236,7 +1237,7 @@ public class TestLexer {
     void nextTokenLeftSquareBracketWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   [   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_L_S_BRACKET, "[", new Position(1, 4));
@@ -1248,7 +1249,7 @@ public class TestLexer {
     void nextTokenRightSquareBracket() throws IOException, SourceReaderError, LexicalError {
         String input = "]";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_R_S_BRACKET, "]", new Position(1, 1));
@@ -1260,7 +1261,7 @@ public class TestLexer {
     void nextTokenRightSquareBracketWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   ]   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_R_S_BRACKET, "]", new Position(1, 4));
@@ -1272,7 +1273,7 @@ public class TestLexer {
     void nextTokenLeftCurlyBracket() throws IOException, SourceReaderError, LexicalError {
         String input = "{";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_L_C_BRACKET, "{", new Position(1, 1));
@@ -1284,7 +1285,7 @@ public class TestLexer {
     void nextTokenLeftCurlyBracketWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   {   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_L_C_BRACKET, "{", new Position(1, 4));
@@ -1296,7 +1297,7 @@ public class TestLexer {
     void nextTokenRightCurlyBracket() throws IOException, SourceReaderError, LexicalError {
         String input = "}";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_R_C_BRACKET, "}", new Position(1, 1));
@@ -1308,7 +1309,7 @@ public class TestLexer {
     void nextTokenRightCurlyBracketWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   }   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_R_C_BRACKET, "}", new Position(1, 4));
@@ -1320,7 +1321,7 @@ public class TestLexer {
     void nextTokenComment() throws IOException, SourceReaderError, LexicalError {
         String input = "//\n";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_COMMENT, "", new Position(1, 1));
@@ -1332,7 +1333,7 @@ public class TestLexer {
     void nextTokenCommentWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   //   \n";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_COMMENT, "   ", new Position(1, 4));
@@ -1344,7 +1345,7 @@ public class TestLexer {
     void nextTokenCommentValue() throws IOException, SourceReaderError, LexicalError {
         String input = "// This is a comment@\n";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_COMMENT, " This is a comment@",
@@ -1357,7 +1358,7 @@ public class TestLexer {
     void nextTokenCommentNewLine() throws IOException, SourceReaderError, LexicalError {
         String input = "// This is a comment\n int";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_COMMENT, " This is a comment",
@@ -1376,7 +1377,7 @@ public class TestLexer {
     void nextTokenIntLitSingle() throws IOException, SourceReaderError, LexicalError {
         String input = "1";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_INT_LIT, 1, new Position(1, 1));
@@ -1388,7 +1389,7 @@ public class TestLexer {
     void nextTokenIntLitSingleWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   1   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_INT_LIT, 1, new Position(1, 4));
@@ -1400,7 +1401,7 @@ public class TestLexer {
     void nextTokenIntLitMultiple() throws IOException, SourceReaderError, LexicalError {
         String input = "123";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_INT_LIT, 123, new Position(1, 1));
@@ -1412,7 +1413,7 @@ public class TestLexer {
     void nextTokenIntMax() throws IOException, SourceReaderError, LexicalError {
         String input = "2147483647";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_INT_LIT, 2147483647,
@@ -1425,7 +1426,7 @@ public class TestLexer {
     void nextTokenIntMin() throws IOException, SourceReaderError, LexicalError {
         String input = "0";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_INT_LIT, 0, new Position(1, 1));
@@ -1437,7 +1438,7 @@ public class TestLexer {
     void nextTokenFloatLitBasicLeadingZero() throws IOException, SourceReaderError, LexicalError {
         String input = "0.0";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         TokenType correctType = TokenType.T_FLOAT_LIT;
@@ -1454,7 +1455,7 @@ public class TestLexer {
     void nextTokenFloatLitBasicLeadingZeroWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   0.0   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         TokenType correctType = TokenType.T_FLOAT_LIT;
@@ -1471,7 +1472,7 @@ public class TestLexer {
     void nextTokenFloatLitBasicLeadingOtherNumber() throws IOException, SourceReaderError, LexicalError {
         String input = "1.0";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         TokenType correctType = TokenType.T_FLOAT_LIT;
@@ -1488,7 +1489,7 @@ public class TestLexer {
     void nextTokenFloatLitLeadingOtherNumbers() throws IOException, SourceReaderError, LexicalError {
         String input = "10.0";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         TokenType correctType = TokenType.T_FLOAT_LIT;
@@ -1505,7 +1506,7 @@ public class TestLexer {
     void nextTokenFloatLitBackExtensions() throws IOException, SourceReaderError, LexicalError {
         String input = "1.024";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         TokenType correctType = TokenType.T_FLOAT_LIT;
@@ -1522,7 +1523,7 @@ public class TestLexer {
     void nextTokenFloatLitBothExtensions() throws IOException, SourceReaderError, LexicalError {
         String input = "103.024";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         TokenType correctType = TokenType.T_FLOAT_LIT;
@@ -1539,7 +1540,7 @@ public class TestLexer {
     void nextTokenFloatVerySmall() throws IOException, SourceReaderError, LexicalError {
         String input = "0.00001";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         TokenType correctType = TokenType.T_FLOAT_LIT;
@@ -1556,7 +1557,7 @@ public class TestLexer {
     void nextTokenBoolLitTrue() throws IOException, SourceReaderError, LexicalError {
         String input = "true";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_BOOL_LIT_TRUE, "true",
@@ -1569,7 +1570,7 @@ public class TestLexer {
     void nextTokenBoolLitTrueWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   true   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_BOOL_LIT_TRUE, "true",
@@ -1582,7 +1583,7 @@ public class TestLexer {
     void nextTokenBoolLitFalse() throws IOException, SourceReaderError, LexicalError {
         String input = "false";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_BOOL_LIT_FALSE, "false",
@@ -1595,7 +1596,7 @@ public class TestLexer {
     void nextTokenBoolLitFalseWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   false   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_BOOL_LIT_FALSE, "false",
@@ -1608,7 +1609,7 @@ public class TestLexer {
     void nextTokenCharLit() throws IOException, SourceReaderError, LexicalError {
         String input = "'a'";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_CHAR_LIT, 'a',
@@ -1621,7 +1622,7 @@ public class TestLexer {
     void nextTokenCharLitWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   'a'   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_CHAR_LIT, 'a',
@@ -1634,7 +1635,7 @@ public class TestLexer {
     void nextTokenCharLitNewLine() throws IOException, SourceReaderError, LexicalError {
         String input = "'\\n'";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_CHAR_LIT, '\n',
@@ -1647,7 +1648,7 @@ public class TestLexer {
     void nextTokenCharLitTab() throws IOException, SourceReaderError, LexicalError {
         String input = "'\\t'";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_CHAR_LIT, '\t',
@@ -1660,7 +1661,7 @@ public class TestLexer {
     void nextTokenCharLitSingleQuote() throws IOException, SourceReaderError, LexicalError {
         String input = "'''";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_CHAR_LIT, '\'',
@@ -1673,7 +1674,7 @@ public class TestLexer {
     void nextTokenCharLitDoubleQuotes() throws IOException, SourceReaderError, LexicalError {
         String input = "'\\\"'";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_CHAR_LIT, '"',
@@ -1686,7 +1687,7 @@ public class TestLexer {
     void nextTokenCharLitBackslash() throws IOException, SourceReaderError, LexicalError {
         String input = "'\\\\'";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_CHAR_LIT, '\\', new Position(1, 1));
@@ -1698,7 +1699,7 @@ public class TestLexer {
     void nextTokenStringLitSingleChar() throws IOException, SourceReaderError, LexicalError {
         String input = "\"a\"";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_STRING_LIT, "a", new Position(1, 1));
@@ -1710,7 +1711,7 @@ public class TestLexer {
     void nextTokenStringLitSingleCharWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   \"a\"   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_STRING_LIT, "a", new Position(1, 4));
@@ -1722,7 +1723,7 @@ public class TestLexer {
     void nextTokenStringLitMultipleChars() throws IOException, SourceReaderError, LexicalError {
         String input = "\"abc\"";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_STRING_LIT, "abc", new Position(1, 1));
@@ -1734,7 +1735,7 @@ public class TestLexer {
     void nextTokenStringLitSpecialChars() throws IOException, SourceReaderError, LexicalError {
         String input = "\"a\\\"b\\\\c\"";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_STRING_LIT, "a\"b\\c", new Position(1, 1));
@@ -1746,7 +1747,7 @@ public class TestLexer {
     void nextTokenStringLitSpecialCharsTab() throws IOException, SourceReaderError, LexicalError {
         String input = "\"a\\\\\\\"b\\t\\\\c\"";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_STRING_LIT, "a\\\"b\t\\c", new Position(1, 1));
@@ -1758,7 +1759,7 @@ public class TestLexer {
     void nextTokenStringLitSpecialCharsDoubleQuotes() throws IOException, SourceReaderError, LexicalError {
         String input = "\"a\\\"b\\\\\\\"\\\\c\"";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_STRING_LIT, "a\"b\\\"\\c", new Position(1, 1));
@@ -1770,7 +1771,7 @@ public class TestLexer {
     void nextTokenStringLitSpecialCharsPosixNewLine() throws IOException, SourceReaderError, LexicalError {
         String input = "\"a\\\"b\\\\\\n\\\\c\"";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_STRING_LIT, "a\"b\\\n\\c", new Position(1, 1));
@@ -1782,7 +1783,7 @@ public class TestLexer {
     void nextTokenStringLitSpecialCharsWindowsNewLine() throws IOException, SourceReaderError, LexicalError {
         String input = "\"a\\\"b\\\\\\r\\n\\\\c\"";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_STRING_LIT, "a\"b\\\r\n\\c", new Position(1, 1));
@@ -1794,7 +1795,7 @@ public class TestLexer {
     void nextTokenStringLitCommentSymbolInside() throws IOException, SourceReaderError, LexicalError {
         String input = "\"This is // a  string\"";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_STRING_LIT, "This is // a  string",
@@ -1807,7 +1808,7 @@ public class TestLexer {
     void nextTokenStringMaxLength() throws IOException, SourceReaderError, LexicalError {
         String input = "\"" + "a".repeat(1024) + "\"";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_STRING_LIT, "a".repeat(1024),
@@ -1820,7 +1821,7 @@ public class TestLexer {
     void nextTokenStringLitEmptyString() throws IOException, SourceReaderError, LexicalError {
         String input = "\"\"";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_STRING_LIT, "",
@@ -1833,7 +1834,7 @@ public class TestLexer {
     void nextTokenIdentifierSingleChar() throws IOException, SourceReaderError, LexicalError {
         String input = "A";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_IDENTIFIER, "A", new Position(1, 1));
@@ -1845,7 +1846,7 @@ public class TestLexer {
     void nextTokenIdentifierSingleCharWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   A   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_IDENTIFIER, "A", new Position(1, 4));
@@ -1857,7 +1858,7 @@ public class TestLexer {
     void nextTokenIdentifierSingleCharSmallLetter() throws IOException, SourceReaderError, LexicalError {
         String input = "a";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_IDENTIFIER, "a", new Position(1, 1));
@@ -1869,7 +1870,7 @@ public class TestLexer {
     void nextTokenIdentifierUnderscore() throws IOException, SourceReaderError, LexicalError {
         String input = "_";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_IDENTIFIER, "_", new Position(1, 1));
@@ -1881,7 +1882,7 @@ public class TestLexer {
     void nextTokenIdentifierMultipleChars() throws IOException, SourceReaderError, LexicalError {
         String input = "example_FunctioN6";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_IDENTIFIER, "example_FunctioN6", new Position(1, 1));
@@ -1893,7 +1894,7 @@ public class TestLexer {
     void nextTokenIdentifierKeywordsConcat() throws IOException, SourceReaderError, LexicalError {
         String input = "ifwhile";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_IDENTIFIER, "ifwhile", new Position(1, 1));
@@ -1905,7 +1906,7 @@ public class TestLexer {
     void nextTokenIdentifierMaxLength() throws IOException, SourceReaderError, LexicalError {
         String input = "\"" + "a".repeat(128) + "\"";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_STRING_LIT, "a".repeat(128),
@@ -1918,7 +1919,7 @@ public class TestLexer {
     void nextTokenEOF() throws IOException, SourceReaderError, LexicalError {
         String input = "";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_EOF, -1, new Position(1, 1));
@@ -1930,7 +1931,7 @@ public class TestLexer {
     void nextTokenEOFWhitespaces() throws IOException, SourceReaderError, LexicalError {
         String input = "   ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_EOF, -1, new Position(1, 4));
@@ -1942,7 +1943,7 @@ public class TestLexer {
     void nextTokenInvalidLiteralErrorTooLongChar() {
         String input = "'ab'";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         InvalidLiteralError error = assertThrows(InvalidLiteralError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
@@ -1956,7 +1957,7 @@ public class TestLexer {
     void nextTokenUnterminatedElementErrorChar() {
         String input = "'a";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         UnterminatedElementError error = assertThrows(UnterminatedElementError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
@@ -1970,7 +1971,7 @@ public class TestLexer {
     void nextTokenUnterminatedElementErrorString() {
         String input = "\"abc";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         UnterminatedElementError error = assertThrows(UnterminatedElementError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
@@ -1984,7 +1985,7 @@ public class TestLexer {
     void nextTokenInvalidTokenErrorInvalidIdentifierSymbol() {
         String input = "&";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         InvalidLiteralError error = assertThrows(InvalidLiteralError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
@@ -1998,7 +1999,7 @@ public class TestLexer {
     void nextTokenInvalidTokenErrorInvalidIdentifierLeadingDigit() {
         String input = "2temp";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         NumberStructureError error = assertThrows(NumberStructureError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
@@ -2012,7 +2013,7 @@ public class TestLexer {
     void nextTokenInvalidTokenErrorIdentifierTooLong() {
         String input = "a".repeat(129);
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         IdentifierTooLongError error = assertThrows(IdentifierTooLongError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
@@ -2026,7 +2027,7 @@ public class TestLexer {
     void nextTokenInvalidTokenErrorIntLeadingZero() {
         String input = "012";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         NumberStructureError error = assertThrows(NumberStructureError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
@@ -2040,7 +2041,7 @@ public class TestLexer {
     void nextTokenIntMinimalOverflow() {
         String input = "2147483648";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         NumberOverflowError error = assertThrows(NumberOverflowError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
@@ -2054,7 +2055,7 @@ public class TestLexer {
     void nextTokenIntBigOverflow() {
         String input = "212424423474622348";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         NumberOverflowError error = assertThrows(NumberOverflowError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
@@ -2068,7 +2069,7 @@ public class TestLexer {
     void nextTokenInvalidTokenErrorFloatDotEnding() {
         String input = "3.";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         NumberStructureError error = assertThrows(NumberStructureError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
@@ -2079,10 +2080,24 @@ public class TestLexer {
     }
 
     @Test
+    void nextTokenInvalidTokenTooLongFraction() {
+        String input = "3.0000001";
+        SourceReader sr = new SourceReader(null, new StringReader(input));
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
+
+        FractionTooLongError error = assertThrows(FractionTooLongError.class, lexer::nextToken);
+        String expectedMessage = error.getMessage();
+        String correctMessage = "[FractionTooLongError] line: 1 column: 1 "
+                + "communicate: Fraction cannot be longer than 6 digits. Current length: 7";
+
+        assertEquals(correctMessage, expectedMessage);
+    }
+
+    @Test
     void nextTokenInvalidTokenErrorFloatDotEndingNextLetter() {
         String input = "3.a";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         NumberStructureError error = assertThrows(NumberStructureError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
@@ -2096,7 +2111,7 @@ public class TestLexer {
     void nextTokenInvalidTokenErrorFloatManyDots() {
         String input = "1.5.4";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         NumberStructureError error = assertThrows(NumberStructureError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
@@ -2110,7 +2125,7 @@ public class TestLexer {
     void nextTokenInvalidTokenErrorFloatTooManyNumbersBeforeDot() {
         String input = "01.1";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         NumberStructureError error = assertThrows(NumberStructureError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
@@ -2124,7 +2139,7 @@ public class TestLexer {
     void nextTokenInvalidTokenErrorStringTooLong() {
         String input = "\"" + "a".repeat(1025) + "\"";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         StringTooLongError error = assertThrows(StringTooLongError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
@@ -2138,7 +2153,7 @@ public class TestLexer {
     void nextTokenInvalidTokenErrorStringInvalidEscapeChar() {
         String input = "\"\\c\"";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         UnknownEscapeSequenceError error = assertThrows(UnknownEscapeSequenceError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
@@ -2152,7 +2167,7 @@ public class TestLexer {
     void nextTokenTestMultipleLinesAndColumns() throws IOException, SourceReaderError, LexicalError {
         String input = "int while \n 3232 \t == ";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         lexer.nextToken();
         lexer.nextToken();
@@ -2168,7 +2183,7 @@ public class TestLexer {
     void nextTokenTestCommaAfterNumber() throws LexicalError, IOException, SourceReaderError {
         String input = "3,";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         lexer.nextToken();
         Token result = lexer.nextToken();
@@ -2182,7 +2197,7 @@ public class TestLexer {
     void nextTokenTestMultipleTokensInRowIdentifierCheck() throws IOException, SourceReaderError, LexicalError {
         String input = "x=name;";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         lexer.nextToken();
         lexer.nextToken();
@@ -2198,7 +2213,7 @@ public class TestLexer {
     void nextTokenTestMultipleTokensInRowKeywordCheck() throws IOException, SourceReaderError, LexicalError {
         String input = "x=if;";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         lexer.nextToken();
         lexer.nextToken();
@@ -2214,7 +2229,7 @@ public class TestLexer {
     void nextTokenTestMultipleTokensInRowNumberCheck() throws IOException, SourceReaderError, LexicalError {
         String input = "x=5;";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         lexer.nextToken();
         lexer.nextToken();
@@ -2230,7 +2245,7 @@ public class TestLexer {
     void nextTokenTestMultipleTokensInRowStringCheck() throws IOException, SourceReaderError, LexicalError {
         String input = "x=\"word\";";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         lexer.nextToken();
         lexer.nextToken();
@@ -2246,7 +2261,7 @@ public class TestLexer {
     void nextTokenTestMultipleTokensInRowCharCheck() throws IOException, SourceReaderError, LexicalError {
         String input = "x='a';";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         lexer.nextToken();
         lexer.nextToken();
@@ -2262,7 +2277,7 @@ public class TestLexer {
     void nextTokenTestMultipleTokensInRowSymbolCheck() throws IOException, SourceReaderError, LexicalError {
         String input = "x=5";
         SourceReader sr = new SourceReader(null, new StringReader(input));
-        Lexer lexer = new Lexer(sr, null);
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
 
         lexer.nextToken();
         lexer.nextToken();

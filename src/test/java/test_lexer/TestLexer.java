@@ -2066,6 +2066,20 @@ public class TestLexer {
     }
 
     @Test
+    void nextTokenInvalidTokenErrorLetterAfterNumber() throws IOException, SourceReaderError {
+        String input = "123t";
+        SourceReader sr = new SourceReader(null, new StringReader(input));
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
+
+        NumberStructureError error = assertThrows(NumberStructureError.class, lexer::nextToken);
+        String expectedMessage = error.getMessage();
+        String correctMessage = "[NumberStructureError] line: 1 column: 1 "
+                + "communicate: Number cannot contain letters. Found: 't'";
+
+        assertEquals(correctMessage, expectedMessage);
+    }
+
+    @Test
     void nextTokenInvalidTokenErrorFloatDotEnding() throws IOException, SourceReaderError {
         String input = "3.";
         SourceReader sr = new SourceReader(null, new StringReader(input));
@@ -2284,6 +2298,20 @@ public class TestLexer {
         Token result = lexer.nextToken();
         Token correct = new Token(TokenType.T_INT_LIT, 5,
                 new Position(1, 3));
+
+        assertEquals(correct, result);
+    }
+
+    @Test
+    void nextTokenTestMultipleTokensInRowSymbolAfterNumber() throws IOException, SourceReaderError, LexicalError {
+        String input = "5234=";
+        SourceReader sr = new SourceReader(null, new StringReader(input));
+        Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
+
+        lexer.nextToken();
+        Token result = lexer.nextToken();
+        Token correct = new Token(TokenType.T_ASSIGNMENT, "=",
+                new Position(1, 5));
 
         assertEquals(correct, result);
     }

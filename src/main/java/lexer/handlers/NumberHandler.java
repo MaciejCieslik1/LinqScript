@@ -96,14 +96,15 @@ public class NumberHandler extends TypeHandler{
     private int buildIntegralPart(int charValue, Position position) throws IOException, SourceReaderError,
             LexicalError {
         long integral = Character.getNumericValue(charValue);
+        int lastNumber = 0;
 
         lastChar = sourceReader.nextChar();
         charValue = lastChar.value();
 
         while(Character.isDigit(charValue)) {
-            integral = integral * 10 + Character.getNumericValue(charValue);
-
-            guard.checkIntOverflow(integral, position);
+            lastNumber = Character.getNumericValue(charValue);
+            guard.checkIntOverflow(integral * 10 + lastNumber, position);
+            integral = integral * 10 + lastNumber;
 
             lastChar = sourceReader.nextChar();
             charValue = lastChar.value();

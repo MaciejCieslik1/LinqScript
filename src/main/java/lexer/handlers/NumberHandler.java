@@ -96,7 +96,7 @@ public class NumberHandler extends TypeHandler{
     private int buildIntegralPart(int charValue, Position position) throws IOException, SourceReaderError,
             LexicalError {
         long integral = Character.getNumericValue(charValue);
-        int lastNumber = 0;
+        int lastNumber;
 
         lastChar = sourceReader.nextChar();
         charValue = lastChar.value();

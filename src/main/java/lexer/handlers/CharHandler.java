@@ -34,6 +34,10 @@ public class CharHandler extends TypeHandler {
         lastChar = sourceReader.nextChar();
         charValue = lastChar.value();
 
+        if (lastCharValue == '\'' && charValue != '\'') {
+            return Optional.of(new Token(TokenType.T_CHAR_LIT, '\0', position));
+        }
+
         char label = extractChar(lastCharValue, charValue, position);
 
         lastChar = sourceReader.nextChar();
@@ -45,10 +49,6 @@ public class CharHandler extends TypeHandler {
             SourceReaderError, LexicalError {
         if (charValue == '\'') {
             return (char) lastCharValue;
-        }
-        else if (Character.isWhitespace(charValue)) {
-            guard.checkIfCharNotBackslash(lastCharValue, position);
-            return '\0';
         }
         else if (lastCharValue == '\\') {
             return createEscapeChar(charValue, position);
@@ -78,11 +78,7 @@ public class CharHandler extends TypeHandler {
         charValue = lastChar.value();
 
         guard.checkIfCharNotClosed(charValue, position);
-
-        if (charValue != '\'') {
-            throw new InvalidLiteralError(filename, position,
-                    "char must have exactly one symbol. Found: '" + (char) charValue + "'");
-        }
+        guard.checkIfCharHasMultipleSymbols(charValue, position);
 
         return escapeChar;
     }

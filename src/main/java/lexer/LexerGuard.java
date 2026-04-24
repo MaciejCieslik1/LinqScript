@@ -59,17 +59,17 @@ public record LexerGuard(String filename, int maxIdentifierLength, int maxString
         }
     }
 
-    public void checkIfCharNotBackslash(int charValue, Position position) throws LexicalError {
-        if (charValue != '\'') {
+    public void checkIfCharNotClosed(int charValue, Position position) throws LexicalError {
+        if (Character.isWhitespace(charValue) || charValue == GlobalConfig.EOF_VALUE) {
             throw new UnterminatedElementError(filename, position,
                     "Missing ' symbol as char ending. Found: '" + formatChar(charValue) + "'");
         }
     }
 
-    public void checkIfCharNotClosed(int charValue, Position position) throws LexicalError {
-        if (Character.isWhitespace(charValue) || charValue == GlobalConfig.EOF_VALUE) {
-            throw new UnterminatedElementError(filename, position,
-                    "Missing ' symbol as char ending. Found: '" + formatChar(charValue) + "'");
+    public void checkIfCharHasMultipleSymbols(int charValue, Position position) throws InvalidLiteralError {
+        if (charValue != '\'') {
+            throw new InvalidLiteralError(filename, position,
+                    "char must have exactly one symbol. Found: '" + (char) charValue + "'");
         }
     }
 

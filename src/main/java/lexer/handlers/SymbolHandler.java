@@ -85,10 +85,8 @@ public class SymbolHandler extends TypeHandler {
         return label.toString();
     }
 
-    private Token findNotEqualSymbol(SourceChar currChar, Position position) throws IOException,
-            SourceReaderError, LexicalError {
+    private Token findNotEqualSymbol(SourceChar currChar, Position position) throws LexicalError {
         if (currChar.value() == '=') {
-            setLastChar();
             return new Token(TokenType.T_NOT_EQUAL, "!=", position);
         }
 
@@ -96,33 +94,19 @@ public class SymbolHandler extends TypeHandler {
                 currChar.value() + "'");
     }
 
-    private Token findRelationalSymbol(int charValue, SourceChar currChar, Position position) throws
-            IOException, SourceReaderError {
+    private Token findRelationalSymbol(int charValue, SourceChar currChar, Position position) {
         String tokenId = createTokenId(charValue, currChar);
         TokenType symbolType = SymbolsConfig.SYMBOLS.get(tokenId);
 
         return new Token(symbolType, tokenId, position);
     }
 
-    private String createTokenId(int charValue, SourceChar currChar) throws IOException, SourceReaderError {
+    private String createTokenId(int charValue, SourceChar currChar) {
         if (currChar.value() == '=') {
-            setLastChar();
             return (char) charValue + "=";
         }
 
         lastChar = currChar;
         return String.valueOf((char) charValue);
-    }
-
-    private void setLastChar() throws IOException, SourceReaderError {
-        SourceChar currChar = sourceReader.nextChar();
-        int currValue = currChar.value();
-
-        if (Character.isWhitespace(currValue)) {
-            lastChar = null;
-        }
-        else {
-            lastChar = currChar;
-        }
     }
 }

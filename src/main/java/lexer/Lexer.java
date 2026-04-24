@@ -19,10 +19,10 @@ public class Lexer {
     private final List<TypeHandler> handlers;
 
     public Lexer(SourceReader sourceReader, String filename, int maxIdentifierLength, int maxStringLength,
-                 int maxFractionLength) {
+             int maxFractionLength) throws IOException, SourceReaderError {
         this.sourceReader = sourceReader;
         this.filename = filename;
-        this.lastChar = null;
+        this.lastChar = sourceReader.nextChar();
         LexerGuard guard = new LexerGuard(filename, maxIdentifierLength, maxStringLength, maxFractionLength);
 
         this.handlers = List.of(new IdentifierHandler(filename, guard, sourceReader),
@@ -30,6 +30,8 @@ public class Lexer {
                                 new StringHandler(filename, guard, sourceReader),
                                 new CharHandler(filename, guard, sourceReader),
                                 new SymbolHandler(filename, guard, sourceReader));
+
+
     }
 
     public Token nextToken() throws IOException, SourceReaderError, LexicalError {
@@ -37,22 +39,13 @@ public class Lexer {
     }
 
     private SourceChar getFirstChar() throws IOException, SourceReaderError {
-        SourceChar currentChar = readChar();
+        SourceChar currentChar = lastChar;
 
         while (Character.isWhitespace(currentChar.value())) {
-            currentChar = readChar();
+            currentChar = sourceReader.nextChar();
         }
 
         return currentChar;
-    }
-
-    private SourceChar readChar() throws IOException, SourceReaderError {
-        if (lastChar != null) {
-            SourceChar currentChar = lastChar;
-            lastChar = null;
-            return currentChar;
-        }
-        return sourceReader.nextChar();
     }
 
     private Token recognizeToken(SourceChar currentChar) throws IOException, SourceReaderError, LexicalError  {

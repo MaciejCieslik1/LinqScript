@@ -1940,7 +1940,7 @@ public class TestLexer {
     }
 
     @Test
-    void nextTokenInvalidLiteralErrorTooLongChar() {
+    void nextTokenInvalidLiteralErrorTooLongChar() throws IOException, SourceReaderError {
         String input = "'ab'";
         SourceReader sr = new SourceReader(null, new StringReader(input));
         Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
@@ -1954,7 +1954,7 @@ public class TestLexer {
     }
 
     @Test
-    void nextTokenUnterminatedElementErrorChar() {
+    void nextTokenUnterminatedElementErrorChar() throws IOException, SourceReaderError {
         String input = "'a";
         SourceReader sr = new SourceReader(null, new StringReader(input));
         Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
@@ -1968,7 +1968,7 @@ public class TestLexer {
     }
 
     @Test
-    void nextTokenUnterminatedElementErrorString() {
+    void nextTokenUnterminatedElementErrorString() throws IOException, SourceReaderError {
         String input = "\"abc";
         SourceReader sr = new SourceReader(null, new StringReader(input));
         Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
@@ -1982,7 +1982,7 @@ public class TestLexer {
     }
 
     @Test
-    void nextTokenInvalidTokenErrorInvalidIdentifierSymbol() {
+    void nextTokenInvalidTokenErrorInvalidIdentifierSymbol() throws IOException, SourceReaderError {
         String input = "&";
         SourceReader sr = new SourceReader(null, new StringReader(input));
         Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
@@ -1996,7 +1996,7 @@ public class TestLexer {
     }
 
     @Test
-    void nextTokenInvalidTokenErrorInvalidIdentifierLeadingDigit() {
+    void nextTokenInvalidTokenErrorInvalidIdentifierLeadingDigit() throws IOException, SourceReaderError {
         String input = "2temp";
         SourceReader sr = new SourceReader(null, new StringReader(input));
         Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
@@ -2010,7 +2010,7 @@ public class TestLexer {
     }
 
     @Test
-    void nextTokenInvalidTokenErrorIdentifierTooLong() {
+    void nextTokenInvalidTokenErrorIdentifierTooLong() throws IOException, SourceReaderError {
         String input = "a".repeat(129);
         SourceReader sr = new SourceReader(null, new StringReader(input));
         Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
@@ -2024,7 +2024,7 @@ public class TestLexer {
     }
 
     @Test
-    void nextTokenInvalidTokenErrorIntLeadingZero() {
+    void nextTokenInvalidTokenErrorIntLeadingZero() throws IOException, SourceReaderError {
         String input = "012";
         SourceReader sr = new SourceReader(null, new StringReader(input));
         Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
@@ -2038,7 +2038,7 @@ public class TestLexer {
     }
 
     @Test
-    void nextTokenIntMinimalOverflow() {
+    void nextTokenIntMinimalOverflow() throws IOException, SourceReaderError {
         String input = "2147483648";
         SourceReader sr = new SourceReader(null, new StringReader(input));
         Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
@@ -2052,7 +2052,7 @@ public class TestLexer {
     }
 
     @Test
-    void nextTokenIntBigOverflow() {
+    void nextTokenIntBigOverflow() throws IOException, SourceReaderError {
         String input = "212424423474622348";
         SourceReader sr = new SourceReader(null, new StringReader(input));
         Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
@@ -2066,7 +2066,7 @@ public class TestLexer {
     }
 
     @Test
-    void nextTokenInvalidTokenErrorFloatDotEnding() {
+    void nextTokenInvalidTokenErrorFloatDotEnding() throws IOException, SourceReaderError {
         String input = "3.";
         SourceReader sr = new SourceReader(null, new StringReader(input));
         Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
@@ -2080,7 +2080,7 @@ public class TestLexer {
     }
 
     @Test
-    void nextTokenInvalidTokenTooLongFraction() {
+    void nextTokenInvalidTokenTooLongFraction() throws IOException, SourceReaderError {
         String input = "3.0000001";
         SourceReader sr = new SourceReader(null, new StringReader(input));
         Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
@@ -2094,7 +2094,7 @@ public class TestLexer {
     }
 
     @Test
-    void nextTokenInvalidTokenErrorFloatDotEndingNextLetter() {
+    void nextTokenInvalidTokenErrorFloatDotEndingNextLetter() throws IOException, SourceReaderError {
         String input = "3.a";
         SourceReader sr = new SourceReader(null, new StringReader(input));
         Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
@@ -2108,7 +2108,7 @@ public class TestLexer {
     }
 
     @Test
-    void nextTokenInvalidTokenErrorFloatManyDots() {
+    void nextTokenInvalidTokenErrorFloatManyDots() throws IOException, SourceReaderError {
         String input = "1.5.4";
         SourceReader sr = new SourceReader(null, new StringReader(input));
         Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
@@ -2122,7 +2122,7 @@ public class TestLexer {
     }
 
     @Test
-    void nextTokenInvalidTokenErrorFloatTooManyNumbersBeforeDot() {
+    void nextTokenInvalidTokenErrorFloatTooManyNumbersBeforeDot() throws IOException, SourceReaderError {
         String input = "01.1";
         SourceReader sr = new SourceReader(null, new StringReader(input));
         Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
@@ -2136,7 +2136,7 @@ public class TestLexer {
     }
 
     @Test
-    void nextTokenInvalidTokenErrorStringTooLong() {
+    void nextTokenInvalidTokenErrorStringTooLong() throws IOException, SourceReaderError {
         String input = "\"" + "a".repeat(1025) + "\"";
         SourceReader sr = new SourceReader(null, new StringReader(input));
         Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);
@@ -2150,7 +2150,7 @@ public class TestLexer {
     }
 
     @Test
-    void nextTokenInvalidTokenErrorStringInvalidEscapeChar() {
+    void nextTokenInvalidTokenErrorStringInvalidEscapeChar() throws IOException, SourceReaderError {
         String input = "\"\\c\"";
         SourceReader sr = new SourceReader(null, new StringReader(input));
         Lexer lexer = new Lexer(sr, null, GlobalConfig.MAX_IDENTIFIER_LENGTH, GlobalConfig.MAX_STRING_LENGTH, GlobalConfig.MAX_FRACTION_LENGTH);

@@ -1,9 +1,11 @@
 package parser.nodes;
 
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import source_reader.Position;
 
 @Getter
+@EqualsAndHashCode(callSuper = true)
 public abstract class DoubleChildNode extends Node {
     private final Node leftChild;
     private final Node rightChild;

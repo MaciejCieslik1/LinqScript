@@ -1,9 +1,11 @@
 package parser.nodes;
 
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import source_reader.Position;
 
 @Getter
+@EqualsAndHashCode
 public abstract class Node {
     private final Position position;
 

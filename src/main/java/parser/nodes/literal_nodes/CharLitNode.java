@@ -1,16 +1,13 @@
 package parser.nodes.literal_nodes;
 
 import lombok.Getter;
-import parser.nodes.Node;
 import source_reader.Position;
 
 @Getter
-public class CharLitNode extends Node {
-    private final char value;
+public class CharLitNode extends LitNode<Character> {
 
     public CharLitNode(Position position, char value) {
-        super(position);
-        this.value = value;
+        super(position, value);
     }
 
     @Override

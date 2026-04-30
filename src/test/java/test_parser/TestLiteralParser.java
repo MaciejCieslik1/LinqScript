@@ -28,9 +28,9 @@ public class TestLiteralParser {
         String correctVisualization = "Program[bool(true)]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
-        assertInstanceOf(BoolLitNode.class, result.getStatements().get(0));
-        assertEquals(correctValue, ((BoolLitNode) result.getStatements().get(0)).isValue());
-        assertEquals(correctPosition, result.getStatements().get(0).getPosition());
+        assertInstanceOf(BoolLitNode.class, result.getChildren().get(0));
+        assertEquals(correctValue, ((BoolLitNode) result.getChildren().get(0)).getValue());
+        assertEquals(correctPosition, result.getChildren().get(0).getPosition());
         assertEquals(correctVisualization, result.toString());
         assertEquals(correctErrorHandler, parser.getErrorHandler());
     }
@@ -46,9 +46,9 @@ public class TestLiteralParser {
         String correctVisualization = "Program[bool(false)]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
-        assertInstanceOf(BoolLitNode.class, result.getStatements().get(0));
-        assertEquals(correctValue, ((BoolLitNode) result.getStatements().get(0)).isValue());
-        assertEquals(correctPosition, result.getStatements().get(0).getPosition());
+        assertInstanceOf(BoolLitNode.class, result.getChildren().get(0));
+        assertEquals(correctValue, ((BoolLitNode) result.getChildren().get(0)).getValue());
+        assertEquals(correctPosition, result.getChildren().get(0).getPosition());
         assertEquals(correctVisualization, result.toString());
         assertEquals(correctErrorHandler, parser.getErrorHandler());
     }
@@ -64,9 +64,9 @@ public class TestLiteralParser {
         String correctVisualization = "Program[int(523)]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
-        assertInstanceOf(IntLitNode.class, result.getStatements().get(0));
-        assertEquals(correctValue, ((IntLitNode) result.getStatements().get(0)).getValue());
-        assertEquals(correctPosition, result.getStatements().get(0).getPosition());
+        assertInstanceOf(IntLitNode.class, result.getChildren().get(0));
+        assertEquals(correctValue, ((IntLitNode) result.getChildren().get(0)).getValue());
+        assertEquals(correctPosition, result.getChildren().get(0).getPosition());
         assertEquals(correctVisualization, result.toString());
         assertEquals(correctErrorHandler, parser.getErrorHandler());
     }
@@ -82,9 +82,9 @@ public class TestLiteralParser {
         String correctVisualization = "Program[float(123.12)]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
-        assertInstanceOf(FloatLitNode.class, result.getStatements().get(0));
-        assertEquals(correctValue, ((FloatLitNode) result.getStatements().get(0)).getValue());
-        assertEquals(correctPosition, result.getStatements().get(0).getPosition());
+        assertInstanceOf(FloatLitNode.class, result.getChildren().get(0));
+        assertEquals(correctValue, ((FloatLitNode) result.getChildren().get(0)).getValue());
+        assertEquals(correctPosition, result.getChildren().get(0).getPosition());
         assertEquals(correctVisualization, result.toString());
         assertEquals(correctErrorHandler, parser.getErrorHandler());
     }
@@ -100,9 +100,9 @@ public class TestLiteralParser {
         String correctVisualization = "Program[char(a)]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
-        assertInstanceOf(CharLitNode.class, result.getStatements().get(0));
-        assertEquals(correctValue, ((CharLitNode) result.getStatements().get(0)).getValue());
-        assertEquals(correctPosition, result.getStatements().get(0).getPosition());
+        assertInstanceOf(CharLitNode.class, result.getChildren().get(0));
+        assertEquals(correctValue, ((CharLitNode) result.getChildren().get(0)).getValue());
+        assertEquals(correctPosition, result.getChildren().get(0).getPosition());
         assertEquals(correctVisualization, result.toString());
         assertEquals(correctErrorHandler, parser.getErrorHandler());
     }
@@ -118,9 +118,9 @@ public class TestLiteralParser {
         String correctVisualization = "Program[String(test)]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
-        assertInstanceOf(StringLitNode.class, result.getStatements().get(0));
-        assertEquals(correctValue, ((StringLitNode) result.getStatements().get(0)).getValue());
-        assertEquals(correctPosition, result.getStatements().get(0).getPosition());
+        assertInstanceOf(StringLitNode.class, result.getChildren().get(0));
+        assertEquals(correctValue, ((StringLitNode) result.getChildren().get(0)).getValue());
+        assertEquals(correctPosition, result.getChildren().get(0).getPosition());
         assertEquals(correctVisualization, result.toString());
         assertEquals(correctErrorHandler, parser.getErrorHandler());
     }

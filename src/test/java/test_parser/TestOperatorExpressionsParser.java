@@ -323,8 +323,8 @@ public class TestOperatorExpressionsParser {
     }
 
     @Test
-    public void parseArithmeticExpressionWithBracketsThreeFactorsIn() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+    public void parseArithmeticExpressionWithBracketsThreeFactorsIn() throws IOException, SourceReaderError,
+            LexicalError, ParserError {
         String input = "(5 - 2 + 4) * 3";
         Parser parser = Utils.createParser(input);
 
@@ -338,8 +338,8 @@ public class TestOperatorExpressionsParser {
     }
 
     @Test
-    public void parseArithmeticExpressionWithBracketsAdvancedExample() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+    public void parseArithmeticExpressionWithBracketsAdvancedExample() throws IOException, SourceReaderError,
+            LexicalError, ParserError {
         String input = "4 / - (5 - 2 + 4) + 3";
         Parser parser = Utils.createParser(input);
 
@@ -347,6 +347,94 @@ public class TestOperatorExpressionsParser {
         String correctVisualization =
             "Program[additive(+, multiplicative(/, int(4), unary(-, additive(+, additive(-, int(5), int(2)), "
             + "int(4)), int(3)))]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseLogicalExpressionAnd() throws IOException, SourceReaderError, LexicalError, ParserError {
+        String input = "true and false";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization =
+                "Program[logical(and, bool(true), bool(false)]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseLogicalExpressionOr() throws IOException, SourceReaderError, LexicalError, ParserError {
+        String input = "true or false";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization =
+                "Program[logical(or, bool(true), bool(false)]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseLogicalExpressionPriorityAndFirst() throws IOException, SourceReaderError, LexicalError,
+            ParserError {
+        String input = "true and false or 2";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization =
+                "Program[logical(or, logical(and, bool(true), bool(false)), int(2)]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseLogicalExpressionPriorityOrFirst() throws IOException, SourceReaderError, LexicalError,
+            ParserError {
+        String input = "true or false and 2";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization =
+                "Program[logical(or, bool(true), logical(and, bool(false), int(2)))]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseLogicalExpressionBracket() throws IOException, SourceReaderError, LexicalError,
+            ParserError {
+        String input = "(true or false) and 2";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization =
+                "Program[logical(and, logical(or, bool(true), bool(false)), int(2))]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseLogicalExpressionBracketUnary() throws IOException, SourceReaderError, LexicalError,
+            ParserError {
+        String input = "-(true or false) and 2";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization =
+                "Program[logical(and, unary(-, logical(or, bool(true), bool(false))), int(2))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());

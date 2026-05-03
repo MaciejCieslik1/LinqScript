@@ -1,11 +1,11 @@
 package parser.nodes.literal_nodes;
 
 import lombok.Getter;
-import parser.nodes.Node;
+import parser.nodes.expression_nodes.ExpressionNode;
 import source_reader.Position;
 
 @Getter
-public abstract class LitNode<T> extends Node {
+public abstract class LitNode<T> extends ExpressionNode {
     private final T value;
 
     public LitNode(Position position, T value) {

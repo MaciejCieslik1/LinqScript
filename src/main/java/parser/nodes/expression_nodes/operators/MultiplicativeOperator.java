@@ -1,4 +1,4 @@
-package parser.nodes.operator_nodes.operator_enums;
+package parser.nodes.expression_nodes.operators;
 
 public enum MultiplicativeOperator {
     MULTIPLICATION,

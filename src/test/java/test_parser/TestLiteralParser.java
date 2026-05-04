@@ -7,7 +7,6 @@ import parser.Parser;
 import parser.exceptions.ParserError;
 import parser.nodes.literal_nodes.*;
 import parser.nodes.ProgramNode;
-import source_reader.Position;
 import source_reader.exceptions.SourceReaderError;
 
 import java.io.IOException;
@@ -19,108 +18,145 @@ import static org.junit.jupiter.api.Assertions.*;
 public class TestLiteralParser {
     @Test
     public void parseBoolLiteralTrue() throws IOException, SourceReaderError, LexicalError, ParserError {
-        String input = "true";
+        String input = "func bool main() {return true;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        boolean correctValue = true;
-        Position correctPosition = new Position(1, 1);
-        String correctVisualization = "Program[bool(true)]";
+        String correctVisualization = "Program[Function(Type(bool), String(main), Parameters(), " +
+            "Block(Return(Type(bool), Value(true))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
-        assertInstanceOf(BoolLitNode.class, result.getChildren().get(0));
-        assertEquals(correctValue, ((BoolLitNode) result.getChildren().get(0)).getValue());
-        assertEquals(correctPosition, result.getChildren().get(0).getPosition());
         assertEquals(correctVisualization, result.toString());
         assertEquals(correctErrorHandler, parser.getErrorHandler());
     }
 
     @Test
     public void parseBoolLiteralFalse() throws IOException, SourceReaderError, LexicalError, ParserError {
-        String input = "false";
+        String input = "func bool main() {return false;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        boolean correctValue = false;
-        Position correctPosition = new Position(1, 1);
-        String correctVisualization = "Program[bool(false)]";
+        String correctVisualization = "Program[Function(Type(bool), String(main), Parameters(), " +
+                "Block(Return(Type(bool), Value(false))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
-        assertInstanceOf(BoolLitNode.class, result.getChildren().get(0));
-        assertEquals(correctValue, ((BoolLitNode) result.getChildren().get(0)).getValue());
-        assertEquals(correctPosition, result.getChildren().get(0).getPosition());
         assertEquals(correctVisualization, result.toString());
         assertEquals(correctErrorHandler, parser.getErrorHandler());
     }
 
     @Test
     public void parseIntLiteral() throws IOException, SourceReaderError, LexicalError, ParserError {
-        String input = "523";
+        String input = "func int main() {return 523;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        int correctValue = 523;
-        Position correctPosition = new Position(1, 1);
-        String correctVisualization = "Program[int(523)]";
+        String correctVisualization = "Program[Function(Type(int), String(main), Parameters(), " +
+                "Block(Return(Type(int), Value(523))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
-        assertInstanceOf(IntLitNode.class, result.getChildren().get(0));
-        assertEquals(correctValue, ((IntLitNode) result.getChildren().get(0)).getValue());
-        assertEquals(correctPosition, result.getChildren().get(0).getPosition());
         assertEquals(correctVisualization, result.toString());
         assertEquals(correctErrorHandler, parser.getErrorHandler());
     }
 
     @Test
     public void parseFloatLiteral() throws IOException, SourceReaderError, LexicalError, ParserError {
-        String input = "123.12";
+        String input = "func float main() {return 123.13;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        float correctValue = 123.12f;
-        Position correctPosition = new Position(1, 1);
-        String correctVisualization = "Program[float(123.12)]";
+        String correctVisualization = "Program[Function(Type(float), String(main), Parameters(), " +
+                "Block(Return(Type(float), Value(123.13))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
-        assertInstanceOf(FloatLitNode.class, result.getChildren().get(0));
-        assertEquals(correctValue, ((FloatLitNode) result.getChildren().get(0)).getValue());
-        assertEquals(correctPosition, result.getChildren().get(0).getPosition());
         assertEquals(correctVisualization, result.toString());
         assertEquals(correctErrorHandler, parser.getErrorHandler());
     }
 
     @Test
     public void parseCharLiteral() throws IOException, SourceReaderError, LexicalError, ParserError {
-        String input = "'a'";
+        String input = "func char main() {return 'a';}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        char correctValue = 'a';
-        Position correctPosition = new Position(1, 1);
-        String correctVisualization = "Program[char(a)]";
+        String correctVisualization = "Program[Function(Type(char), String(main), Parameters(), " +
+                "Block(Return(Type(char), Value('a'))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
-        assertInstanceOf(CharLitNode.class, result.getChildren().get(0));
-        assertEquals(correctValue, ((CharLitNode) result.getChildren().get(0)).getValue());
-        assertEquals(correctPosition, result.getChildren().get(0).getPosition());
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseFuncidLiteral() throws IOException, SourceReaderError, LexicalError, ParserError {
+        String input = "func funcid main() {funcid name = \"test\"; return name;}";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization = "Program[Function(Type(funcid), String(main), Parameters(), " +
+                "Block(Declaration(Type(funcid), Identifier(name), funcid(\"test\")), Return(Type(funcid), " +
+                "Identifier(name))))]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
         assertEquals(correctVisualization, result.toString());
         assertEquals(correctErrorHandler, parser.getErrorHandler());
     }
 
     @Test
     public void parseStringLiteral() throws IOException, SourceReaderError, LexicalError, ParserError {
-        String input = "\"test\"";
+        String input = "func String main() {return \"Test\";}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctValue = "test";
-        Position correctPosition = new Position(1, 1);
-        String correctVisualization = "Program[String(test)]";
+        String correctVisualization = "Program[Function(Type(String), String(main), Parameters(), " +
+                "Block(Return(Type(String), Value(\"Test\"))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
-        assertInstanceOf(StringLitNode.class, result.getChildren().get(0));
-        assertEquals(correctValue, ((StringLitNode) result.getChildren().get(0)).getValue());
-        assertEquals(correctPosition, result.getChildren().get(0).getPosition());
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseComplexDictLiteral() throws IOException, SourceReaderError, LexicalError, ParserError {
+        String input = "func Dict<String, int> main() {Dict<String, int> grades = " +
+            "{\"Bob\": 4, \"Sue\": 3}; return grades;}";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization = "Program[Function(Type(Dict<String, int>), String(main), Parameters(), " +
+                "Block(Declaration(Type(Dict<String, int>), Identifier(grades), " +
+                "Pairs({\"Bob\", 4}, {\"Sue\", 3})), Return(Type(Dict<String, int>), Identifier(grades))))]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseComplexListLiteral() throws IOException, SourceReaderError, LexicalError, ParserError {
+        String input = "func List<int> main() {List<int> grades = [1, 2]; return grades;}";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization = "Program[Function(Type(List<int>), String(main), Parameters(), " +
+                "Block(Declaration(Type(List<int>), Identifier(grades), " +
+                "Elements([1, 2])), Return(Type(List<int>), Identifier(grades))))]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseComplexTupleLiteral() throws IOException, SourceReaderError, LexicalError, ParserError {
+        String input = "func Tuple<int, bool> main() {Tuple<int, bool> info = <1, true>; return info;}";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization = "Program[Function(Type(Tuple<int, bool>), String(main), Parameters(), " +
+                "Block(Declaration(Type(Tuple<int, bool>), Identifier(info), " +
+                "Elements(<1, true>)), Return(Type(Tuple<int, bool>), Identifier(info))))]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
         assertEquals(correctVisualization, result.toString());
         assertEquals(correctErrorHandler, parser.getErrorHandler());
     }

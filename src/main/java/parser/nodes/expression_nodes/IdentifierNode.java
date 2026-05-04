@@ -1,8 +1,7 @@
-package parser.nodes;
+package parser.nodes.expression_nodes;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
-import parser.nodes.expression_nodes.ExpressionNode;
 import source_reader.Position;
 
 @Getter

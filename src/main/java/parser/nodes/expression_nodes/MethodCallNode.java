@@ -2,6 +2,7 @@ package parser.nodes.expression_nodes;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import parser.nodes.Node;
 import source_reader.Position;
 
 import java.util.List;
@@ -11,10 +12,9 @@ import java.util.List;
 public class MethodCallNode extends ExpressionNode {
     private final ExpressionNode object;
     private final String methodName;
-    private final List<ExpressionNode> arguments;
+    private final List<Node> arguments;
 
-    public MethodCallNode(Position position, ExpressionNode object, String methodName,
-                          List<ExpressionNode> arguments) {
+    public MethodCallNode(Position position, ExpressionNode object, String methodName, List<Node> arguments) {
         super(position);
         this.object = object;
         this.methodName = methodName;

@@ -20,11 +20,11 @@ public class LinqQueryNode extends ExpressionNode {
     private final List<ExpressionNode> expressions;
     private final AggregateFunctionNode aggregateFunction;
 
-    public LinqQueryNode(Position position, String valueName, ExpressionNode source, ExpressionNode condition,
-         OrderByNode ordering, IntLitNode takeAmount, List<ExpressionNode> expressions,
+    public LinqQueryNode(Position position, String keyName, String valueName, ExpressionNode source,
+         ExpressionNode condition, OrderByNode ordering, IntLitNode takeAmount, List<ExpressionNode> expressions,
          AggregateFunctionNode aggregateFunction) {
         super(position);
-        this.keyName = valueName;
+        this.keyName = keyName;
         this.valueName = valueName;
         this.source = source;
         this.condition = condition;

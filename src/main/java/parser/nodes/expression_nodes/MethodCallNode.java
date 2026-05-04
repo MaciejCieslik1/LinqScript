@@ -12,9 +12,10 @@ import java.util.List;
 public class MethodCallNode extends ExpressionNode {
     private final ExpressionNode object;
     private final String methodName;
-    private final List<Node> arguments;
+    private final List<ExpressionNode> arguments;
 
-    public MethodCallNode(Position position, ExpressionNode object, String methodName, List<Node> arguments) {
+    public MethodCallNode(Position position, ExpressionNode object, String methodName,
+            List<ExpressionNode> arguments) {
         super(position);
         this.object = object;
         this.methodName = methodName;

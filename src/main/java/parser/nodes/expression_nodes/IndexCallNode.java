@@ -9,9 +9,9 @@ import source_reader.Position;
 @EqualsAndHashCode(callSuper=true)
 public class IndexCallNode extends ExpressionNode {
     private final ExpressionNode object;
-    private final Node index;
+    private final ExpressionNode index;
 
-    public IndexCallNode(Position position, ExpressionNode object, Node index) {
+    public IndexCallNode(Position position, ExpressionNode object, ExpressionNode index) {
         super(position);
         this.object = object;
         this.index = index;

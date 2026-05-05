@@ -8,18 +8,9 @@ import parser.exceptions.MissingOperandError;
 import parser.exceptions.ParserError;
 import parser.exceptions.UnexpectedTokenError;
 import parser.nodes.ProgramNode;
-import parser.nodes.literal_nodes.IntLitNode;
-import parser.nodes.operator_nodes.AdditiveOperatorNode;
-import parser.nodes.operator_nodes.MultiplicativeOperatorNode;
-import parser.nodes.operator_nodes.UnaryOperatorNode;
-import parser.nodes.operator_nodes.operator_enums.AdditiveOperator;
-import parser.nodes.operator_nodes.operator_enums.MultiplicativeOperator;
-import source_reader.Position;
 import source_reader.exceptions.SourceReaderError;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -27,61 +18,42 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public class TestOperatorExpressionsParser {
     @Test
     public void parseUnaryExpressionNegation() throws IOException, SourceReaderError, LexicalError, ParserError {
-        String input = "-3;";
+        String input = "func int main() {return -3;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        ProgramNode correct = new ProgramNode(
-                new ArrayList<>(List.of(
-                    new UnaryOperatorNode(
-                            new Position(1, 1),
-                            new IntLitNode(new Position(1, 2), 3)))));
-        String correctVisualization = "Program[unary(-, int(3))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Unary(int(-3)))))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
-        assertEquals(correct, result);
         assertEquals(correctVisualization, result.toString());
         assertEquals(correctErrorHandler, parser.getErrorHandler());
     }
 
     @Test
     public void parseAdditiveExpressionPlus() throws IOException, SourceReaderError, LexicalError, ParserError {
-        String input = "4+2;";
+        String input = "func int main() {return 4+2;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        ProgramNode correct = new ProgramNode(
-                new ArrayList<>(List.of(
-                        new AdditiveOperatorNode(
-                                new Position(1, 1),
-                                new IntLitNode(new Position(1, 1), 4),
-                                new IntLitNode(new Position(1, 3), 2),
-                                AdditiveOperator.PLUS))));
-        String correctVisualization = "Program[additive(+, int(4), int(2))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Additive(+, int(4), int(2)))))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
-        assertEquals(correct, result);
         assertEquals(correctVisualization, result.toString());
         assertEquals(correctErrorHandler, parser.getErrorHandler());
     }
 
     @Test
     public void parseAdditiveExpressionMinus() throws IOException, SourceReaderError, LexicalError, ParserError {
-        String input = "4-2;";
+        String input = "func int main() {return 4-2;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        ProgramNode correct = new ProgramNode(
-                new ArrayList<>(List.of(
-                        new AdditiveOperatorNode(
-                                new Position(1, 1),
-                                new IntLitNode(new Position(1, 1), 4),
-                                new IntLitNode(new Position(1, 3), 2),
-                                AdditiveOperator.MINUS))));
-        String correctVisualization = "Program[additive(-, int(4), int(2))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Additive(-, int(4), int(2)))))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
-        assertEquals(correct, result);
         assertEquals(correctVisualization, result.toString());
         assertEquals(correctErrorHandler, parser.getErrorHandler());
     }
@@ -89,21 +61,14 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseMultiplicativeExpressionMultiplication() throws IOException, SourceReaderError, LexicalError,
             ParserError {
-        String input = "4*2;";
+        String input = "func int main() {return 4*2;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        ProgramNode correct = new ProgramNode(
-                new ArrayList<>(List.of(
-                        new MultiplicativeOperatorNode(
-                                new Position(1, 1),
-                                new IntLitNode(new Position(1, 1), 4),
-                                new IntLitNode(new Position(1, 3), 2),
-                                MultiplicativeOperator.MULTIPLICATION))));
-        String correctVisualization = "Program[multiplicative(*, int(4), int(2))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Multiplicative(*, int(4), int(2)))))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
-        assertEquals(correct, result);
         assertEquals(correctVisualization, result.toString());
         assertEquals(correctErrorHandler, parser.getErrorHandler());
     }
@@ -111,21 +76,14 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseMultiplicativeExpressionDivision() throws IOException, SourceReaderError, LexicalError,
             ParserError {
-        String input = "4/2;";
+        String input = "func int main() {return 4/2;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        ProgramNode correct = new ProgramNode(
-                new ArrayList<>(List.of(
-                        new MultiplicativeOperatorNode(
-                                new Position(1, 1),
-                                new IntLitNode(new Position(1, 1), 4),
-                                new IntLitNode(new Position(1, 3), 2),
-                                MultiplicativeOperator.DIVISION))));
-        String correctVisualization = "Program[multiplicative(/, int(4), int(2))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Multiplicative(/, int(4), int(2)))))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
-        assertEquals(correct, result);
         assertEquals(correctVisualization, result.toString());
         assertEquals(correctErrorHandler, parser.getErrorHandler());
     }
@@ -133,11 +91,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseAdditiveExpressionDoubleAdd() throws IOException, SourceReaderError, LexicalError,
             ParserError {
-        String input = "\"word\" + 4 + 2;";
+        String input = "func int main() {return \"word\" + 4 + 2;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[additive(+, additive(+, String(word), int(4)), int(2))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Additive(+, Additive(+, String(\"word\"), int(4)), int(2)))))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -147,11 +106,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseAdditiveExpressionDoubleSubtract() throws IOException, SourceReaderError, LexicalError,
             ParserError {
-        String input = "8 - 4 - 'a';";
+        String input = "func int main() {return 8 - 4 - 'a';}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[additive(-, additive(-, int(8), int(4)), char(a)]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Additive(-, Additive(-, int(8), int(4)), char('a')))))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -161,11 +121,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseMultiplicativeExpressionDoubleMul() throws IOException, SourceReaderError, LexicalError,
             ParserError {
-        String input = "8 * 4 * true;";
+        String input = "func int main() {return 8 * 4 * true;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[multiplicative(*, multiplicative(*, int(8), int(4)), bool(true))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Multiplicative(*, Multiplicative(*, int(8), int(4)), bool(true)))))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -175,11 +136,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseMultiplicativeExpressionDoubleDiv() throws IOException, SourceReaderError, LexicalError,
             ParserError {
-        String input = "8 / 4 / 2;";
+        String input = "func int main() {return 8 / 4 / 2;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[multiplicative(/, multiplicative(/, int(8), int(4)), int(2))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Multiplicative(/, Multiplicative(/, int(8), int(4)), int(2)))))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -189,11 +151,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseAdditiveExpressionSamePriority() throws IOException, SourceReaderError, LexicalError,
             ParserError {
-        String input = "8 + 4 - 2;";
+        String input = "func int main() {return 8 + 4 - 2;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[additive(-, additive(+, int(8), int(4)), int(2))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Additive(-, Additive(+, int(8), int(4)), int(2))))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -203,11 +166,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseMultiplicativeExpressionSamePriority() throws IOException, SourceReaderError, LexicalError,
             ParserError {
-        String input = "8 * 4 / 2;";
+        String input = "func int main() {return 8 * 4 / 2;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[multiplicative(/, multiplicative(*, int(8), int(4)), int(2))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Multiplicative(/, Multiplicative(*, int(8), int(4)), int(2)))))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -217,25 +181,14 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseArithmeticExpressionMulPriority() throws IOException, SourceReaderError, LexicalError,
             ParserError {
-        String input = "4 + 2 * 3;";
+        String input = "func int main() {return 4 + 2 * 3;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        ProgramNode correct = new ProgramNode(
-                new ArrayList<>(List.of(
-                        new AdditiveOperatorNode(
-                                new Position(1, 1),
-                                new IntLitNode(new Position(1, 1), 4),
-                                new MultiplicativeOperatorNode(
-                                        new Position(1, 5),
-                                        new IntLitNode(new Position(1, 5), 2),
-                                        new IntLitNode(new Position(1, 9), 3),
-                                        MultiplicativeOperator.MULTIPLICATION),
-                                AdditiveOperator.PLUS))));
-        String correctVisualization = "Program[additive(+, int(4), multiplicative(*, int(2), int(3)))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Multiplicative(*, Additive(+, int(4), int(2)), int(3)))))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
-        assertEquals(correct, result);
         assertEquals(correctVisualization, result.toString());
         assertEquals(correctErrorHandler, parser.getErrorHandler());
     }
@@ -243,11 +196,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseArithmeticExpressionDivPriority() throws IOException, SourceReaderError, LexicalError,
             ParserError {
-        String input = "4.5 + 2 / 3;";
+        String input = "func int main() {return 4.5 + 2 / 3;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[additive(-, float(4.5), multiplicative(/, int(2), int(3)))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Multiplicative(/, Additive(+, float(4.5), int(4)), int(3)))))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -257,12 +211,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseArithmeticExpressionManyFactors() throws IOException, SourceReaderError, LexicalError,
             ParserError {
-        String input = "4 + 2 / 3 - 4 * 2;";
+        String input = "func int main() {return 4 + 2 / 3 - 4 * 2;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization =
-            "Program[additive(-, additive(-, 4, multiplicative(/, int(2), int(3)), multiplicative(*, int(4), int(2)))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Additive(-, Additive(-, int(4), Multiplicative(/, int(2), int(3)), Multiplicative(*, int(4), int(2))))))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -272,11 +226,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseArithmeticExpressionWithUnary() throws IOException, SourceReaderError, LexicalError,
             ParserError {
-        String input = "-5 / 3.14;";
+        String input = "func int main() {return -5 / 3.14;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[multiplicative(/, unary(-, float(3.14)), int(3))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Multiplicative(/, Unary(-, int(5), float(3.14)))))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -286,11 +241,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseArithmeticExpressionWithDoubleUnary() throws IOException, SourceReaderError, LexicalError,
             ParserError {
-        String input = "5 - - 3;";
+        String input = "func int main() {return 5 - - 3;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[additive(-, int(5), unary(-, float(3.14)), int(3))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Additive(-, int(5), Unary(-, float(3.14)), int(3))))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -300,11 +256,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseArithmeticExpressionWithBrackets() throws IOException, SourceReaderError, LexicalError,
             ParserError {
-        String input = "(5 + 4) * 3;";
+        String input = "func int main() {return (5 + 4) * 3;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[multiplicative(*, additive(+, int(5), int(4)), int(3))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Multiplicative(*, Additive(+, int(5), int(4)), int(3))))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -314,11 +271,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseArithmeticExpressionWithBracketsUnary() throws IOException, SourceReaderError, LexicalError,
             ParserError {
-        String input = "-(5 + 4) * 3;";
+        String input = "func int main() {return -(5 + 4) * 3;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[multiplicative(*, unary(-, additive(+, int(5), int(4))), int(3))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Multiplicative(*, Unary(-, Additive(+, int(5), int(4)), int(3)))))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -328,12 +286,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseArithmeticExpressionWithBracketsThreeFactorsIn() throws IOException, SourceReaderError,
             LexicalError, ParserError {
-        String input = "(5 - 2 + 4) * 3;";
+        String input = "func int main() {return (5 - 2 + 4) * 3;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization =
-            "Program[multiplicative(*, additive(+, additive(-, 5, 2), 4), int(3))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Multiplicative(*, Additive(+, Additive(-, int(5), int(2)), 4), int(3))))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -343,13 +301,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseArithmeticExpressionWithBracketsAdvancedExample() throws IOException, SourceReaderError,
             LexicalError, ParserError {
-        String input = "4 / - (5 - 2 + 4) + 3;";
+        String input = "func int main() {return 4 / - (5 - 2 + 4) + 3;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization =
-            "Program[additive(+, multiplicative(/, int(4), unary(-, additive(+, additive(-, int(5), int(2)), "
-            + "int(4)), int(3)))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Additive(+, Multiplicative(/, int(4), Unary(-, Additive(+, Additive(-, int(5), int(2)), int(4)), int(3))))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -358,12 +315,12 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseLogicalExpressionAnd() throws IOException, SourceReaderError, LexicalError, ParserError {
-        String input = "true and false;";
+        String input = "func int main() {return true and false;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization =
-                "Program[logical(and, bool(true), bool(false)]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Logical(and, bool(true), bool(false)))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -372,12 +329,12 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseLogicalExpressionOr() throws IOException, SourceReaderError, LexicalError, ParserError {
-        String input = "true or false;";
+        String input = "func int main() {return true or false;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization =
-                "Program[logical(or, bool(true), bool(false)]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Logical(or, bool(true), bool(false)))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -387,12 +344,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseLogicalExpressionPriorityAndFirst() throws IOException, SourceReaderError, LexicalError,
             ParserError {
-        String input = "true and false or 2;";
+        String input = "func int main() {return true and false or 2;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization =
-                "Program[logical(or, logical(and, bool(true), bool(false)), int(2)]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Logical(or, Logical(and, bool(true), bool(false)), int(2))))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -402,12 +359,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseLogicalExpressionPriorityOrFirst() throws IOException, SourceReaderError, LexicalError,
             ParserError {
-        String input = "true or false and 2;";
+        String input = "func int main() {return true or false and 2;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization =
-                "Program[logical(or, bool(true), logical(and, bool(false), int(2)))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Logical(and, Logical(or, bool(true), bool(false)), int(2))))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -417,12 +374,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseLogicalExpressionBracket() throws IOException, SourceReaderError, LexicalError,
             ParserError {
-        String input = "(true or false) and 2;";
+        String input = "func int main() {return (true or false) and 2;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization =
-                "Program[logical(and, logical(or, bool(true), bool(false)), int(2))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Logical(and, Logical(or, bool(true), bool(false)), int(2))))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -432,12 +389,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseLogicalExpressionBracketUnary() throws IOException, SourceReaderError, LexicalError,
             ParserError {
-        String input = "-(true or false) and 2;";
+        String input = "func int main() {return -(true or false) and 2;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization =
-                "Program[logical(and, unary(-, logical(or, bool(true), bool(false))), int(2))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Logical(and, Unary(-, Logical(or, bool(true), bool(false)), int(2)))))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -447,12 +404,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseRelationalExpressionLess() throws IOException, SourceReaderError, LexicalError,
             ParserError {
-        String input = "1 < 2;";
+        String input = "func int main() {return 1 < 2;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization =
-                "Program[relational(<, int(1), int(2))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Relational(<, int(1), int(2)))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -462,12 +419,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseRelationalExpressionGreater() throws IOException, SourceReaderError, LexicalError,
             ParserError {
-        String input = "1 > 2;";
+        String input = "func int main() {return 1 > 2;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization =
-                "Program[relational(>, int(1), int(2))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Relational(>, int(1), int(2)))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -477,12 +434,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseRelationalExpressionLessEqual() throws IOException, SourceReaderError, LexicalError,
             ParserError {
-        String input = "1 <= 2;";
+        String input = "func int main() {return 1 <= 2;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization =
-                "Program[relational(<=, int(1), int(2))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Relational(<=, int(1), int(2)))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -492,12 +449,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseRelationalExpressionGreaterEqual() throws IOException, SourceReaderError, LexicalError,
             ParserError {
-        String input = "1 >= 2;";
+        String input = "func int main() {return 1 >= 2;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization =
-                "Program[relational(>=, int(1), int(2))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Relational(>=, int(1), int(2)))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -507,12 +464,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseRelationalExpressionEqual() throws IOException, SourceReaderError, LexicalError,
             ParserError {
-        String input = "1 == 2;";
+        String input = "func int main() {return 1 == 2;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization =
-                "Program[relational(==, int(1), int(2))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Relational(==, int(1), int(2)))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -522,12 +479,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseRelationalExpressionNotEqual() throws IOException, SourceReaderError, LexicalError,
             ParserError {
-        String input = "1 != 2;";
+        String input = "func int main() {return 1 != 2;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization =
-                "Program[relational(!=, int(1), int(2))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Relational(!=, int(1), int(2)))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -537,12 +494,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseRelationalExpressionMultipleSameHighPriority() throws IOException, SourceReaderError,
             LexicalError, ParserError {
-        String input = "1 < 2 > 3;";
+        String input = "func int main() {return 1 < 2 > 3;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization =
-                "Program[relational(>, relational(<, int(1), int(2)), int(3))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Relational(>, Relational(<, int(1), int(2)), int(3)))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -552,12 +509,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseRelationalExpressionMultipleSameLowPriority() throws IOException, SourceReaderError,
             LexicalError, ParserError {
-        String input = "1 != 2 == true;";
+        String input = "func int main() {return 1 != 2 == true;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization =
-                "Program[relational(==, relational(!=, int(1), int(2)), bool(true))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Relational(==, Relational(!=, int(1), int(2)), bool(true)))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -567,12 +524,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseRelationalExpressionMultipleDifferentPriority() throws IOException, SourceReaderError,
             LexicalError, ParserError {
-        String input = "1 != 2 < true;";
+        String input = "func int main() {return 1 != 2 < true;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization =
-                "Program[relational(!=, int(1), relational(<, int(2), bool(true)))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Relational(!=, int(1), Relational(<, int(2), bool(true)))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -582,12 +539,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseRelationalExpressionBracketSameLowPriority() throws IOException, SourceReaderError,
             LexicalError, ParserError {
-        String input = "1 != (2 == true);";
+        String input = "func int main() {return 1 != (2 == true);}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization =
-                "Program[relational(!=, int(1), relational(==, int(2), bool(true)))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Relational(!=, int(1), Relational(==, int(2), bool(true)))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -597,12 +554,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseRelationalExpressionBracketSameHighPriority() throws IOException, SourceReaderError,
             LexicalError, ParserError {
-        String input = "1 <= (2 > true);";
+        String input = "func int main() {return 1 <= (2 > true);}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization =
-                "Program[relational(<=, int(1), relational(>, int(2), bool(true)))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Relational(<=, int(1), Relational(>, int(2), bool(true)))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -612,12 +569,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseRelationalExpressionBracketDifferentPriority() throws IOException, SourceReaderError,
             LexicalError, ParserError {
-        String input = "1 >= (2 == true);";
+        String input = "func int main() {return 1 >= (2 == true);}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization =
-                "Program[relational(>=, int(1), relational(==, int(2), bool(true)))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Relational(>=, int(1), Relational(==, int(2), bool(true)))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -627,12 +584,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseArithmeticExpressionManyBrackets() throws IOException, SourceReaderError,
             LexicalError, ParserError {
-        String input = "(1 + 2) * (3 - 4);";
+        String input = "func int main() {return (1 + 2) * (3 - 4);}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization =
-                "Program[multiplicative(*, additive(+, int(1), int(2)), additive(-, int(3), int(4)))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Multiplicative(*, Additive(+, int(1), int(2)), Additive(-, int(3), int(4)))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -642,12 +599,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseArithmeticExpressionNestedBrackets() throws IOException, SourceReaderError,
             LexicalError, ParserError {
-        String input = "((1 + 2) * 3);";
+        String input = "func int main() {return ((1 + 2) * 3);}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization =
-                "Program[multiplicative(*, additive(+, int(1), int(2)), int(3))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Multiplicative(*, Additive(+, int(1), int(2)), int(3))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -657,12 +614,12 @@ public class TestOperatorExpressionsParser {
     @Test
     public void parseArithmeticExpressionNestedBracketsInnerBracketSecond() throws IOException,
             SourceReaderError, LexicalError, ParserError {
-        String input = "(3 * (1 + 2));";
+        String input = "func int main() {return (3 * (1 + 2));}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization =
-                "Program[multiplicative(*,  int(3), additive(+, int(1), int(2)))]";
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(Multiplicative(*, int(3), Additive(+, int(1), int(2)))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());

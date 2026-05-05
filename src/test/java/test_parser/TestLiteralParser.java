@@ -22,7 +22,7 @@ public class TestLiteralParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(bool), String(main), Parameters(), " +
+        String correctVisualization = "Program[Function(Type(bool), Identifier(main), Parameters(), " +
             "Block(Return(Type(bool), Value(true))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
@@ -36,7 +36,7 @@ public class TestLiteralParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(bool), String(main), Parameters(), " +
+        String correctVisualization = "Program[Function(Type(bool), Identifier(main), Parameters(), " +
                 "Block(Return(Type(bool), Value(false))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
@@ -50,7 +50,7 @@ public class TestLiteralParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), String(main), Parameters(), " +
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
                 "Block(Return(Type(int), Value(523))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
@@ -64,7 +64,7 @@ public class TestLiteralParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(float), String(main), Parameters(), " +
+        String correctVisualization = "Program[Function(Type(float), Identifier(main), Parameters(), " +
                 "Block(Return(Type(float), Value(123.13))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
@@ -78,7 +78,7 @@ public class TestLiteralParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(char), String(main), Parameters(), " +
+        String correctVisualization = "Program[Function(Type(char), Identifier(main), Parameters(), " +
                 "Block(Return(Type(char), Value('a'))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
@@ -92,7 +92,7 @@ public class TestLiteralParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(funcid), String(main), Parameters(), " +
+        String correctVisualization = "Program[Function(Type(funcid), Identifier(main), Parameters(), " +
                 "Block(Declaration(Type(funcid), Identifier(name), funcid(\"test\")), Return(Type(funcid), " +
                 "Identifier(name))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
@@ -107,7 +107,7 @@ public class TestLiteralParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(String), String(main), Parameters(), " +
+        String correctVisualization = "Program[Function(Type(String), Identifier(main), Parameters(), " +
                 "Block(Return(Type(String), Value(\"Test\"))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
@@ -122,7 +122,7 @@ public class TestLiteralParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(Dict<String, int>), String(main), Parameters(), " +
+        String correctVisualization = "Program[Function(Type(Dict<String, int>), Identifier(main), Parameters(), " +
                 "Block(Declaration(Type(Dict<String, int>), Identifier(grades), " +
                 "Pairs({\"Bob\", 4}, {\"Sue\", 3})), Return(Type(Dict<String, int>), Identifier(grades))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
@@ -137,7 +137,7 @@ public class TestLiteralParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(List<int>), String(main), Parameters(), " +
+        String correctVisualization = "Program[Function(Type(List<int>), Identifier(main), Parameters(), " +
                 "Block(Declaration(Type(List<int>), Identifier(grades), " +
                 "Elements([1, 2])), Return(Type(List<int>), Identifier(grades))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
@@ -152,7 +152,7 @@ public class TestLiteralParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(Tuple<int, bool>), String(main), Parameters(), " +
+        String correctVisualization = "Program[Function(Type(Tuple<int, bool>), Identifier(main), Parameters(), " +
                 "Block(Declaration(Type(Tuple<int, bool>), Identifier(info), " +
                 "Elements(<1, true>)), Return(Type(Tuple<int, bool>), Identifier(info))))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();

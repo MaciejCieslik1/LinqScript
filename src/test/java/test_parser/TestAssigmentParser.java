@@ -1,0 +1,271 @@
+package test_parser;
+
+import lexer.exceptions.LexicalError;
+import org.junit.jupiter.api.Test;
+import parser.ErrorHandler;
+import parser.Parser;
+import parser.exceptions.ParserError;
+import parser.exceptions.UnexpectedTokenError;
+import parser.nodes.ProgramNode;
+import source_reader.exceptions.SourceReaderError;
+
+import java.io.IOException;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+public class TestAssigmentParser {
+    @Test
+    public void parseAssignmentPrimitive() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func void main() {x=1;}";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization = "Program[Function(Type(void), Identifier(main), Parameters(), " +
+                "Block(Assignment(Identifier(x), int(1))))]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseAssignmentComplex() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func void main() {x=[1, 2];}";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization = "Program[Function(Type(void), Identifier(main), Parameters(), " +
+                "Block(Assignment(Identifier(x), Elements([1, 2]))))]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseAssignmentFromVariable() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func void main() {x=y;}";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Assignment(Identifier(x), Identifier(y))))]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseAssignmentToList() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func void main() {x[0]=2;}";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Assignment(ElemFromList(Identifier(x), Index(int(0))), int(2))))]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseAssignmentToDict() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func void main() {x[\"Bob\"]=2;}";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Assignment(ElemFromCollection(Identifier(x), Index(String(\"Bob\"))), int(2))))]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseAssignmentFromFunc() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func void main() {x=getName();}";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Assignment(Identifier(x), FunctionCall(Identifier(getName), Parameters([]))]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseAssignmentFromCollectionIndexCall() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func void main() {x=names[0];}";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Assignment(Identifier(x), ElemFromCollection(Identifier(names), Index(int(0)))]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseAssignmentFromCollectionMethodCall() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func void main() {x=names.size();}";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Assignment(Identifier(x), MethodCall(Identifier(names), Identifier(size), Parameters([])]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseAssignmentTypeConversion() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func void main() {x=toInt('3');}";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Assignment(Identifier(x), FunctionCall(Identifier(names), Parameters([char('3'])]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseAssignmentLinq() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func void main() {x=from name, grade in grades where grade > 2 orderBy grade desc take 1 select name, grade;}";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Assignment(Identifier(x), Linq(Identifier(name), Identifier(grade), Identifier(grades), " +
+                "Relational(>, Identifier(grade), int(2)), OrderBy(Identifier(grade), bool(false)), int(1), " +
+                "Elements([Identifier(name), Identifier(grade)])]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseAssignmentAdditive() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func void main() {x=4+3;}";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Assignment(Identifier(x), Additive(+, int(4), int(3))]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseAssignmentMultiplicative() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func void main() {x=4*3;}";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Assignment(Identifier(x), Multiplicative(*, int(4), int(3))]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseAssignmentLogical() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func void main() {x=true and false;}";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Assignment(Identifier(x), Logical(and, bool(true), bool(false))]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseAssignmentRelational() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func void main() {x=1>2;}";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
+                "Block(Assignment(Identifier(x), Relational(>, int(1), int(2))]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseAssigmentInvalidLValueLiteral() throws IOException,
+            SourceReaderError, LexicalError {
+        String input = "func void main() {5=3;}";
+        Parser parser = Utils.createParser(input);
+
+        UnexpectedTokenError error = assertThrows(UnexpectedTokenError.class, parser::parse);
+        String expectedMessage = error.getMessage();
+        String correctMessage = "[InvalidLeftPartOfAssignmentError] line: 1 column: 19 "
+                + "communicate: Cannot assign value to the literal. Found: '5'";
+
+        assertEquals(correctMessage, expectedMessage);
+    }
+
+    @Test
+    public void parseAssigmentInvalidLValueFuncCall() throws IOException,
+            SourceReaderError, LexicalError {
+        String input = "func void main() {getName()=3;}";
+        Parser parser = Utils.createParser(input);
+
+        UnexpectedTokenError error = assertThrows(UnexpectedTokenError.class, parser::parse);
+        String expectedMessage = error.getMessage();
+        String correctMessage = "[InvalidLeftPartOfAssignmentError] line: 1 column: 19 "
+                + "communicate: Cannot assign value to the function call. Found: 'getName'";
+
+        assertEquals(correctMessage, expectedMessage);
+    }
+
+    @Test
+    public void parseAssigmentInvalidMissingRightSide() throws IOException,
+            SourceReaderError, LexicalError {
+        String input = "func void main() {x=;}";
+        Parser parser = Utils.createParser(input);
+
+        UnexpectedTokenError error = assertThrows(UnexpectedTokenError.class, parser::parse);
+        String expectedMessage = error.getMessage();
+        String correctMessage = "[MissingOperandError] line: 1 column: 21 "
+                + "communicate: Cannot find right side of assignment. Found: ';'";
+
+        assertEquals(correctMessage, expectedMessage);
+    }
+
+    @Test
+    public void parseAssigmentInvalidMissingLeftSide() throws IOException,
+            SourceReaderError, LexicalError {
+        String input = "func void main() {=2;}";
+        Parser parser = Utils.createParser(input);
+
+        UnexpectedTokenError error = assertThrows(UnexpectedTokenError.class, parser::parse);
+        String expectedMessage = error.getMessage();
+        String correctMessage = "[UnexpectedTokenError] line: 1 column: 19 "
+                + "communicate: Unexpected token occurred. Found: '='";
+
+        assertEquals(correctMessage, expectedMessage);
+    }
+}

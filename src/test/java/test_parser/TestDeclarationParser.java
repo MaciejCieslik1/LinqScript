@@ -222,4 +222,17 @@ public class TestDeclarationParser {
         assertEquals("[UnexpectedTokenError] line: 1 column: 24 communicate: Cannot declare " +
             " collection's element as identifier. Found: '['", resultErrorHandler.getErrors().get(0).getMessage());
     }
+
+    @Test
+    public void parseDeclarationInvalidAbandonedType() throws IOException,
+            SourceReaderError, LexicalError, ParserError {
+        String input = "func void main() {int;}";
+        Parser parser = Utils.createParser(input);
+
+        parser.parse();
+        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+        assertInstanceOf(NotIdentifierError.class, resultErrorHandler.getErrors().get(0));
+        assertEquals("[NotIdentifierError] line: 1 column: 23 communicate: Missing identifier after type. " +
+                "Found: ';'", resultErrorHandler.getErrors().get(0).getMessage());
+    }
 }

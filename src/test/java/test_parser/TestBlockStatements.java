@@ -1,0 +1,125 @@
+package test_parser;
+
+import lexer.exceptions.LexicalError;
+import org.junit.jupiter.api.Test;
+import parser.ErrorHandler;
+import parser.Parser;
+import parser.exceptions.ParserError;
+import parser.exceptions.UnexpectedTokenError;
+import parser.nodes.ProgramNode;
+import source_reader.exceptions.SourceReaderError;
+
+import java.io.IOException;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+
+public class TestBlockStatements {
+    @Test
+    public void parseBlockMultipleStatements() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func void main() {int x=1; float y=2.0;}";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization = "Program[Function(Type(void), Identifier(main), Parameters(), " +
+                "Block(Declaration(Type(int), Identifier(x), int(1)), Declaration(Type(float), Identifier(y), float(2.0))))]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseBlockEmpty() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func void main() {}";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization = "Program[Function(Type(void), Identifier(main), Parameters(), Block())]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseBlockIfInside() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func void main() {if(2 > 1) {}}";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization = "Program[Function(Type(void), Identifier(main), Parameters(), " +
+                "Block(If(Condition(Relational(>, int(2), int(1))), Block()))]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseBlockWhileInside() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func void main() {while(2 > 1) {}}";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization = "Program[Function(Type(void), Identifier(main), Parameters(), " +
+                "Block(While(Condition(Relational(>, int(2), int(1))), Block()))]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseBlockForEachInside() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func void main() {List<int> nums=[1, 2]; forEach(int i in nums) {}}";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization = "Program[Function(Type(void), Identifier(main), Parameters(), " +
+                "Block(Declaration(Type(List<int>), Elements([int(1), int(2)]), float(2.0)), " +
+                    "ForEach(Iterator(Type(int), Identifier(i)), Collection(Identifier(nums)), Block())))]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseBlockReturnInside() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func int main() {return 0;}";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization = "Program[Function(Type(void), Identifier(main), Parameters(), " +
+                "Block(Return(Type(int), Value(int(0)))))]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
+    public void parseBlockInvalidSingleLiteral() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func void main() {2;}";
+        Parser parser = Utils.createParser(input);
+
+        parser.parse();
+        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+        assertInstanceOf(UnexpectedTokenError.class, resultErrorHandler.getErrors().get(0));
+        assertEquals("[UnexpectedTokenError] line: 1 column: 19 communicate: Abandoned literal. " +
+            "Found: '2'", resultErrorHandler.getErrors().get(0).getMessage());
+    }
+
+    @Test
+    public void parseBlockInvalidSingleSemicolon() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func void main() {;}";
+        Parser parser = Utils.createParser(input);
+
+        parser.parse();
+        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+        assertInstanceOf(UnexpectedTokenError.class, resultErrorHandler.getErrors().get(0));
+        assertEquals("[UnexpectedTokenError] line: 1 column: 19 communicate: No statement found " +
+                "before ';'.", resultErrorHandler.getErrors().get(0).getMessage());
+    }
+}

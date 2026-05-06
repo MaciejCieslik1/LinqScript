@@ -4,6 +4,8 @@ import lexer.exceptions.LexicalError;
 import org.junit.jupiter.api.Test;
 import parser.ErrorHandler;
 import parser.Parser;
+import parser.exceptions.NotClosedBracketError;
+import parser.exceptions.NotOpenedBracketError;
 import parser.exceptions.ParserError;
 import parser.exceptions.UnexpectedTokenError;
 import parser.nodes.ProgramNode;
@@ -121,5 +123,29 @@ public class TestBlockStatements {
         assertInstanceOf(UnexpectedTokenError.class, resultErrorHandler.getErrors().get(0));
         assertEquals("[UnexpectedTokenError] line: 1 column: 19 communicate: No statement found " +
                 "before ';'.", resultErrorHandler.getErrors().get(0).getMessage());
+    }
+
+    @Test
+    public void parseBlockInvalidNotClosedBlock() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func void main() {";
+        Parser parser = Utils.createParser(input);
+
+        parser.parse();
+        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+        assertInstanceOf(NotClosedBracketError.class, resultErrorHandler.getErrors().get(0));
+        assertEquals("[NotClosedBracketError] line: 1 column: 19 communicate: Block not closed. " +
+                "Found: 'EOF'.", resultErrorHandler.getErrors().get(0).getMessage());
+    }
+
+    @Test
+    public void parseBlockInvalidNotOpenedBlock() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func void main() }";
+        Parser parser = Utils.createParser(input);
+
+        parser.parse();
+        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+        assertInstanceOf(NotOpenedBracketError.class, resultErrorHandler.getErrors().get(0));
+        assertEquals("[NotOpenedBracketError] line: 1 column: 18 communicate: Block not opened " +
+                "before closing. Found: '}'.", resultErrorHandler.getErrors().get(0).getMessage());
     }
 }

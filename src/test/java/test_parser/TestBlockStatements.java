@@ -4,10 +4,7 @@ import lexer.exceptions.LexicalError;
 import org.junit.jupiter.api.Test;
 import parser.ErrorHandler;
 import parser.Parser;
-import parser.exceptions.NotClosedBracketError;
-import parser.exceptions.NotOpenedBracketError;
-import parser.exceptions.ParserError;
-import parser.exceptions.UnexpectedTokenError;
+import parser.exceptions.*;
 import parser.nodes.ProgramNode;
 import source_reader.exceptions.SourceReaderError;
 
@@ -147,5 +144,41 @@ public class TestBlockStatements {
         assertInstanceOf(NotOpenedBracketError.class, resultErrorHandler.getErrors().get(0));
         assertEquals("[NotOpenedBracketError] line: 1 column: 18 communicate: Block not opened " +
                 "before closing. Found: '}'.", resultErrorHandler.getErrors().get(0).getMessage());
+    }
+
+    @Test
+    public void parseIfInvalidNoCondition() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func void main() {if () {}}";
+        Parser parser = Utils.createParser(input);
+
+        parser.parse();
+        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+        assertInstanceOf(MissingOperandError.class, resultErrorHandler.getErrors().get(0));
+        assertEquals("[MissingOperandError] line: 1 column: 23 communicate: Empty condition " +
+                "in if statement. Found: ')'.", resultErrorHandler.getErrors().get(0).getMessage());
+    }
+
+    @Test
+    public void parseIfInvalidDeclarationInCondition() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func void main() {if (int x = 0;) {}}";
+        Parser parser = Utils.createParser(input);
+
+        parser.parse();
+        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+        assertInstanceOf(UnexpectedTokenError.class, resultErrorHandler.getErrors().get(0));
+        assertEquals("[UnexpectedTokenError] line: 1 column: 23 communicate: Unexpected token " +
+                "as condition. Found: 'int'.", resultErrorHandler.getErrors().get(0).getMessage());
+    }
+
+    @Test
+    public void parseIfInvalidStatementNoCondition() throws LexicalError, SourceReaderError, IOException, ParserError {
+        String input = "func void main() {if (getName();) {}}";
+        Parser parser = Utils.createParser(input);
+
+        parser.parse();
+        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+        assertInstanceOf(StatementAsConditionError.class, resultErrorHandler.getErrors().get(0));
+        assertEquals("[StatementAsConditionError] line: 1 column: 32 communicate: Statement instead" +
+                "of condition. Found: ';'.", resultErrorHandler.getErrors().get(0).getMessage());
     }
 }

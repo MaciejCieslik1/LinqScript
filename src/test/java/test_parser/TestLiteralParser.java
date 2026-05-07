@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Test;
 import parser.ErrorHandler;
 import parser.Parser;
 import parser.exceptions.*;
-import parser.nodes.literal_nodes.*;
 import parser.nodes.ProgramNode;
 import source_reader.exceptions.SourceReaderError;
 
@@ -169,8 +168,8 @@ public class TestLiteralParser {
 
         parser.parse();
         ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(ListConstructionError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[ListConstructionError] line: 1 column: 24 communicate: Expected '<' after 'List'. Found: 'int'.", resultErrorHandler.toString());
+        assertInstanceOf(CollectionConstructionError.class, resultErrorHandler.getErrors().get(0));
+        assertEquals("[CollectionConstructionError] line: 1 column: 24 communicate: Expected '<' after 'List'. Found: 'int'.", resultErrorHandler.toString());
     }
 
     @Test
@@ -181,8 +180,8 @@ public class TestLiteralParser {
 
         parser.parse();
         ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(ListConstructionError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[ListConstructionError] line: 1 column: 25 communicate: Type expected inside '<>'. Found: '>'", resultErrorHandler.toString());
+        assertInstanceOf(CollectionConstructionError.class, resultErrorHandler.getErrors().get(0));
+        assertEquals("[CollectionConstructionError] line: 1 column: 25 communicate: Type expected inside '<>'. Found: '>'", resultErrorHandler.toString());
     }
 
     @Test
@@ -193,8 +192,8 @@ public class TestLiteralParser {
 
         parser.parse();
         ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(ListConstructionError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[ListConstructionError] line: 1 column: 28 communicate: Expected '>' to close type definition. Found: 'nums'", resultErrorHandler.toString());
+        assertInstanceOf(CollectionConstructionError.class, resultErrorHandler.getErrors().get(0));
+        assertEquals("[CollectionConstructionError] line: 1 column: 28 communicate: Expected '>' to close type definition. Found: 'nums'", resultErrorHandler.toString());
     }
 
     @Test
@@ -205,8 +204,8 @@ public class TestLiteralParser {
 
         parser.parse();
         ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(ListConstructionError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[ListConstructionError] line: 1 column: 36 communicate: Expression expected after '='. Found: '1'", resultErrorHandler.toString());
+        assertInstanceOf(CollectionConstructionError.class, resultErrorHandler.getErrors().get(0));
+        assertEquals("[CollectionConstructionError] line: 1 column: 36 communicate: Expression expected after '='. Found: '1'", resultErrorHandler.toString());
     }
 
     @Test
@@ -217,8 +216,8 @@ public class TestLiteralParser {
 
         parser.parse();
         ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(ListConstructionError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[ListConstructionError] line: 1 column: 41 communicate: Expected ']' to close list literal. Found: ';'", resultErrorHandler.toString());
+        assertInstanceOf(CollectionConstructionError.class, resultErrorHandler.getErrors().get(0));
+        assertEquals("[CollectionConstructionError] line: 1 column: 41 communicate: Expected ']' to close list literal. Found: ';'", resultErrorHandler.toString());
     }
 
     @Test

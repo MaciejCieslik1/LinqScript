@@ -8,16 +8,11 @@ import java.util.List;
 
 @Getter
 @EqualsAndHashCode(callSuper=true)
-public class ComplexTypeNode extends TypeNode {
+public abstract class ComplexTypeNode extends TypeNode {
     private final List<TypeNode> types;
 
     public ComplexTypeNode(Position position, String name, List<TypeNode> types) {
         super(position, name);
         this.types = types;
-    }
-
-    @Override
-    public String toString() {
-        return "";
     }
 }

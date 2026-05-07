@@ -2,7 +2,7 @@ package parser.exceptions;
 
 import source_reader.Position;
 
-public class ParserError extends Exception {
+public abstract class ParserError extends Exception {
     protected final String filename;
     protected final int line;
     protected final int column;

@@ -15,4 +15,8 @@ public class ErrorHandler {
     public ErrorHandler() {
         this.errors = new ArrayList<>();
     }
+
+    public void addError(ParserError error) {
+        this.errors.add(error);
+    }
 }

@@ -1,5 +1,6 @@
 package parser.nodes;
 
+import interpeter.visitor.Visitor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import source_reader.Position;
@@ -18,6 +19,11 @@ public class AggregateFunctionNode extends Node {
         super(position);
         this.type = type;
         this.columnName = columnName;
+    }
+
+    @Override
+    public <T> T accept(Visitor<T> visitor) {
+        return visitor.visit(this);
     }
 
     @Override

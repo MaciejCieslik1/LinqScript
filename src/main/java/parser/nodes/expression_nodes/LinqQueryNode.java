@@ -1,5 +1,6 @@
 package parser.nodes.expression_nodes;
 
+import interpeter.visitor.Visitor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import parser.nodes.AggregateFunctionNode;
@@ -32,6 +33,11 @@ public class LinqQueryNode extends ExpressionNode {
         this.takeAmount = takeAmount;
         this.expressions = expressions;
         this.aggregateFunction = aggregateFunction;
+    }
+
+    @Override
+    public <T> T accept(Visitor<T> visitor) {
+        return visitor.visit(this);
     }
 
     @Override

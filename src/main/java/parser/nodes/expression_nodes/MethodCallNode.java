@@ -1,5 +1,6 @@
 package parser.nodes.expression_nodes;
 
+import interpeter.visitor.Visitor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import parser.nodes.Node;
@@ -20,6 +21,11 @@ public class MethodCallNode extends ExpressionNode {
         this.object = object;
         this.methodName = methodName;
         this.arguments = arguments;
+    }
+
+    @Override
+    public <T> T accept(Visitor<T> visitor) {
+        return visitor.visit(this);
     }
 
     @Override

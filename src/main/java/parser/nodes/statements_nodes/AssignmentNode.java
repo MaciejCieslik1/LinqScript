@@ -1,5 +1,6 @@
 package parser.nodes.statements_nodes;
 
+import interpeter.visitor.Visitor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import parser.nodes.expression_nodes.ExpressionNode;
@@ -16,6 +17,11 @@ public class AssignmentNode extends StatementNode {
         super(position);
         this.leftNode = leftNode;
         this.rightNode = rightNode;
+    }
+
+    @Override
+    public <T> T accept(Visitor<T> visitor) {
+        return visitor.visit(this);
     }
 
     @Override

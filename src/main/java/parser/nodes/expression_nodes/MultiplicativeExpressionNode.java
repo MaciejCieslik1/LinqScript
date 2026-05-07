@@ -1,5 +1,6 @@
 package parser.nodes.expression_nodes;
 
+import interpeter.visitor.Visitor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import parser.nodes.Node;
@@ -19,6 +20,11 @@ public class MultiplicativeExpressionNode extends ExpressionNode {
         this.operator = operator;
         this.leftOperand = leftOperand;
         this.rightOperand = rightOperand;
+    }
+
+    @Override
+    public <T> T accept(Visitor<T> visitor) {
+        return visitor.visit(this);
     }
 
     @Override

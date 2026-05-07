@@ -1,5 +1,6 @@
 package parser.nodes;
 
+import interpeter.visitor.Visitor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import source_reader.Position;
@@ -12,6 +13,8 @@ public abstract class Node {
     public Node(Position position) {
         this.position = position;
     }
+
+    public abstract <T> T accept(Visitor<T> visitor);
 
     public abstract String toString();
 }

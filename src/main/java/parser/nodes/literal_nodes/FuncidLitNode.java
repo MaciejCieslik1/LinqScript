@@ -1,5 +1,6 @@
 package parser.nodes.literal_nodes;
 
+import interpeter.visitor.Visitor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import source_reader.Position;
@@ -9,6 +10,11 @@ import source_reader.Position;
 public class FuncidLitNode extends LitNode<String>{
     public FuncidLitNode(Position position, String funcName) {
         super(position, funcName);
+    }
+
+    @Override
+    public <T> T accept(Visitor<T> visitor) {
+        return visitor.visit(this);
     }
 
     @Override

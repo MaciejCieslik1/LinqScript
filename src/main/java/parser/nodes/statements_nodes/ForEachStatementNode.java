@@ -1,5 +1,6 @@
 package parser.nodes.statements_nodes;
 
+import interpeter.visitor.Visitor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import parser.nodes.BlockNode;
@@ -22,6 +23,11 @@ public class ForEachStatementNode extends StatementNode {
         this.iteratorName = iteratorName;
         this.collection = collection;
         this.body = body;
+    }
+
+    @Override
+    public <T> T accept(Visitor<T> visitor) {
+        return visitor.visit(this);
     }
 
     @Override

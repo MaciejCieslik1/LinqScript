@@ -1,5 +1,6 @@
 package parser.nodes.statements_nodes;
 
+import interpeter.visitor.Visitor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import parser.nodes.expression_nodes.ExpressionNode;
@@ -15,6 +16,11 @@ public class WhileStatementNode extends StatementNode {
         super(position);
         this.condition = condition;
         this.body = body;
+    }
+
+    @Override
+    public <T> T accept(Visitor<T> visitor) {
+        return visitor.visit(this);
     }
 
     @Override

@@ -1,5 +1,6 @@
 package parser.nodes.expression_nodes;
 
+import interpeter.visitor.Visitor;
 import lombok.EqualsAndHashCode;
 import parser.nodes.Node;
 import source_reader.Position;
@@ -11,6 +12,11 @@ public class UnaryExpressionNode extends ExpressionNode {
     public UnaryExpressionNode(Position position, Node operand) {
         super(position);
         this.operand = operand;
+    }
+
+    @Override
+    public <T> T accept(Visitor<T> visitor) {
+        return visitor.visit(this);
     }
 
     @Override

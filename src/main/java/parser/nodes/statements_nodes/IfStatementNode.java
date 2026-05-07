@@ -1,5 +1,6 @@
 package parser.nodes.statements_nodes;
 
+import interpeter.visitor.Visitor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import parser.nodes.BlockNode;
@@ -25,6 +26,11 @@ public class IfStatementNode extends StatementNode {
         this.elifConditions = elifConditions;
         this.elifBlocks = elifBlocks;
         this.elseBlocks = elseBlocks;
+    }
+
+    @Override
+    public <T> T accept(Visitor<T> visitor) {
+        return visitor.visit(this);
     }
 
     @Override

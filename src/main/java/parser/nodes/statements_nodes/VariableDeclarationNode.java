@@ -1,5 +1,6 @@
 package parser.nodes.statements_nodes;
 
+import interpeter.visitor.Visitor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import parser.nodes.Node;
@@ -18,6 +19,11 @@ public class VariableDeclarationNode extends StatementNode {
         this.type = type;
         this.name = name;
         this.initializer = initializer;
+    }
+
+    @Override
+    public <T> T accept(Visitor<T> visitor) {
+        return visitor.visit(this);
     }
 
     @Override

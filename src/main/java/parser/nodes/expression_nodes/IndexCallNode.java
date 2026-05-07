@@ -1,8 +1,8 @@
 package parser.nodes.expression_nodes;
 
+import interpeter.visitor.Visitor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
-import parser.nodes.Node;
 import source_reader.Position;
 
 @Getter
@@ -15,6 +15,11 @@ public class IndexCallNode extends ExpressionNode {
         super(position);
         this.object = object;
         this.index = index;
+    }
+
+    @Override
+    public <T> T accept(Visitor<T> visitor) {
+        return visitor.visit(this);
     }
 
     @Override

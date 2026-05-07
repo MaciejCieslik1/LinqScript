@@ -1,5 +1,6 @@
 package parser.nodes;
 
+import interpeter.visitor.Visitor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import source_reader.Position;
@@ -14,6 +15,11 @@ public class ProgramNode extends Node {
     public ProgramNode(List<FunctionDefinitionNode> functions) {
         super(new Position(1, 1));
         this.functions = functions;
+    }
+
+    @Override
+    public <T> T accept(Visitor<T> visitor) {
+        return visitor.visit(this);
     }
 
     @Override

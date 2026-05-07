@@ -1,5 +1,6 @@
 package parser.nodes;
 
+import interpeter.visitor.Visitor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import parser.nodes.type_nodes.TypeNode;
@@ -21,6 +22,11 @@ public class FunctionDefinitionNode extends Node {
         this.name = name;
         this.parameters = parameters;
         this.body = body;
+    }
+
+    @Override
+    public <T> T accept(Visitor<T> visitor) {
+        return visitor.visit(this);
     }
 
     @Override

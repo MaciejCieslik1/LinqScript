@@ -7,6 +7,10 @@ import parser.nodes.literal_nodes.complex.DictNode;
 import parser.nodes.literal_nodes.complex.ListNode;
 import parser.nodes.literal_nodes.complex.TupleNode;
 import parser.nodes.statements_nodes.*;
+import parser.nodes.type_nodes.DictTypeNode;
+import parser.nodes.type_nodes.ListTypeNode;
+import parser.nodes.type_nodes.PrimaryTypeNode;
+import parser.nodes.type_nodes.TupleTypeNode;
 
 public interface Visitor<T> {
     T visit(BoolLitNode node);
@@ -40,4 +44,8 @@ public interface Visitor<T> {
     T visit(FunctionDefinitionNode node);
     T visit(ParameterNode node);
     T visit(ProgramNode node);
+    T visit(PrimaryTypeNode primaryTypeNode);
+    T visit(ListTypeNode listTypeNode);
+    T visit(TupleTypeNode tupleTypeNode);
+    T visit(DictTypeNode dictTypeNode);
 }

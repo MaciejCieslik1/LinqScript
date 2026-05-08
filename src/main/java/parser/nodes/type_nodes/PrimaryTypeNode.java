@@ -1,11 +1,25 @@
 package parser.nodes.type_nodes;
 
+import interpeter.visitor.Visitor;
 import lombok.EqualsAndHashCode;
 import source_reader.Position;
 
 @EqualsAndHashCode(callSuper=true)
-public abstract class PrimaryTypeNode extends TypeNode {
+public class PrimaryTypeNode extends TypeNode {
+    private final String name;
+
     public PrimaryTypeNode(Position position, String name) {
-        super(position, name);
+        super(position);
+        this.name = name;
+    }
+
+    @Override
+    public <T> T accept(Visitor<T> visitor) {
+        return visitor.visit(this);
+    }
+
+    @Override
+    public String toString() {
+        return "";
     }
 }

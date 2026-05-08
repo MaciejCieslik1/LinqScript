@@ -8,10 +8,8 @@ import source_reader.Position;
 @Getter
 @EqualsAndHashCode(callSuper=true)
 public abstract class TypeNode extends Node {
-    private final String typeName;
 
-    public TypeNode(Position position, String name) {
+    public TypeNode(Position position) {
         super(position);
-        this.typeName = name;
     }
 }

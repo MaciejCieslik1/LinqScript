@@ -1,5 +1,6 @@
 package parser.nodes.literal_nodes.complex;
 
+import interpeter.visitor.Visitor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import parser.nodes.expression_nodes.ExpressionNode;
@@ -20,6 +21,11 @@ public class DictNode extends ExpressionNode {
         this.keyType = keyType;
         this.valueType = valueType;
         this.pairs = pairs;
+    }
+
+    @Override
+    public <T> T accept(Visitor<T> visitor) {
+        return visitor.visit(this);
     }
 
     @Override

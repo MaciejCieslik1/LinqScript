@@ -1,5 +1,6 @@
 package parser.nodes.literal_nodes.complex;
 
+import interpeter.visitor.Visitor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import parser.nodes.expression_nodes.ExpressionNode;
@@ -18,6 +19,11 @@ public class TupleNode extends ExpressionNode {
         super(position);
         this.types = types;
         this.elements = elements;
+    }
+
+    @Override
+    public <T> T accept(Visitor<T> visitor) {
+        return visitor.visit(this);
     }
 
     @Override

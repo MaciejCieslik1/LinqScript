@@ -2,8 +2,10 @@ package parser.nodes.type_nodes;
 
 import interpeter.visitor.Visitor;
 import lombok.EqualsAndHashCode;
+import lombok.Getter;
 import source_reader.Position;
 
+@Getter
 @EqualsAndHashCode(callSuper=true)
 public class PrimaryTypeNode extends TypeNode {
     private final String name;

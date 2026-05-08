@@ -1,7 +1,8 @@
-package parser;
+package parser.utils;
 
 import lexer.Token;
 import lexer.TokenType;
+import parser.ErrorHandler;
 import parser.exceptions.CollectionConstructionError;
 import parser.exceptions.EOFError;
 import source_reader.Position;

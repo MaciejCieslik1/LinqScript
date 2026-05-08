@@ -15,6 +15,7 @@ import parser.nodes.type_nodes.*;
 import parser.types.*;
 import parser.utils.ParameterUtils;
 import parser.utils.TypeUtils;
+import source_reader.Position;
 import source_reader.exceptions.SourceReaderError;
 
 import java.io.IOException;
@@ -188,61 +189,64 @@ public class Parser {
     }
 
     private DictTypeNode parseDictTypeNode() throws LexicalError, SourceReaderError, IOException {
-        Optional<Type> parsedKeyTypeOpt;
-        Optional<Type> parsedValueTypeOpt;
-
         consumeToken();
         if (TypeUtils.isCorrectCollectionBeginning(lastToken, errorHandler, filename)) {return null;}
 
+        TypeNode parsedKeyTypeNode;
+        TypeNode parsedValueTypeNode;
+
         consumeToken();
-        parsedKeyTypeOpt = tryParseType();
-        if (parsedKeyTypeOpt.isEmpty()) {return null;}
+        parsedKeyTypeNode = parseTypeNode();
+        if (parsedKeyTypeNode == null) {return null;}
 
         consumeToken();
         if (!TypeUtils.isCorrectCollectionComma(lastToken, errorHandler, filename)) {return null;}
 
         consumeToken();
-        parsedValueTypeOpt = tryParseType();
-        if (parsedValueTypeOpt.isEmpty()) {return null;}
+        parsedValueTypeNode = parseTypeNode();
+        if (parsedValueTypeNode == null) {return null;}
 
         consumeToken();
         if (TypeUtils.isCorrectCollectionEnding(lastToken, errorHandler, filename)) {return null;}
 
         consumeToken();
-        return new DictType(parsedKeyTypeOpt.get(), parsedValueTypeOpt.get());
+        return new DictTypeNode(lastToken.position(), parsedKeyTypeNode, parsedValueTypeNode);
     }
 
-    private String parseIdentifierNode() {
+    private IdentifierNode parseIdentifierNode() {
         if (lastToken.type() != TokenType.T_IDENTIFIER) {
             errorHandler.addError(new NotIdentifierError(filename, lastToken.position(),
                 "Missing function identifier in function definition. Found: '" + lastToken.value() +
                     "'"));
             return null;
         }
-        return String.valueOf(lastToken.value());
+        return new IdentifierNode(lastToken.position(), String.valueOf(lastToken.value()));
     }
 
-    private List<Parameter> parseParameterNodes() throws LexicalError, SourceReaderError, IOException {
+    private List<ParameterNode> parseParameterNodes() throws LexicalError, SourceReaderError, IOException {
         consumeToken();
         if (ParameterUtils.isCorrectParametersBeginning(lastToken, errorHandler, filename)) {return null;}
 
         consumeToken();
 
         Optional<Type> parameterTypeOpt;
-        String parameterIdentifier;
-        Parameter parsedParameter;
-        List<Parameter> parsedParameters = new ArrayList<>();
+        IdentifierNode parameterIdentifier;
+        ParameterNode parameterNode;
+        TypeNode typeNode;
+        List<ParameterNode> parsedParameters = new ArrayList<>();
+        Position position;
 
         while (lastToken.type() != TokenType.T_R_BRACKET) {
-            parameterTypeOpt = tryParseType();
-            if (parameterTypeOpt.isEmpty()) {return null;}
+            typeNode = parseTypeNode();
+            if (typeNode == null) {return null;}
+            position = lastToken.position();
 
-            parameterIdentifier = parseIdentifier();
+            parameterIdentifier = parseIdentifierNode();
             if (parameterIdentifier == null) {return null;}
             consumeToken();
 
-            parsedParameter = new Parameter(parameterTypeOpt.get(), parameterIdentifier);
-            parsedParameters.add(parsedParameter);
+            parameterNode = new ParameterNode(position, typeNode, parameterIdentifier);
+            parsedParameters.add(parameterNode);
 
             if (!ParameterUtils.isCorrectParametersSeparator(lastToken, errorHandler, filename)) {return null;}
             consumeToken();
@@ -252,19 +256,6 @@ public class Parser {
     }
 
     public BlockNode parseBlockNode() throws LexicalError, SourceReaderError, IOException {
-        while (lastToken.type() != TokenType.T_R_BRACKET) {
-            parameterTypeOpt = tryParseType();
-            if (parameterTypeOpt.isEmpty()) {return null;}
 
-            parameterIdentifier = parseIdentifier();
-            if (parameterIdentifier == null) {return null;}
-            consumeToken();
-
-            parsedParameter = new Parameter(parameterTypeOpt.get(), parameterIdentifier);
-            parsedParameters.add(parsedParameter);
-
-            if (!ParameterUtils.isCorrectParametersSeparator(lastToken, errorHandler, filename)) {return null;}
-            consumeToken();
-        }
     }
 }

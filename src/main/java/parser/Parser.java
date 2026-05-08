@@ -8,7 +8,10 @@ import lombok.Getter;
 import parser.exceptions.*;
 import parser.nodes.BlockNode;
 import parser.nodes.FunctionDefinitionNode;
+import parser.nodes.ParameterNode;
 import parser.nodes.ProgramNode;
+import parser.nodes.expression_nodes.IdentifierNode;
+import parser.nodes.type_nodes.*;
 import parser.types.*;
 import parser.utils.ParameterUtils;
 import parser.utils.TypeUtils;
@@ -63,25 +66,25 @@ public class Parser {
         }
         consumeToken();
 
-        Optional<Type> typeOpt = tryParseType();
-        if (typeOpt.isEmpty()) {
+        TypeNode typeNode = parseTypeNode();
+        if (typeNode == null) {
             return Optional.empty();
         }
         consumeToken();
 
-        String identifier = parseIdentifier();
-        if (identifier == null) {
+        IdentifierNode identifierNode = parseIdentifierNode();
+        if (identifierNode == null) {
             return Optional.empty();
         }
         consumeToken();
 
-        List<Parameter> parameters = parseParameters();
-        if (parameters == null) {
+        List<ParameterNode> parameterNodes = parseParameterNodes();
+        if (parameterNodes == null) {
             return Optional.empty();
         }
         consumeToken();
 
-        BlockNode blockNode = parseBlock();
+        BlockNode blockNode = parseBlockNode();
         if (blockNode == null) {
             return Optional.empty();
         }
@@ -93,97 +96,98 @@ public class Parser {
         lastToken = lexer.nextToken();
     }
 
-    private Optional<Type> tryParseType() throws LexicalError, SourceReaderError, IOException {
+    private TypeNode parseTypeNode() throws LexicalError, SourceReaderError, IOException {
         TokenType type = lastToken.type();
 
         if (type == TokenType.T_EOF) {
             errorHandler.addError(new EOFError(filename, lastToken.position(),
-                    "Unexpected end of file"));
-            return Optional.empty();
+                "Unexpected end of file"));
+            return null;
         }
 
-        Type primitiveType = findPrimitiveType(type);
-        if (primitiveType != null) {
-            consumeToken();
-            return Optional.of(primitiveType);
+        PrimaryTypeNode primitiveTypeNode = findPrimitiveTypeNode(type);
+        if (primitiveTypeNode.getName() != null) {
+            return primitiveTypeNode;
         }
 
-        Type complexType = findComplexType(type);
-        if (complexType != null) {
-            return Optional.of(complexType);
+        TypeNode complexTypeNode = findComplexTypeNode(type);
+        if (complexTypeNode != null) {
+            return complexTypeNode;
         }
 
         errorHandler.addError(new NotTypeError(filename, lastToken.position(),
             "Expected type but found other token. Found: '" + lastToken.value() + "'."));
-        return Optional.empty();
+        return null;
     }
 
-    private Type findPrimitiveType(TokenType type) {
-        return switch (type) {
-            case T_INT -> new PrimitiveType("int");
-            case T_FLOAT -> new PrimitiveType("float");
-            case T_CHAR -> new PrimitiveType("char");
-            case T_BOOL -> new PrimitiveType("bool");
-            case T_VOID -> new PrimitiveType("void");
-            case T_FUNCID -> new PrimitiveType("funcid");
+    private PrimaryTypeNode findPrimitiveTypeNode(TokenType type) throws LexicalError, SourceReaderError,
+            IOException {
+        String typeName = switch (type) {
+            case T_INT -> "int";
+            case T_FLOAT -> "float";
+            case T_CHAR -> "char";
+            case T_BOOL -> "bool";
+            case T_VOID -> "void";
+            case T_FUNCID -> "funcid";
             default -> null;
         };
-    }
-
-    private Type findComplexType(TokenType type) throws LexicalError, SourceReaderError, IOException {
-        return switch (type) {
-            case T_STRING -> parseStringType();
-            case T_LIST -> parseListType();
-            case T_TUPLE -> parseTupleType();
-            case T_DICT -> parseDictType();
-            default -> null;
-        };
-    }
-
-    private StringType parseStringType() throws LexicalError, SourceReaderError, IOException {
         consumeToken();
-        return new StringType();
+
+        return new PrimaryTypeNode(lastToken.position(), typeName);
     }
 
-    private ListType parseListType() throws LexicalError, SourceReaderError, IOException {
-        Optional<Type> parsedListTypeOpt;
+    private TypeNode findComplexTypeNode(TokenType type) throws LexicalError, SourceReaderError, IOException {
+        return switch (type) {
+            case T_STRING -> parseStringTypeNode();
+            case T_LIST -> parseListTypeNode();
+            case T_TUPLE -> parseTupleTypeNode();
+            case T_DICT -> parseDictTypeNode();
+            default -> null;
+        };
+    }
 
+    private TypeNode parseStringTypeNode() throws LexicalError, SourceReaderError, IOException {
+        consumeToken();
+        return new PrimaryTypeNode(lastToken.position(), "String");
+    }
+
+    private ListTypeNode parseListTypeNode() throws LexicalError, SourceReaderError, IOException {
         consumeToken();
         if (TypeUtils.isCorrectCollectionBeginning(lastToken, errorHandler, filename)) {return null;}
 
         consumeToken();
-        parsedListTypeOpt = tryParseType();
-        if (parsedListTypeOpt.isEmpty()) {return null;}
+        TypeNode typeNode = parseTypeNode();
+        if (typeNode == null) {return null;}
 
         consumeToken();
         if (TypeUtils.isCorrectCollectionEnding(lastToken, errorHandler, filename)) {return null;}
 
         consumeToken();
-        return new ListType(parsedListTypeOpt.get());
+        return new ListTypeNode(lastToken.position(), typeNode);
     }
 
-    private TupleType parseTupleType() throws LexicalError, SourceReaderError, IOException {
-        Optional<Type> parsedTupleTypeOpt;
-        List<Type> parsedTupleTypes = new ArrayList<>();
-
+    private TupleTypeNode parseTupleTypeNode() throws LexicalError, SourceReaderError, IOException {
         consumeToken();
         if (TypeUtils.isCorrectCollectionBeginning(lastToken, errorHandler, filename)) {return null;}
 
+        TypeNode typeNode;
+        List<TypeNode> parsedTupleTypeNodes = new ArrayList<>();
+
         consumeToken();
         while (lastToken.type() != TokenType.T_GREATER) {
-            parsedTupleTypeOpt = tryParseType();
-            if (parsedTupleTypeOpt.isEmpty()) {return null;}
-            parsedTupleTypes.add(parsedTupleTypeOpt.get());
+            typeNode = parseTypeNode();
+            if (typeNode == null) {return null;}
+            parsedTupleTypeNodes.add(typeNode);
             consumeToken();
 
             if (!TypeUtils.isCorrectCollectionCommaOrGreater(lastToken, errorHandler, filename)) {return null;}
             consumeToken();
         }
 
-        return new TupleType(parsedTupleTypes);
+        return new TupleTypeNode(lastToken.position(), parsedTupleTypeNodes);
     }
 
-    private DictType parseDictType() throws LexicalError, SourceReaderError, IOException {
+    private DictTypeNode parseDictTypeNode() throws LexicalError, SourceReaderError, IOException {
         Optional<Type> parsedKeyTypeOpt;
         Optional<Type> parsedValueTypeOpt;
 
@@ -208,7 +212,7 @@ public class Parser {
         return new DictType(parsedKeyTypeOpt.get(), parsedValueTypeOpt.get());
     }
 
-    private String parseIdentifier() {
+    private String parseIdentifierNode() {
         if (lastToken.type() != TokenType.T_IDENTIFIER) {
             errorHandler.addError(new NotIdentifierError(filename, lastToken.position(),
                 "Missing function identifier in function definition. Found: '" + lastToken.value() +
@@ -218,7 +222,7 @@ public class Parser {
         return String.valueOf(lastToken.value());
     }
 
-    private List<Parameter> parseParameters() throws LexicalError, SourceReaderError, IOException {
+    private List<Parameter> parseParameterNodes() throws LexicalError, SourceReaderError, IOException {
         consumeToken();
         if (ParameterUtils.isCorrectParametersBeginning(lastToken, errorHandler, filename)) {return null;}
 
@@ -247,7 +251,7 @@ public class Parser {
         return parsedParameters;
     }
 
-    public BlockNode parseBlock() throws LexicalError, SourceReaderError, IOException {
+    public BlockNode parseBlockNode() throws LexicalError, SourceReaderError, IOException {
         while (lastToken.type() != TokenType.T_R_BRACKET) {
             parameterTypeOpt = tryParseType();
             if (parameterTypeOpt.isEmpty()) {return null;}

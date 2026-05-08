@@ -6,10 +6,12 @@ import lexer.TokenType;
 import lexer.exceptions.LexicalError;
 import lombok.Getter;
 import parser.exceptions.*;
+import parser.nodes.BlockNode;
 import parser.nodes.FunctionDefinitionNode;
 import parser.nodes.ProgramNode;
 import parser.types.*;
-import source_reader.Position;
+import parser.utils.ParameterUtils;
+import parser.utils.TypeUtils;
 import source_reader.exceptions.SourceReaderError;
 
 import java.io.IOException;
@@ -43,10 +45,6 @@ public class Parser {
             if (function.isPresent()) {
                 functions.add(function.get());
             }
-            else {
-                throw new NoFunctionsInStreamError(filename, new Position(1, 1),
-                        "No function declaration found in a input stream.");
-            }
         }
 
         if (errorHandler.getErrors().isEmpty()) {
@@ -59,11 +57,36 @@ public class Parser {
     private Optional<FunctionDefinitionNode> tryParseFunctionDefinition() throws IOException,
             SourceReaderError, LexicalError {
         if (lastToken.type() != TokenType.T_FUNCTION) {
+            errorHandler.addError(new MissingOperandError(filename, lastToken.position(),
+                "Missing 'func' keyword in function definition. Found: '" + lastToken.value() + "'"));
             return Optional.empty();
         }
         consumeToken();
 
         Optional<Type> typeOpt = tryParseType();
+        if (typeOpt.isEmpty()) {
+            return Optional.empty();
+        }
+        consumeToken();
+
+        String identifier = parseIdentifier();
+        if (identifier == null) {
+            return Optional.empty();
+        }
+        consumeToken();
+
+        List<Parameter> parameters = parseParameters();
+        if (parameters == null) {
+            return Optional.empty();
+        }
+        consumeToken();
+
+        BlockNode blockNode = parseBlock();
+        if (blockNode == null) {
+            return Optional.empty();
+        }
+        consumeToken();
+
     }
 
     private void consumeToken() throws LexicalError, SourceReaderError, IOException {
@@ -183,5 +206,61 @@ public class Parser {
 
         consumeToken();
         return new DictType(parsedKeyTypeOpt.get(), parsedValueTypeOpt.get());
+    }
+
+    private String parseIdentifier() {
+        if (lastToken.type() != TokenType.T_IDENTIFIER) {
+            errorHandler.addError(new NotIdentifierError(filename, lastToken.position(),
+                "Missing function identifier in function definition. Found: '" + lastToken.value() +
+                    "'"));
+            return null;
+        }
+        return String.valueOf(lastToken.value());
+    }
+
+    private List<Parameter> parseParameters() throws LexicalError, SourceReaderError, IOException {
+        consumeToken();
+        if (ParameterUtils.isCorrectParametersBeginning(lastToken, errorHandler, filename)) {return null;}
+
+        consumeToken();
+
+        Optional<Type> parameterTypeOpt;
+        String parameterIdentifier;
+        Parameter parsedParameter;
+        List<Parameter> parsedParameters = new ArrayList<>();
+
+        while (lastToken.type() != TokenType.T_R_BRACKET) {
+            parameterTypeOpt = tryParseType();
+            if (parameterTypeOpt.isEmpty()) {return null;}
+
+            parameterIdentifier = parseIdentifier();
+            if (parameterIdentifier == null) {return null;}
+            consumeToken();
+
+            parsedParameter = new Parameter(parameterTypeOpt.get(), parameterIdentifier);
+            parsedParameters.add(parsedParameter);
+
+            if (!ParameterUtils.isCorrectParametersSeparator(lastToken, errorHandler, filename)) {return null;}
+            consumeToken();
+        }
+
+        return parsedParameters;
+    }
+
+    public BlockNode parseBlock() throws LexicalError, SourceReaderError, IOException {
+        while (lastToken.type() != TokenType.T_R_BRACKET) {
+            parameterTypeOpt = tryParseType();
+            if (parameterTypeOpt.isEmpty()) {return null;}
+
+            parameterIdentifier = parseIdentifier();
+            if (parameterIdentifier == null) {return null;}
+            consumeToken();
+
+            parsedParameter = new Parameter(parameterTypeOpt.get(), parameterIdentifier);
+            parsedParameters.add(parsedParameter);
+
+            if (!ParameterUtils.isCorrectParametersSeparator(lastToken, errorHandler, filename)) {return null;}
+            consumeToken();
+        }
     }
 }

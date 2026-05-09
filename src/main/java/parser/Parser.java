@@ -10,15 +10,19 @@ import parser.nodes.BlockNode;
 import parser.nodes.FunctionDefinitionNode;
 import parser.nodes.ParameterNode;
 import parser.nodes.ProgramNode;
-import parser.nodes.expression_nodes.ExpressionNode;
-import parser.nodes.expression_nodes.IdentifierNode;
+import parser.nodes.expression_nodes.*;
+import parser.nodes.expression_nodes.operators.AdditiveOperator;
+import parser.nodes.expression_nodes.operators.LogicalOperator;
+import parser.nodes.expression_nodes.operators.MultiplicativeOperator;
+import parser.nodes.expression_nodes.operators.RelationalOperator;
+import parser.nodes.literal_nodes.BoolLitNode;
+import parser.nodes.literal_nodes.FloatLitNode;
+import parser.nodes.literal_nodes.IntLitNode;
+import parser.nodes.literal_nodes.StringLitNode;
 import parser.nodes.statements_nodes.IfStatementNode;
 import parser.nodes.statements_nodes.StatementNode;
 import parser.nodes.type_nodes.*;
-import parser.utils.BlockUtils;
-import parser.utils.ConditionUtils;
-import parser.utils.ParameterUtils;
-import parser.utils.TypeUtils;
+import parser.utils.*;
 import source_reader.Position;
 import source_reader.exceptions.SourceReaderError;
 
@@ -221,9 +225,10 @@ public class Parser {
                     "'"));
             return null;
         }
+        IdentifierNode identifierNode = new IdentifierNode(lastToken.position(), String.valueOf(lastToken.value()));
         consumeToken();
 
-        return new IdentifierNode(lastToken.position(), String.valueOf(lastToken.value()));
+        return identifierNode;
     }
 
     private List<ParameterNode> parseParameterNodes() throws LexicalError, SourceReaderError, IOException {
@@ -361,5 +366,240 @@ public class Parser {
         consumeToken();
 
         return conditionNode;
+    }
+
+    private ExpressionNode parseConditionBody() throws LexicalError, SourceReaderError, IOException {
+        return parseLogicalOr();
+    }
+
+    private ExpressionNode parseLogicalOr() throws LexicalError, SourceReaderError, IOException {
+        ExpressionNode leftNode = parseLogicalAnd();
+
+        while (lastToken.type() == TokenType.T_OR) {
+            Position position = lastToken.position();
+            consumeToken();
+
+            ExpressionNode rightNode = parseLogicalAnd();
+            leftNode = new LogicalExpressionNode(position, leftNode, rightNode, LogicalOperator.OR);
+        }
+        return leftNode;
+    }
+
+    private ExpressionNode parseLogicalAnd() throws LexicalError, SourceReaderError, IOException {
+        ExpressionNode leftNode = parseRelational();
+
+        while (lastToken.type() == TokenType.T_AND) {
+            Position position = lastToken.position();
+            consumeToken();
+
+            ExpressionNode rightNode = parseRelational();
+            leftNode = new LogicalExpressionNode(position, leftNode, rightNode, LogicalOperator.AND);
+        }
+        return leftNode;
+    }
+
+    private ExpressionNode parseRelational() throws LexicalError, SourceReaderError, IOException {
+        ExpressionNode leftNode = parseAdditive();
+
+        if (RelationalUtils.isRelationalOperator(lastToken.type())) {
+            Position position = lastToken.position();
+            RelationalOperator operator = RelationalUtils.mapToRelationalOperator(lastToken.type());
+            if (operator == null) {
+                errorHandler.addError(new InvalidRelationalOperatorError(filename, lastToken.position(),
+                    "Expected relational operator but invalid symbol occurred. Found: '" +
+                                lastToken.value() + "'"));
+            }
+
+            consumeToken();
+            ExpressionNode rightNode = parseAdditive();
+            return new RelationalExpressionNode(position, leftNode, rightNode, operator);
+        }
+        return leftNode;
+    }
+
+
+
+    private ExpressionNode parseAdditive() throws LexicalError, SourceReaderError, IOException {
+        ExpressionNode leftNode = parseMultiplicative();
+
+        while (lastToken.type() == TokenType.T_PLUS || lastToken.type() == TokenType.T_MINUS) {
+            Position position = lastToken.position();
+            AdditiveOperator operator = (lastToken.type() == TokenType.T_PLUS) ?
+                    AdditiveOperator.PLUS : AdditiveOperator.MINUS;
+            consumeToken();
+
+            ExpressionNode rightNode = parseMultiplicative();
+            leftNode = new AdditiveExpressionNode(position, leftNode, rightNode, operator);
+        }
+        return leftNode;
+    }
+
+    private ExpressionNode parseMultiplicative() throws LexicalError, SourceReaderError, IOException {
+        ExpressionNode leftNode = parseUnary();
+
+        while (lastToken.type() == TokenType.T_MULTIPLICATION || lastToken.type() == TokenType.T_DIVISION) {
+            Position position = lastToken.position();
+            MultiplicativeOperator operator = (lastToken.type() == TokenType.T_MULTIPLICATION) ?
+                    MultiplicativeOperator.MULTIPLICATION : MultiplicativeOperator.DIVISION;
+            consumeToken();
+
+            ExpressionNode rightNode = parseUnary();
+            leftNode = new MultiplicativeExpressionNode(position, leftNode, rightNode, operator);
+        }
+        return leftNode;
+    }
+
+    private ExpressionNode parseUnary() throws LexicalError, SourceReaderError, IOException {
+        if (lastToken.type() == TokenType.T_MINUS) {
+            Position position = lastToken.position();
+            consumeToken();
+
+            ExpressionNode operand = parseUnary();
+
+            return new UnaryExpressionNode(position, operand);
+        }
+
+        return parsePrimary();
+    }
+
+    private ExpressionNode parsePrimary() throws LexicalError, SourceReaderError, IOException {
+        TokenType type = lastToken.type();
+        Position position = lastToken.position();
+
+        switch (type) {
+            case T_L_BRACKET:
+                consumeToken();
+                ExpressionNode node = parseConditionBody();
+                if (lastToken.type() != TokenType.T_R_BRACKET) {
+                    errorHandler.addError(new MissingOperandError(filename, lastToken.position(), "Expected ')'"));
+                }
+                consumeToken();
+                return node;
+
+            case T_L_C_BRACKET:
+                return parseDictLiteral();
+
+            case T_INT_LIT:
+                int intValue = (int) lastToken.value();
+                consumeToken();
+                return new IntLitNode(position, intValue);
+
+            case T_FLOAT_LIT:
+                float floatValue = (float) lastToken.value();
+                consumeToken();
+                return new FloatLitNode(position, floatValue);
+
+            case T_STRING_LIT:
+                String stringValue = (String) lastToken.value();
+                consumeToken();
+                return new StringLitNode(position, stringValue);
+
+            case T_BOOL_LIT_FALSE: case T_BOOL_LIT_TRUE:
+                boolean boolValue = (boolean) lastToken.value();
+                consumeToken();
+                return new BoolLitNode(position, boolValue);
+
+            case T_IDENTIFIER:
+                return parseIdentifierOrSuffixOperations();
+
+            default:
+                errorHandler.addError(new UnexpectedTokenError(filename, position,
+                    "Expected literal, identifier or '('. Found: '" + lastToken.value() + "'"));
+                return null;
+        }
+    }
+
+    private ExpressionNode parseIdentifierOrSuffixOperations() throws LexicalError, SourceReaderError,
+            IOException {
+        Position position = lastToken.position();
+        String name = String.valueOf(lastToken.value());
+        consumeToken();
+
+        ExpressionNode identifierWithSuffixNode = new IdentifierNode(position, name);
+
+        while (lastToken.type() == TokenType.T_L_BRACKET || lastToken.type() == TokenType.T_L_S_BRACKET ||
+                lastToken.type() == TokenType.T_DOT) {
+            if (lastToken.type() == TokenType.T_L_BRACKET) {
+                identifierWithSuffixNode = parseFunctionCall(identifierWithSuffixNode);
+            }
+            else if (lastToken.type() == TokenType.T_L_S_BRACKET) {
+                identifierWithSuffixNode = parseIndexOperator(identifierWithSuffixNode);
+            }
+            else {
+                identifierWithSuffixNode = parseDotOperator(identifierWithSuffixNode);
+            }
+        }
+
+        return identifierWithSuffixNode;
+    }
+
+    private ExpressionNode parseFunctionCall(ExpressionNode identifierNode) throws LexicalError,
+            SourceReaderError, IOException {
+        Position position = lastToken.position();
+        consumeToken();
+
+        List<ExpressionNode> argumentNodes = parseArgumentList();
+
+        if (!ConditionUtils.isCorrectConditionEnding(lastToken, errorHandler, filename)) {
+            return null;
+        }
+        consumeToken();
+
+        return new FunctionCallNode(position, identifierNode, argumentNodes);
+    }
+
+    private List<ExpressionNode> parseArgumentList() throws LexicalError, SourceReaderError, IOException {
+        List<ExpressionNode> argumentNodes = new ArrayList<>();
+
+        if (lastToken.type() != TokenType.T_R_BRACKET) {
+            argumentNodes.add(parseConditionBody());
+
+            while (lastToken.type() == TokenType.T_COMMA) {
+                consumeToken();
+                argumentNodes.add(parseConditionBody());
+            }
+        }
+        return argumentNodes;
+    }
+
+    private ExpressionNode parseIndexOperator(ExpressionNode identifierNode) throws LexicalError, SourceReaderError,
+            IOException {
+        Position position = lastToken.position();
+        consumeToken();
+
+        ExpressionNode index = parseConditionBody();
+
+        if (!ConditionUtils.isCorrectConditionIndexEnding(lastToken, errorHandler, filename)) {
+            return null;
+        }
+        consumeToken();
+
+        return new IndexCallNode(position, identifierNode, index);
+    }
+
+    private ExpressionNode parseDotOperator(ExpressionNode identifierNode) throws LexicalError, SourceReaderError, IOException {
+        consumeToken();
+        Position position = lastToken.position();
+
+        if (!ConditionUtils.isCorrectConditionIndexEnding(lastToken, errorHandler, filename)) {
+            return null;
+        }
+
+        String methodName = String.valueOf(lastToken.value());
+        consumeToken();
+
+        if (!ConditionUtils.isCorrectConditionBeginning(lastToken, errorHandler, filename)) {
+            return null;
+        }
+        consumeToken();
+
+        List<ExpressionNode> argumentNodes = parseArgumentList();
+
+        if (!ConditionUtils.isCorrectConditionEnding(lastToken, errorHandler, filename)) {
+            return null;
+        }
+        consumeToken();
+
+        return new MethodCallNode(position, identifierNode, methodName, argumentNodes);
     }
 }

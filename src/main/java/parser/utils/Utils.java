@@ -313,4 +313,58 @@ public class Utils {
         }
         return true;
     }
+
+    public static boolean isCorrectInKeywordToken(Token lastToken, ErrorHandler errorHandler, String filename) {
+        TokenType type = lastToken.type();
+        Position position = lastToken.position();
+        Object value = lastToken.value();
+
+        if (type == TokenType.T_EOF) {
+            errorHandler.addError(new EOFError(filename, position,
+                    "Unexpected end of file"));
+            return false;
+        }
+        else if (type != TokenType.T_IN) {
+            errorHandler.addError(new CollectionConstructionError(filename, position,
+                    "Expected 'in' keyword in forEach syntax. Found: '" + value + "'."));
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean isCorrectSemicolon(Token lastToken, ErrorHandler errorHandler, String filename) {
+        TokenType type = lastToken.type();
+        Position position = lastToken.position();
+        Object value = lastToken.value();
+
+        if (type == TokenType.T_EOF) {
+            errorHandler.addError(new EOFError(filename, position,
+                    "Unexpected end of file"));
+            return false;
+        }
+        else if (type != TokenType.T_SEMICOLON) {
+            errorHandler.addError(new CollectionConstructionError(filename, position,
+                    "Expected ';' at the end of statement. Found: '" + value + "'."));
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean isCorrectAssignment(Token lastToken, ErrorHandler errorHandler, String filename) {
+        TokenType type = lastToken.type();
+        Position position = lastToken.position();
+        Object value = lastToken.value();
+
+        if (type == TokenType.T_EOF) {
+            errorHandler.addError(new EOFError(filename, position,
+                    "Unexpected end of file"));
+            return false;
+        }
+        else if (type != TokenType.T_ASSIGNMENT) {
+            errorHandler.addError(new CollectionConstructionError(filename, position,
+                    "Expected '=' as assignment. Found: '" + value + "'."));
+            return false;
+        }
+        return true;
+    }
 }

@@ -10,12 +10,12 @@ import java.util.List;
 @Getter
 @EqualsAndHashCode(callSuper=true)
 public class FunctionCallNode extends ExpressionNode {
-    private final String name;
+    private final ExpressionNode target;
     private final List<ExpressionNode> arguments;
 
-    public FunctionCallNode(Position position, String name, List<ExpressionNode> arguments) {
+    public FunctionCallNode(Position position, ExpressionNode target, List<ExpressionNode> arguments) {
         super(position);
-        this.name = name;
+        this.target = target;
         this.arguments = arguments;
     }
 

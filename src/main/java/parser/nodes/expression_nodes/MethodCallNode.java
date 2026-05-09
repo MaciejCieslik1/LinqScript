@@ -3,7 +3,6 @@ package parser.nodes.expression_nodes;
 import interpeter.visitor.Visitor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
-import parser.nodes.Node;
 import source_reader.Position;
 
 import java.util.List;

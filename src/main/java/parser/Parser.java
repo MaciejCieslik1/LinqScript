@@ -71,25 +71,21 @@ public class Parser {
         if (typeNode == null) {
             return Optional.empty();
         }
-        consumeToken();
 
         IdentifierNode identifierNode = parseIdentifierNode();
         if (identifierNode == null) {
             return Optional.empty();
         }
-        consumeToken();
 
         List<ParameterNode> parameterNodes = parseParameterNodes();
         if (parameterNodes == null) {
             return Optional.empty();
         }
-        consumeToken();
 
         BlockNode blockNode = parseBlockNode();
         if (blockNode == null) {
             return Optional.empty();
         }
-        consumeToken();
 
     }
 
@@ -123,6 +119,7 @@ public class Parser {
 
     private PrimaryTypeNode findPrimitiveTypeNode(TokenType type) throws LexicalError, SourceReaderError,
             IOException {
+        Position position =  lastToken.position();
         String typeName = switch (type) {
             case T_INT -> "int";
             case T_FLOAT -> "float";
@@ -134,21 +131,23 @@ public class Parser {
         };
         consumeToken();
 
-        return new PrimaryTypeNode(lastToken.position(), typeName);
+        return new PrimaryTypeNode(position, typeName);
     }
 
     private TypeNode findComplexTypeNode(TokenType type) throws LexicalError, SourceReaderError, IOException {
-        return switch (type) {
+        TypeNode typeNode =  switch (type) {
             case T_STRING -> parseStringTypeNode();
             case T_LIST -> parseListTypeNode();
             case T_TUPLE -> parseTupleTypeNode();
             case T_DICT -> parseDictTypeNode();
             default -> null;
         };
+        consumeToken();
+
+        return typeNode;
     }
 
-    private TypeNode parseStringTypeNode() throws LexicalError, SourceReaderError, IOException {
-        consumeToken();
+    private TypeNode parseStringTypeNode() {
         return new PrimaryTypeNode(lastToken.position(), "String");
     }
 
@@ -163,7 +162,6 @@ public class Parser {
         consumeToken();
         if (TypeUtils.isCorrectCollectionEnding(lastToken, errorHandler, filename)) {return null;}
 
-        consumeToken();
         return new ListTypeNode(lastToken.position(), typeNode);
     }
 
@@ -209,27 +207,26 @@ public class Parser {
         consumeToken();
         if (TypeUtils.isCorrectCollectionEnding(lastToken, errorHandler, filename)) {return null;}
 
-        consumeToken();
         return new DictTypeNode(lastToken.position(), parsedKeyTypeNode, parsedValueTypeNode);
     }
 
-    private IdentifierNode parseIdentifierNode() {
+    private IdentifierNode parseIdentifierNode() throws LexicalError, SourceReaderError, IOException {
         if (lastToken.type() != TokenType.T_IDENTIFIER) {
             errorHandler.addError(new NotIdentifierError(filename, lastToken.position(),
                 "Missing function identifier in function definition. Found: '" + lastToken.value() +
                     "'"));
             return null;
         }
+        consumeToken();
+
         return new IdentifierNode(lastToken.position(), String.valueOf(lastToken.value()));
     }
 
     private List<ParameterNode> parseParameterNodes() throws LexicalError, SourceReaderError, IOException {
-        consumeToken();
         if (ParameterUtils.isCorrectParametersBeginning(lastToken, errorHandler, filename)) {return null;}
 
         consumeToken();
 
-        Optional<Type> parameterTypeOpt;
         IdentifierNode parameterIdentifier;
         ParameterNode parameterNode;
         TypeNode typeNode;
@@ -251,6 +248,7 @@ public class Parser {
             if (!ParameterUtils.isCorrectParametersSeparator(lastToken, errorHandler, filename)) {return null;}
             consumeToken();
         }
+        consumeToken();
 
         return parsedParameters;
     }

@@ -19,6 +19,9 @@ import parser.nodes.literal_nodes.BoolLitNode;
 import parser.nodes.literal_nodes.FloatLitNode;
 import parser.nodes.literal_nodes.IntLitNode;
 import parser.nodes.literal_nodes.StringLitNode;
+import parser.nodes.literal_nodes.complex.DictNode;
+import parser.nodes.literal_nodes.complex.ListNode;
+import parser.nodes.literal_nodes.complex.TupleNode;
 import parser.nodes.statements_nodes.IfStatementNode;
 import parser.nodes.statements_nodes.StatementNode;
 import parser.nodes.type_nodes.*;
@@ -27,9 +30,7 @@ import source_reader.Position;
 import source_reader.exceptions.SourceReaderError;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 @Getter
 public class Parser {
@@ -403,7 +404,7 @@ public class Parser {
 
         if (!Utils.isRelationalOperator(lastToken.type())) {
             Position position = lastToken.position();
-            RelationalOperator operator = RelationalUtils.mapToRelationalOperator(lastToken.type());
+            RelationalOperator operator = Utils.mapToRelationalOperator(lastToken.type());
             if (operator == null) {
                 errorHandler.addError(new InvalidRelationalOperatorError(filename, lastToken.position(),
                     "Expected relational operator but invalid symbol occurred. Found: '" +
@@ -416,8 +417,6 @@ public class Parser {
         }
         return leftNode;
     }
-
-
 
     private ExpressionNode parseAdditive() throws LexicalError, SourceReaderError, IOException {
         ExpressionNode leftNode = parseMultiplicative();
@@ -516,17 +515,67 @@ public class Parser {
     }
 
     private ExpressionNode parseListLiteral() throws LexicalError, SourceReaderError, IOException {
+        Position position = lastToken.position();
         consumeToken();
 
-        while (lastToken.type() != TokenType.T_R_S_BRACKET) {
-            typeNode = parseTypeNode();
-            if (typeNode == null) {return null;}
-            parsedTupleTypeNodes.add(typeNode);
-            consumeToken();
+        List<ExpressionNode> argumentNodes = parseCollectionLiteral(']');
+        if (argumentNodes == null) {return null;}
 
-            if (!Utils.isCorrectCollectionCommaOrGreater(lastToken, errorHandler, filename)) {return null;}
+        return new ListNode(position, argumentNodes);
+    }
+
+    private List<ExpressionNode> parseCollectionLiteral(char collectionEnding) throws LexicalError, SourceReaderError, IOException {
+        ExpressionNode argumentNode;
+        List<ExpressionNode> argumentNodes = new ArrayList<>();
+        while (lastToken.type() != TokenType.T_R_S_BRACKET) {
+            argumentNode = parseConditionBody();
+            if (argumentNode == null) {return null;}
+            argumentNodes.add(argumentNode);
+
+            if (!Utils.isCorrectCollectionCommaOrBracket(lastToken, errorHandler, filename, collectionEnding)) {
+                return null;}
             consumeToken();
         }
+        return argumentNodes;
+    }
+
+    private ExpressionNode parseTupleLiteral() throws LexicalError, SourceReaderError, IOException {
+        Position position = lastToken.position();
+        consumeToken();
+
+        List<ExpressionNode> argumentNodes = parseCollectionLiteral('>');
+        if (argumentNodes == null) {return null;}
+
+        return new TupleNode(position, argumentNodes);
+    }
+
+    private ExpressionNode parseDictLiteral() throws LexicalError, SourceReaderError, IOException {
+        Position position = lastToken.position();
+        consumeToken();
+
+        ExpressionNode keyNode;
+        ExpressionNode valueNode;
+        List<ExpressionNode> keyNodes = new ArrayList<>();
+        List<ExpressionNode> valueNodes = new ArrayList<>();
+        while (lastToken.type() != TokenType.T_R_S_BRACKET) {
+            keyNode = parseConditionBody();
+            if (keyNode == null) {return null;}
+            keyNodes.add(keyNode);
+
+            if (!Utils.isCorrectColon(lastToken, errorHandler, filename)) {
+                return null;
+            }
+            consumeToken();
+
+            valueNode = parseConditionBody();
+            if (valueNode == null) {return null;}
+            valueNodes.add(valueNode);
+
+            if (!Utils.isCorrectCollectionCommaOrBracket(lastToken, errorHandler, filename, '}')) {return null;}
+            consumeToken();
+        }
+
+        return new DictNode(position, keyNodes, valueNodes);
     }
 
     private ExpressionNode parseIdentifierOrSuffixOperations() throws LexicalError, SourceReaderError,

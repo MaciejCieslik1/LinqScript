@@ -367,4 +367,22 @@ public class Utils {
         }
         return true;
     }
+
+    public static boolean isCorrectSelectLinq(Token lastToken, ErrorHandler errorHandler, String filename) {
+        TokenType type = lastToken.type();
+        Position position = lastToken.position();
+        Object value = lastToken.value();
+
+        if (type == TokenType.T_EOF) {
+            errorHandler.addError(new EOFError(filename, position,
+                    "Unexpected end of file"));
+            return false;
+        }
+        else if (type != TokenType.T_SELECT) {
+            errorHandler.addError(new CollectionConstructionError(filename, position,
+                    "Expected 'select' at Linq query. Found: '" + value + "'."));
+            return false;
+        }
+        return true;
+    }
 }

@@ -369,7 +369,110 @@ public class Parser {
     }
 
     private ExpressionNode parseConditionBody() throws LexicalError, SourceReaderError, IOException {
+        if (lastToken.type() == TokenType.T_FROM) {
+            return parseLinqQuery();
+        }
         return parseLogicalOr();
+    }
+
+    private ExpressionNode parseLinqQuery() throws LexicalError, SourceReaderError, IOException {
+        Position position = lastToken.position();
+        consumeToken();
+
+        IdentifierNode aliasNode = parseIdentifierNode();
+        if (aliasNode == null) return null;
+
+        IdentifierNode secondAliasNode = null;
+        if (lastToken.type() == TokenType.T_COMMA) {
+            consumeToken();
+            secondAliasNode = parseIdentifierNode();
+        }
+
+        if (!Utils.isCorrectInKeywordToken(lastToken, errorHandler, filename)) {return null;}
+        consumeToken();
+
+        ExpressionNode dataSourceNode = parseLogicalOr();
+        if (dataSourceNode == null) {return null;}
+
+        ExpressionNode whereClauseNode = null;
+        if (lastToken.type() == TokenType.T_WHERE) {
+            consumeToken();
+            whereClauseNode = parseLogicalOr();
+        }
+
+        ExpressionNode orderByClauseNode = null;
+        boolean ascending = true;
+        if (lastToken.type() == TokenType.T_ORDER_BY) {
+            consumeToken();
+            orderByClauseNode = parseLogicalOr();
+
+            if (lastToken.type() == TokenType.T_DESC) {
+                ascending = false;
+            }
+            consumeToken();
+        }
+
+        Integer takeValue = null;
+        Position takePosition = lastToken.position();
+        if (lastToken.type() == TokenType.T_TAKE) {
+            consumeToken();
+
+            if (lastToken.type() == TokenType.T_INT_LIT) {
+                takeValue = (Integer) lastToken.value();
+                consumeToken();
+            }
+            else {
+                errorHandler.addError(new InvalidTokenError(filename, lastToken.position(),
+                "Expected integer literal after 'take' keyword in Linq query. Found: '" +
+                    lastToken.value() + "'"));
+            }
+        }
+        IntLitNode takeNode = null;
+        if (takeValue != null) {
+            takeNode = new IntLitNode(takePosition, takeValue);
+        }
+
+        if (!Utils.isCorrectSelectLinq(lastToken, errorHandler, filename)) {return null;}
+        consumeToken();
+
+        ExpressionNode selectResult = parseSelectBody();
+
+        return new LinqQueryNode(position, aliasNode, secondAliasNode, dataSourceNode, whereClauseNode,
+            orderByClauseNode, ascending, takeNode, selectResult);
+    }
+
+    private ExpressionNode parseSelectBody() throws LexicalError, SourceReaderError, IOException {
+        Position position = lastToken.position();
+        TokenType type = lastToken.type();
+
+        if (type == TokenType.T_COUNT || type == TokenType.T_SUM ||
+                type == TokenType.T_MAX || type == TokenType.T_MIN) {
+
+            consumeToken();
+
+            if (!Utils.isCorrectConditionBeginning(lastToken, errorHandler, filename)) {return null;}
+            consumeToken();
+
+            IdentifierNode aggregateColumnNode = null;
+            if (type != TokenType.T_COUNT) {
+                aggregateColumnNode = parseIdentifierNode();
+            }
+
+            if (!Utils.isCorrectConditionEnding(lastToken, errorHandler, filename)) {return null;}
+            consumeToken();
+
+            return new AggregateFunctionNode(position, type, aggregateColumnNode);
+        }
+
+        List<ExpressionNode> expressions = new ArrayList<>();
+        expressions.add(parseLogicalOr());
+
+        while (lastToken.type() == TokenType.T_COMMA) {
+            consumeToken();
+            expressions.add(parseLogicalOr());
+        }
+
+        return new ExpressionListNode(position, expressions);
     }
 
     private ExpressionNode parseLogicalOr() throws LexicalError, SourceReaderError, IOException {

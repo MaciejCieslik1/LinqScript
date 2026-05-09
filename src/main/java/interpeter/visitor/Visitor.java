@@ -48,4 +48,5 @@ public interface Visitor<T> {
     T visit(ListTypeNode listTypeNode);
     T visit(TupleTypeNode tupleTypeNode);
     T visit(DictTypeNode dictTypeNode);
+    T visit(ExpressionListNode expressionListNode);
 }

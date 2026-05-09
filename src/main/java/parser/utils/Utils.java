@@ -45,6 +45,7 @@ public class Utils {
         }
         return true;
     }
+
     public static boolean isCorrectConditionBeginning(Token lastToken, ErrorHandler errorHandler, String filename) {
         TokenType type = lastToken.type();
         Position position = lastToken.position();
@@ -262,6 +263,52 @@ public class Utils {
         else if (type != TokenType.T_COMMA) {
             errorHandler.addError(new CollectionConstructionError(filename, position,
                     "Expected ',' to separate types in collection. Found: '" + value + "'."));
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean isCorrectCollectionCommaOrBracket(Token lastToken, ErrorHandler errorHandler,
+            String filename, char collectionEnding) {
+        TokenType collectionType = switch (collectionEnding) {
+            case ']' -> TokenType.T_R_S_BRACKET;
+            case '}' ->  TokenType.T_R_C_BRACKET;
+            case '>' -> TokenType.T_GREATER_EQUAL;
+            default -> null;
+        };
+
+        TokenType type = lastToken.type();
+        Position position = lastToken.position();
+        Object value = lastToken.value();
+
+        if (type == TokenType.T_EOF) {
+            errorHandler.addError(new EOFError(filename, position, "Unexpected end of file"));
+            return false;
+        }
+        else if (type != TokenType.T_COMMA) {
+            if (type != collectionType) {
+                errorHandler.addError(new CollectionConstructionError(filename, position,
+                        "Expected ',' to separate types in collection. Found: '" + value + "'."));
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static boolean isCorrectColon(Token lastToken, ErrorHandler errorHandler, String filename) {
+        TokenType type = lastToken.type();
+        Position position = lastToken.position();
+        Object value = lastToken.value();
+
+        if (type == TokenType.T_EOF) {
+            errorHandler.addError(new EOFError(filename, position,
+                    "Unexpected end of file"));
+            return false;
+        }
+        else if (type != TokenType.T_COLON) {
+            errorHandler.addError(new CollectionConstructionError(filename, position,
+                    "Expected ':' as a separator between key and value in Dict. Found: '" + value +
+                                "'."));
             return false;
         }
         return true;

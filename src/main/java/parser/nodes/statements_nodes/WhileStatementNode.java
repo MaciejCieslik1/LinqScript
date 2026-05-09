@@ -3,6 +3,7 @@ package parser.nodes.statements_nodes;
 import interpeter.visitor.Visitor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import parser.nodes.BlockNode;
 import parser.nodes.expression_nodes.ExpressionNode;
 import source_reader.Position;
 
@@ -10,9 +11,9 @@ import source_reader.Position;
 @EqualsAndHashCode(callSuper = true)
 public class WhileStatementNode extends StatementNode {
     private final ExpressionNode condition;
-    private final StatementNode body;
+    private final BlockNode body;
 
-    public WhileStatementNode(Position position, ExpressionNode condition, StatementNode body) {
+    public WhileStatementNode(Position position, ExpressionNode condition, BlockNode body) {
         super(position);
         this.condition = condition;
         this.body = body;

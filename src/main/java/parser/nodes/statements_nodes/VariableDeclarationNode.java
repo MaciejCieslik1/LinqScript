@@ -3,7 +3,8 @@ package parser.nodes.statements_nodes;
 import interpeter.visitor.Visitor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
-import parser.nodes.Node;
+import parser.nodes.expression_nodes.ExpressionNode;
+import parser.nodes.expression_nodes.IdentifierNode;
 import parser.nodes.type_nodes.TypeNode;
 import source_reader.Position;
 
@@ -11,13 +12,14 @@ import source_reader.Position;
 @EqualsAndHashCode(callSuper=true)
 public class VariableDeclarationNode extends StatementNode {
     private final TypeNode type;
-    private final String name;
-    private final Node initializer;
+    private final IdentifierNode identifier;
+    private final ExpressionNode initializer;
 
-    public VariableDeclarationNode(Position position, TypeNode type, String name, Node initializer) {
+    public VariableDeclarationNode(Position position, TypeNode type, IdentifierNode identifier,
+           ExpressionNode initializer) {
         super(position);
         this.type = type;
-        this.name = name;
+        this.identifier = identifier;
         this.initializer = initializer;
     }
 

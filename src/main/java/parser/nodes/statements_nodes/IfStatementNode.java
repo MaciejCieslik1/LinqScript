@@ -16,16 +16,16 @@ public class IfStatementNode extends StatementNode {
     private final BlockNode ifBody;
     private final List<ExpressionNode> elifConditions;
     private final List<BlockNode> elifBlocks;
-    private final BlockNode elseBlocks;
+    private final BlockNode elseBlock;
 
     public IfStatementNode(Position position, ExpressionNode ifCondition, BlockNode ifBody,
-           List<ExpressionNode> elifConditions, List<BlockNode> elifBlocks, BlockNode elseBlocks) {
+           List<ExpressionNode> elifConditions, List<BlockNode> elifBlocks, BlockNode elseBlock) {
         super(position);
         this.ifCondition = ifCondition;
         this.ifBody = ifBody;
         this.elifConditions = elifConditions;
         this.elifBlocks = elifBlocks;
-        this.elseBlocks = elseBlocks;
+        this.elseBlock = elseBlock;
     }
 
     @Override

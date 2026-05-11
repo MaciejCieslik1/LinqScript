@@ -24,6 +24,6 @@ public class IndexCallNode extends ExpressionNode {
 
     @Override
     public String toString() {
-        return "";
+        return "IndexCall(Object(" + object.toString() + "), Index(" + index.toString() + "))";
     }
 }

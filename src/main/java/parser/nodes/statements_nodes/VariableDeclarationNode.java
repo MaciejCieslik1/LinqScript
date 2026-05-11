@@ -30,6 +30,7 @@ public class VariableDeclarationNode extends StatementNode {
 
     @Override
     public String toString() {
-        return "";
+        return "Declaration(Type(" + type.toString() + "), Identifier(" + identifier.toString() +
+                "), Expression(" + initializer.toString() + "))";
     }
 }

@@ -3,6 +3,7 @@ package parser.nodes.type_nodes;
 import interpeter.visitor.Visitor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import parser.nodes.expression_nodes.ExpressionNode;
 import source_reader.Position;
 
 import java.util.List;
@@ -25,8 +26,10 @@ public class TupleTypeNode extends TypeNode {
 
     @Override
     public String toString() {
-        return "<" + elementTypes.stream()
-                .map(Object::toString)
-                .collect(Collectors.joining(", ")) + ">";
+        StringBuilder listRepresentation = new StringBuilder();
+        for (TypeNode expression : elementTypes) {
+            listRepresentation.append(expression.toString()).append(", ");
+        }
+        return "Tuple<" + listRepresentation.substring(0, elementTypes.size() - 2) + ">";
     }
 }

@@ -29,6 +29,7 @@ public class AdditiveExpressionNode extends ExpressionNode {
 
     @Override
     public String toString() {
-        return "";
+        return "Additive(" + operator.toString() + ", " + leftOperand.toString() + ", " +
+            rightOperand.toString() + ")";
     }
 }

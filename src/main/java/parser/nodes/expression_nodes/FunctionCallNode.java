@@ -26,6 +26,11 @@ public class FunctionCallNode extends ExpressionNode {
 
     @Override
     public String toString() {
-        return "";
+        StringBuilder listRepresentation = new StringBuilder();
+        for (ExpressionNode expression : arguments) {
+            listRepresentation.append(expression.toString()).append(", ");
+        }
+        return "FunctionCall(LeftSide(" + target.toString() + "), Arguments([" +
+            listRepresentation.substring(0, listRepresentation.length() - 2) + "])";
     }
 }

@@ -29,6 +29,7 @@ public class MultiplicativeExpressionNode extends ExpressionNode {
 
     @Override
     public String toString() {
-        return "";
+        return "Multiplicative(" + operator.toString() + ", " + leftOperand.toString() + ", " +
+                rightOperand.toString() + ")";
     }
 }

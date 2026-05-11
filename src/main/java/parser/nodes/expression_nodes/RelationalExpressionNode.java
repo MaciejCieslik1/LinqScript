@@ -29,6 +29,7 @@ public class RelationalExpressionNode extends ExpressionNode {
 
     @Override
     public String toString() {
-        return "";
+        return "Relational(" + operator.toString() + ", " + leftOperand.toString() + ", " +
+                rightOperand.toString() + ")";
     }
 }

@@ -33,6 +33,7 @@ public class ForEachStatementNode extends StatementNode {
 
     @Override
     public String toString() {
-        return "";
+        return "ForEach(Iterator(" + type.toString() + ", Identifier(" + iteratorName.toString() + ")), " +
+            "Collection(Expression(" + collection + ")), Block(" + body.toString() + "))";
     }
 }

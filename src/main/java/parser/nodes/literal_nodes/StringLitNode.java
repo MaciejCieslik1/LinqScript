@@ -20,6 +20,6 @@ public class StringLitNode extends LitNode<String> {
 
     @Override
     public String toString() {
-        return "";
+        return "String(" + getValue() + ")";
     }
 }

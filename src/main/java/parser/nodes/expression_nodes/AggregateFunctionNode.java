@@ -25,6 +25,6 @@ public class AggregateFunctionNode extends ExpressionNode {
 
     @Override
     public String toString() {
-        return "";
+        return "AggregateFunction(" + functionType.toString() + ", " + argument.toString() + ")";
     }
 }

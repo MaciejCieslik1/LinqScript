@@ -23,6 +23,10 @@ public class ExpressionListNode extends ExpressionNode {
 
     @Override
     public String toString() {
-        return "";
+        StringBuilder listRepresentation = new StringBuilder();
+        for (ExpressionNode expression : expressions) {
+            listRepresentation.append(expression.toString()).append(", ");
+        }
+        return "ExpressionList([" + listRepresentation.substring(0, expressions.size() - 2) + "])";
     }
 }

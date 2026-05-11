@@ -25,6 +25,10 @@ public class BlockNode extends Node {
 
     @Override
     public String toString() {
-        return "";
+        StringBuilder listRepresentation = new StringBuilder("[");
+        for (StatementNode expression : statements) {
+            listRepresentation.append("Statement(").append(expression.toString()).append("), ");
+        }
+        return "ExpressionList([" + listRepresentation.substring(0, statements.size() - 2) + "]";
     }
 }

@@ -22,6 +22,6 @@ public class PrimaryTypeNode extends TypeNode {
 
     @Override
     public String toString() {
-        return "";
+        return "Type(" + name + ")";
     }
 }

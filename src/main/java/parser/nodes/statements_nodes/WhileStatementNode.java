@@ -26,6 +26,6 @@ public class WhileStatementNode extends StatementNode {
 
     @Override
     public String toString() {
-        return "";
+        return "While(Condition(" + condition.toString() + "), Body(" + body.toString() + "))";
     }
 }

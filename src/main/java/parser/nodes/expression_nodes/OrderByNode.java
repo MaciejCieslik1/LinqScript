@@ -8,10 +8,10 @@ import source_reader.Position;
 @Getter
 @EqualsAndHashCode(callSuper=true)
 public class OrderByNode extends ExpressionNode{
-    private final String orderColumn;
+    private final IdentifierNode orderColumn;
     private final boolean isAscending;
 
-    public OrderByNode(Position position, String orderColumn, boolean isAscending) {
+    public OrderByNode(Position position, IdentifierNode orderColumn, boolean isAscending) {
         super(position);
         this.orderColumn = orderColumn;
         this.isAscending = isAscending;
@@ -24,6 +24,6 @@ public class OrderByNode extends ExpressionNode{
 
     @Override
     public String toString() {
-        return "";
+        return "OrderBy(Identifier(" + orderColumn.toString() + "), isAscending(" + isAscending + "))";
     }
 }

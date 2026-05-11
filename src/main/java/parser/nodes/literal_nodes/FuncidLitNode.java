@@ -19,6 +19,6 @@ public class FuncidLitNode extends LitNode<String>{
 
     @Override
     public String toString() {
-        return "";
+        return "funcid(" + getValue() + ")";
     }
 }

@@ -20,7 +20,7 @@ public class BoolLitNode extends LitNode<Boolean> {
 
     @Override
     public String toString() {
-        return "";
+        return "bool(" + getValue() + ")";
     }
 }
 

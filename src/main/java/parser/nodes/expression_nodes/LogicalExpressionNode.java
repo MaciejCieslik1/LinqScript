@@ -29,6 +29,7 @@ public class LogicalExpressionNode extends ExpressionNode {
 
     @Override
     public String toString() {
-        return "";
+        return "Logical(" + operator.toString() + ", " + leftOperand.toString() + ", " +
+                rightOperand.toString() + ")";
     }
 }

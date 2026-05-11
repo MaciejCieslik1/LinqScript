@@ -39,6 +39,9 @@ public class LinqQueryNode extends ExpressionNode {
 
     @Override
     public String toString() {
-        return "";
+        return "LinQuery(FirstIdentifier(" + keyName.toString() + "), SecondIdentifier(" + valueName.toString() +
+            "), " + "Source(" + source.toString() + "), Condition(" + condition.toString() + "), OrderBy(" +
+            orderBy.toString() + "), IsAscending(" + isAsc + "), TakeAmount(" + takeAmount.toString() +
+            "), SelectResult(" + selectResult.toString() + "))";
     }
 }

@@ -23,6 +23,6 @@ public class ReturnStatementNode extends StatementNode {
 
     @Override
     public String toString() {
-        return "";
+        return "Return(Expression(" + expression.toString() + "))";
     }
 }

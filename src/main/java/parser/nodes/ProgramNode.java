@@ -24,6 +24,10 @@ public class ProgramNode extends Node {
 
     @Override
     public String toString() {
-        return "";
+        StringBuilder listRepresentation = new StringBuilder();
+        for (FunctionDefinitionNode function : functions) {
+            listRepresentation.append(function.toString()).append(", ");
+        }
+        return "Program[Function(" + listRepresentation.substring(0, listRepresentation.length() - 2) + ")]";
     }
 }

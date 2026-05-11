@@ -20,7 +20,7 @@ public class IntLitNode extends LitNode<Integer> {
 
     @Override
     public String toString() {
-        return "";
+        return "int(" + getValue() + ")";
     }
 }
 

@@ -20,7 +20,7 @@ public class FloatLitNode extends LitNode<Float> {
 
     @Override
     public String toString() {
-        return "";
+        return "float(" + getValue() + ")";
     }
 }
 

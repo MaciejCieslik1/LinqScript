@@ -11,14 +11,14 @@ import java.util.List;
 @EqualsAndHashCode(callSuper=true)
 public class MethodCallNode extends ExpressionNode {
     private final ExpressionNode object;
-    private final String methodName;
+    private final IdentifierNode methodIdentifier;
     private final List<ExpressionNode> arguments;
 
-    public MethodCallNode(Position position, ExpressionNode object, String methodName,
+    public MethodCallNode(Position position, ExpressionNode object, IdentifierNode methodIdentifier,
             List<ExpressionNode> arguments) {
         super(position);
         this.object = object;
-        this.methodName = methodName;
+        this.methodIdentifier = methodIdentifier;
         this.arguments = arguments;
     }
 
@@ -29,6 +29,11 @@ public class MethodCallNode extends ExpressionNode {
 
     @Override
     public String toString() {
-        return "";
+        StringBuilder listRepresentation = new StringBuilder();
+        for (ExpressionNode expression : arguments) {
+            listRepresentation.append(expression.toString()).append(", ");
+        }
+        return "MethodCall(Object(" + object.toString() + "), Identifier(" + methodIdentifier.toString() +
+                "), ArgumentsList([ + " + listRepresentation.substring(0, listRepresentation.length() - 2) + "]))";
     }
 }

@@ -21,6 +21,6 @@ public class UnaryExpressionNode extends ExpressionNode {
 
     @Override
     public String toString() {
-        return "";
+        return "Unary(-, " + operand.toString() + ")";
     }
 }

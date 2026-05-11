@@ -73,6 +73,7 @@ public class Parser {
                 "Missing 'func' keyword in function definition. Found: '" + lastToken.value() + "'"));
             return Optional.empty();
         }
+        Position position = lastToken.position();
         consumeToken();
 
         TypeNode typeNode = parseTypeNode();
@@ -95,6 +96,8 @@ public class Parser {
             return Optional.empty();
         }
 
+        return Optional.of(new FunctionDefinitionNode(position, typeNode, identifierNode, parameterNodes,
+            blockNode));
     }
 
     private void consumeToken() throws LexicalError, SourceReaderError, IOException {
@@ -289,6 +292,17 @@ public class Parser {
         consumeToken();
 
         return new BlockNode(position, statementNodes);
+    }
+
+    private void skipToNextStatement() throws LexicalError, SourceReaderError, IOException {
+        while (lastToken.type() != TokenType.T_SEMICOLON && lastToken.type() != TokenType.T_R_C_BRACKET &&
+                lastToken.type() != TokenType.T_EOF) {
+            consumeToken();
+        }
+        if (lastToken.type() != TokenType.T_EOF) {
+            errorHandler.addError(new MissingElseStatementError(filename, lastToken.position(),
+                "Unexpected end of file."));
+        }
     }
 
     private Optional<StatementNode> tryParseStatement() throws LexicalError, SourceReaderError, IOException {
@@ -756,7 +770,7 @@ public class Parser {
             return null;
         }
 
-        String methodName = String.valueOf(lastToken.value());
+        IdentifierNode method = parseIdentifierNode();
         consumeToken();
 
         if (!Utils.isCorrectConditionBeginning(lastToken, errorHandler, filename)) {
@@ -771,7 +785,7 @@ public class Parser {
         }
         consumeToken();
 
-        return new MethodCallNode(position, identifierNode, methodName, argumentNodes);
+        return new MethodCallNode(position, identifierNode, method, argumentNodes);
     }
 
     private Optional<StatementNode> tryParseWhileStatement() throws LexicalError, SourceReaderError, IOException {

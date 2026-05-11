@@ -130,7 +130,7 @@ public class Parser {
 
     private PrimaryTypeNode findPrimitiveTypeNode(TokenType type) throws LexicalError, SourceReaderError,
             IOException {
-        Position position =  lastToken.position();
+        Position position = lastToken.position();
         String typeName = switch (type) {
             case T_INT -> "int";
             case T_FLOAT -> "float";
@@ -252,12 +252,12 @@ public class Parser {
 
             parameterIdentifier = parseIdentifierNode();
             if (parameterIdentifier == null) {return null;}
-            consumeToken();
 
             parameterNode = new ParameterNode(position, typeNode, parameterIdentifier);
             parsedParameters.add(parameterNode);
 
-            if (!Utils.isCorrectParametersSeparator(lastToken, errorHandler, filename)) {return null;}
+            if (!Utils.isCorrectCollectionCommaOrBracket(lastToken, errorHandler, filename, ')')) {return null;}
+
             consumeToken();
         }
         consumeToken();

@@ -271,6 +271,7 @@ public class Utils {
     public static boolean isCorrectCollectionCommaOrBracket(Token lastToken, ErrorHandler errorHandler,
             String filename, char collectionEnding) {
         TokenType collectionType = switch (collectionEnding) {
+            case ')' -> TokenType.T_R_BRACKET;
             case ']' -> TokenType.T_R_S_BRACKET;
             case '}' ->  TokenType.T_R_C_BRACKET;
             case '>' -> TokenType.T_GREATER_EQUAL;
@@ -286,7 +287,7 @@ public class Utils {
             return false;
         }
         else if (type != TokenType.T_COMMA) {
-            if (type != collectionType) {
+            if (collectionType == null) {
                 errorHandler.addError(new CollectionConstructionError(filename, position,
                         "Expected ',' to separate types in collection. Found: '" + value + "'."));
                 return false;

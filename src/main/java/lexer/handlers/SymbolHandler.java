@@ -18,7 +18,6 @@ public class SymbolHandler extends TypeHandler {
 
     public Optional<Token> tryBuild(SourceChar currentSourceChar) throws IOException, SourceReaderError,
             LexicalError{
-        System.out.println("Symbol: " + currentSourceChar);
         int charValue = currentSourceChar.value();
         Position position = currentSourceChar.position();
 
@@ -35,10 +34,10 @@ public class SymbolHandler extends TypeHandler {
         return Optional.empty();
     }
 
-    private Token buildSingleSymbol(SourceChar currentSourceChar) {
+    private Token buildSingleSymbol(SourceChar currentSourceChar) throws SourceReaderError, IOException {
         String charString = String.valueOf((char) currentSourceChar.value());
         TokenType symbolType = SymbolsConfig.SYMBOLS.get(charString);
-        lastChar = currentSourceChar;
+        lastChar = sourceReader.nextChar();
 
         return new Token(symbolType, charString, currentSourceChar.position());
     }

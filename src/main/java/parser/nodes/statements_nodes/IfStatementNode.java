@@ -38,9 +38,9 @@ public class IfStatementNode extends StatementNode {
         StringBuilder elifsRepresentation = new StringBuilder();
         for (int i  = 0; i < elifBlocks.size(); i++) {
             elifsRepresentation.append("Condition(").append(elifConditions.get(i).toString())
-                .append("), Block( ").append(elifBlocks.get(i).toString()).append("), ");
+                .append("), ").append(elifBlocks.get(i).toString()).append("), ");
         }
-        return "If(Condition(" + ifCondition.toString() + "), Elifs([" + elifsRepresentation + "]), Block(" +
+        return "If(Condition(" + ifCondition.toString() + "), Elifs([" + elifsRepresentation + "]), " +
                 elseBlock.toString() + "))";
     }
 }

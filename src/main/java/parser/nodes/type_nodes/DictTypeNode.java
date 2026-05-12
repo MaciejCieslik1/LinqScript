@@ -24,6 +24,6 @@ public class DictTypeNode extends TypeNode {
 
     @Override
     public String toString() {
-        return "Dict<" + keyType.toString() + ", " + valueType.toString() + ">";
+        return "Type(Dict<" + keyType.toString() + ", " + valueType.toString() + ">)";
     }
 }

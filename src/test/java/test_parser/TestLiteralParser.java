@@ -136,9 +136,9 @@ public class TestLiteralParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(List<int>), Identifier(main), Parameters(), " +
-                "Block(Declaration(Type(List<int>), Identifier(grades), " +
-                "Elements([1, 2])), Return(Type(List<int>), Identifier(grades))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(List<Type(int)>)), Identifier(main), Parameters([]), " +
+                "Block([Statement(Declaration(Type(List<Type(int)>), Identifier(grades), " +
+                "Expression(List[int(1), int(2)]))), Statement(Return(Expression(Identifier(grades)))))])]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());

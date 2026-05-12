@@ -40,8 +40,8 @@ public class FunctionDefinitionNode extends Node {
         if (parameters.size() < 2) {
             listRepresentation.append("[]");
         }
-        return "FunctionDefinition(ReturnType(" + returnType.toString() + "), " +  name.toString() +
+        return "Function(ReturnType(" + returnType.toString() + "), " +  name.toString() +
                 ", Parameters([" + listRepresentation.substring(0, listRepresentation.length() - 2) +
-                "]), Block(" + body.toString() + "))";
+                "]), " + body.toString() + ")";
     }
 }

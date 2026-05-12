@@ -30,6 +30,6 @@ public class TupleTypeNode extends TypeNode {
         for (TypeNode expression : elementTypes) {
             listRepresentation.append(expression.toString()).append(", ");
         }
-        return "Tuple<" + listRepresentation.substring(0, elementTypes.size() - 2) + ">";
+        return "Type(Tuple<" + listRepresentation.substring(0, elementTypes.size() - 2) + ">)";
     }
 }

@@ -33,7 +33,7 @@ public class MethodCallNode extends ExpressionNode {
         for (ExpressionNode expression : arguments) {
             listRepresentation.append(expression.toString()).append(", ");
         }
-        return "MethodCall(Object(" + object.toString() + "), Identifier(" + methodIdentifier.toString() +
+        return "MethodCall(Object(" + object.toString() + "), " + methodIdentifier.toString() +
                 "), ArgumentsList([ + " + listRepresentation.substring(0, listRepresentation.length() - 2) + "]))";
     }
 }

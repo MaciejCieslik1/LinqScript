@@ -28,6 +28,6 @@ public class ProgramNode extends Node {
         for (FunctionDefinitionNode function : functions) {
             listRepresentation.append(function.toString()).append(", ");
         }
-        return "Program[Function(" + listRepresentation.substring(0, listRepresentation.length() - 2) + ")]";
+        return "Program[" + listRepresentation.substring(0, listRepresentation.length() - 2) + "]";
     }
 }

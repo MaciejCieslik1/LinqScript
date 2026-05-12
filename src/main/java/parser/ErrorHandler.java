@@ -19,4 +19,12 @@ public class ErrorHandler {
     public void addError(ParserError error) {
         this.errors.add(error);
     }
+
+    public String toString() {
+        StringBuilder listRepresentation = new StringBuilder("Found " + errors.size() + " error(s):\nErrors:");
+        for (ParserError error : errors) {
+            listRepresentation.append(error.toString()).append("\n");
+        }
+        return listRepresentation.toString();
+    }
 }

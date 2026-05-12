@@ -91,8 +91,6 @@ public class Parser {
             return Optional.empty();
         }
 
-        System.out.println(lastToken);
-
         BlockNode blockNode = parseBlockNode();
         if (blockNode == null) {
             return Optional.empty();
@@ -273,6 +271,7 @@ public class Parser {
 
     private BlockNode parseBlockNode() throws LexicalError, SourceReaderError, IOException {
         if (!Utils.isCorrectBlockBeginning(lastToken, errorHandler, filename)) {return null;}
+        consumeToken();
 
         List<StatementNode> statementNodes = new ArrayList<>();
         Optional<StatementNode> statementNodeOpt;
@@ -301,6 +300,8 @@ public class Parser {
     }
 
     private void skipToNextStatement() throws LexicalError, SourceReaderError, IOException {
+        consumeToken();
+
         while (lastToken.type() != TokenType.T_SEMICOLON && lastToken.type() != TokenType.T_R_C_BRACKET &&
                 lastToken.type() != TokenType.T_EOF) {
             consumeToken();
@@ -839,7 +840,7 @@ public class Parser {
         Position position = lastToken.position();
         consumeToken();
 
-        ExpressionNode expressionNode = parseCondition();
+        ExpressionNode expressionNode = parseConditionBody();
         if (expressionNode == null) {return Optional.empty();}
 
         if(!Utils.isCorrectSemicolon(lastToken, errorHandler, filename)) {return Optional.empty();}

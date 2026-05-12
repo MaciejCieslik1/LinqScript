@@ -37,8 +37,8 @@ public class FunctionDefinitionNode extends Node {
         for (ParameterNode parameter : parameters) {
             listRepresentation.append(parameter.toString()).append(", ");
         }
-        return "FunctionDefinition(ReturnType(" + returnType.toString() + ", Identifier(" +  name.toString() +
-                "Parameters([" + listRepresentation.substring(0, listRepresentation.length() - 2) +
+        return "FunctionDefinition(ReturnType(" + returnType.toString() + "), " +  name.toString() +
+                ", Parameters([" + listRepresentation.substring(0, listRepresentation.length() - 2) +
                 "]), Block(" + body.toString() + "))";
     }
 }

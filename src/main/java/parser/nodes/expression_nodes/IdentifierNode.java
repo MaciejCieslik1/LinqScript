@@ -22,6 +22,6 @@ public class IdentifierNode extends ExpressionNode {
 
     @Override
     public String toString() {
-        return "Identifier(Name(" + name + "))";
+        return "Identifier(" + name + ")";
     }
 }

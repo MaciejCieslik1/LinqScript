@@ -15,7 +15,7 @@ public class Main {
     public static void main(String[] args) {
         Main app = new Main();
 
-        String program = "func void main (int x, float y) {}";
+        String program = "func int main (int x, float y) { return x; }";
 
         try {
             app.run(program);

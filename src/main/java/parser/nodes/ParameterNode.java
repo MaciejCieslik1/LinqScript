@@ -26,6 +26,6 @@ public class ParameterNode extends Node {
 
     @Override
     public String toString() {
-        return "Parameter(Type(" + type.toString() + ", Identifier(" +  name.toString() + "))";
+        return "Parameter(" + type.toString() + ", " +  name.toString() + ")";
     }
 }

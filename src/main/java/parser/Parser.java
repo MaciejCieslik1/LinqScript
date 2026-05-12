@@ -91,6 +91,8 @@ public class Parser {
             return Optional.empty();
         }
 
+        System.out.println(lastToken);
+
         BlockNode blockNode = parseBlockNode();
         if (blockNode == null) {
             return Optional.empty();
@@ -256,9 +258,13 @@ public class Parser {
             parameterNode = new ParameterNode(position, typeNode, parameterIdentifier);
             parsedParameters.add(parameterNode);
 
-            if (!Utils.isCorrectCollectionCommaOrBracket(lastToken, errorHandler, filename, ')')) {return null;}
+            if (!Utils.isCorrectCollectionCommaOrBracket(lastToken, errorHandler, filename, ')')) {
+                return null;
+            }
 
-            consumeToken();
+            if (lastToken.type() == TokenType.T_COMMA) {
+                consumeToken();
+            }
         }
         consumeToken();
 

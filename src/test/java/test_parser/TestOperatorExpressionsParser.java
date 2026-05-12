@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class TestOperatorExpressionsParser {
     @Test
-    public void parseUnaryExpressionNegation() throws IOException, SourceReaderError, LexicalError, ParserError {
+    public void parseUnaryExpressionNegation() throws IOException, SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func int main() {return -3;}";
         Parser parser = Utils.createParser(input);
 
@@ -28,7 +28,7 @@ public class TestOperatorExpressionsParser {
     }
 
     @Test
-    public void parseAdditiveExpressionPlus() throws IOException, SourceReaderError, LexicalError, ParserError {
+    public void parseAdditiveExpressionPlus() throws IOException, SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func int main() {return 4+2;}";
         Parser parser = Utils.createParser(input);
 
@@ -42,7 +42,7 @@ public class TestOperatorExpressionsParser {
     }
 
     @Test
-    public void parseAdditiveExpressionMinus() throws IOException, SourceReaderError, LexicalError, ParserError {
+    public void parseAdditiveExpressionMinus() throws IOException, SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func int main() {return 4-2;}";
         Parser parser = Utils.createParser(input);
 
@@ -57,7 +57,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseMultiplicativeExpressionMultiplication() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+            ParserError, ErrorHandlerError {
         String input = "func int main() {return 4*2;}";
         Parser parser = Utils.createParser(input);
 
@@ -72,7 +72,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseMultiplicativeExpressionDivision() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+            ParserError, ErrorHandlerError {
         String input = "func int main() {return 4/2;}";
         Parser parser = Utils.createParser(input);
 
@@ -87,7 +87,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseAdditiveExpressionDoubleAdd() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+            ParserError, ErrorHandlerError {
         String input = "func int main() {return \"word\" + 4 + 2;}";
         Parser parser = Utils.createParser(input);
 
@@ -102,7 +102,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseAdditiveExpressionDoubleSubtract() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+            ParserError, ErrorHandlerError {
         String input = "func int main() {return 8 - 4 - 'a';}";
         Parser parser = Utils.createParser(input);
 
@@ -117,7 +117,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseMultiplicativeExpressionDoubleMul() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+            ParserError, ErrorHandlerError {
         String input = "func int main() {return 8 * 4 * true;}";
         Parser parser = Utils.createParser(input);
 
@@ -132,7 +132,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseMultiplicativeExpressionDoubleDiv() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+            ParserError, ErrorHandlerError {
         String input = "func int main() {return 8 / 4 / 2;}";
         Parser parser = Utils.createParser(input);
 
@@ -147,7 +147,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseAdditiveExpressionSamePriority() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+            ParserError, ErrorHandlerError {
         String input = "func int main() {return 8 + 4 - 2;}";
         Parser parser = Utils.createParser(input);
 
@@ -162,7 +162,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseMultiplicativeExpressionSamePriority() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+            ParserError, ErrorHandlerError {
         String input = "func int main() {return 8 * 4 / 2;}";
         Parser parser = Utils.createParser(input);
 
@@ -177,7 +177,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseArithmeticExpressionMulPriority() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+            ParserError, ErrorHandlerError {
         String input = "func int main() {return 4 + 2 * 3;}";
         Parser parser = Utils.createParser(input);
 
@@ -192,7 +192,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseArithmeticExpressionDivPriority() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+            ParserError, ErrorHandlerError {
         String input = "func int main() {return 4.5 + 2 / 3;}";
         Parser parser = Utils.createParser(input);
 
@@ -207,7 +207,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseArithmeticExpressionManyFactors() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+            ParserError, ErrorHandlerError {
         String input = "func int main() {return 4 + 2 / 3 - 4 * 2;}";
         Parser parser = Utils.createParser(input);
 
@@ -222,7 +222,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseArithmeticExpressionWithUnary() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+            ParserError, ErrorHandlerError {
         String input = "func int main() {return -5 / 3.14;}";
         Parser parser = Utils.createParser(input);
 
@@ -237,7 +237,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseArithmeticExpressionWithDoubleUnary() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+            ParserError, ErrorHandlerError {
         String input = "func int main() {return 5 - - 3;}";
         Parser parser = Utils.createParser(input);
 
@@ -252,7 +252,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseArithmeticExpressionWithBrackets() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+            ParserError, ErrorHandlerError {
         String input = "func int main() {return (5 + 4) * 3;}";
         Parser parser = Utils.createParser(input);
 
@@ -267,7 +267,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseArithmeticExpressionWithBracketsUnary() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+            ParserError, ErrorHandlerError {
         String input = "func int main() {return -(5 + 4) * 3;}";
         Parser parser = Utils.createParser(input);
 
@@ -282,7 +282,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseArithmeticExpressionWithBracketsThreeFactorsIn() throws IOException, SourceReaderError,
-            LexicalError, ParserError {
+            LexicalError, ParserError, ErrorHandlerError {
         String input = "func int main() {return (5 - 2 + 4) * 3;}";
         Parser parser = Utils.createParser(input);
 
@@ -297,7 +297,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseArithmeticExpressionWithBracketsAdvancedExample() throws IOException, SourceReaderError,
-            LexicalError, ParserError {
+            LexicalError, ParserError, ErrorHandlerError {
         String input = "func int main() {return 4 / - (5 - 2 + 4) + 3;}";
         Parser parser = Utils.createParser(input);
 
@@ -311,7 +311,7 @@ public class TestOperatorExpressionsParser {
     }
 
     @Test
-    public void parseLogicalExpressionAnd() throws IOException, SourceReaderError, LexicalError, ParserError {
+    public void parseLogicalExpressionAnd() throws IOException, SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func int main() {return true and false;}";
         Parser parser = Utils.createParser(input);
 
@@ -325,7 +325,7 @@ public class TestOperatorExpressionsParser {
     }
 
     @Test
-    public void parseLogicalExpressionOr() throws IOException, SourceReaderError, LexicalError, ParserError {
+    public void parseLogicalExpressionOr() throws IOException, SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func int main() {return true or false;}";
         Parser parser = Utils.createParser(input);
 
@@ -340,7 +340,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseLogicalExpressionPriorityAndFirst() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+            ParserError, ErrorHandlerError {
         String input = "func int main() {return true and false or 2;}";
         Parser parser = Utils.createParser(input);
 
@@ -355,7 +355,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseLogicalExpressionPriorityOrFirst() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+            ParserError, ErrorHandlerError {
         String input = "func int main() {return true or false and 2;}";
         Parser parser = Utils.createParser(input);
 
@@ -370,7 +370,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseLogicalExpressionBracket() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+            ParserError, ErrorHandlerError {
         String input = "func int main() {return (true or false) and 2;}";
         Parser parser = Utils.createParser(input);
 
@@ -385,7 +385,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseLogicalExpressionBracketUnary() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+            ParserError, ErrorHandlerError {
         String input = "func int main() {return -(true or false) and 2;}";
         Parser parser = Utils.createParser(input);
 
@@ -400,7 +400,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseRelationalExpressionLess() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+            ParserError, ErrorHandlerError {
         String input = "func int main() {return 1 < 2;}";
         Parser parser = Utils.createParser(input);
 
@@ -415,7 +415,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseRelationalExpressionGreater() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+            ParserError, ErrorHandlerError {
         String input = "func int main() {return 1 > 2;}";
         Parser parser = Utils.createParser(input);
 
@@ -430,7 +430,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseRelationalExpressionLessEqual() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+            ParserError, ErrorHandlerError {
         String input = "func int main() {return 1 <= 2;}";
         Parser parser = Utils.createParser(input);
 
@@ -445,7 +445,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseRelationalExpressionGreaterEqual() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+            ParserError, ErrorHandlerError {
         String input = "func int main() {return 1 >= 2;}";
         Parser parser = Utils.createParser(input);
 
@@ -460,7 +460,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseRelationalExpressionEqual() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+            ParserError, ErrorHandlerError {
         String input = "func int main() {return 1 == 2;}";
         Parser parser = Utils.createParser(input);
 
@@ -475,7 +475,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseRelationalExpressionNotEqual() throws IOException, SourceReaderError, LexicalError,
-            ParserError {
+            ParserError, ErrorHandlerError {
         String input = "func int main() {return 1 != 2;}";
         Parser parser = Utils.createParser(input);
 
@@ -490,7 +490,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseRelationalExpressionMultipleSameHighPriority() throws IOException, SourceReaderError,
-            LexicalError, ParserError {
+            LexicalError, ParserError, ErrorHandlerError {
         String input = "func int main() {return 1 < 2 > 3;}";
         Parser parser = Utils.createParser(input);
 
@@ -505,7 +505,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseRelationalExpressionMultipleSameLowPriority() throws IOException, SourceReaderError,
-            LexicalError, ParserError {
+            LexicalError, ParserError, ErrorHandlerError {
         String input = "func int main() {return 1 != 2 == true;}";
         Parser parser = Utils.createParser(input);
 
@@ -520,7 +520,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseRelationalExpressionMultipleDifferentPriority() throws IOException, SourceReaderError,
-            LexicalError, ParserError {
+            LexicalError, ParserError, ErrorHandlerError {
         String input = "func int main() {return 1 != 2 < true;}";
         Parser parser = Utils.createParser(input);
 
@@ -535,7 +535,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseRelationalExpressionBracketSameLowPriority() throws IOException, SourceReaderError,
-            LexicalError, ParserError {
+            LexicalError, ParserError, ErrorHandlerError {
         String input = "func int main() {return 1 != (2 == true);}";
         Parser parser = Utils.createParser(input);
 
@@ -550,7 +550,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseRelationalExpressionBracketSameHighPriority() throws IOException, SourceReaderError,
-            LexicalError, ParserError {
+            LexicalError, ParserError, ErrorHandlerError {
         String input = "func int main() {return 1 <= (2 > true);}";
         Parser parser = Utils.createParser(input);
 
@@ -565,7 +565,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseRelationalExpressionBracketDifferentPriority() throws IOException, SourceReaderError,
-            LexicalError, ParserError {
+            LexicalError, ParserError, ErrorHandlerError {
         String input = "func int main() {return 1 >= (2 == true);}";
         Parser parser = Utils.createParser(input);
 
@@ -580,7 +580,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseArithmeticExpressionManyBrackets() throws IOException, SourceReaderError,
-            LexicalError, ParserError {
+            LexicalError, ParserError, ErrorHandlerError {
         String input = "func int main() {return (1 + 2) * (3 - 4);}";
         Parser parser = Utils.createParser(input);
 
@@ -595,7 +595,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseArithmeticExpressionNestedBrackets() throws IOException, SourceReaderError,
-            LexicalError, ParserError {
+            LexicalError, ParserError, ErrorHandlerError {
         String input = "func int main() {return ((1 + 2) * 3);}";
         Parser parser = Utils.createParser(input);
 
@@ -610,7 +610,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseArithmeticExpressionNestedBracketsInnerBracketSecond() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func int main() {return (3 * (1 + 2));}";
         Parser parser = Utils.createParser(input);
 
@@ -625,7 +625,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseExpressionInvalidMissingOperand() throws IOException, SourceReaderError,
-            LexicalError, ParserError {
+            LexicalError, ParserError, ErrorHandlerError {
         String input = "5 + ;";
         Parser parser = Utils.createParser(input);
 
@@ -638,7 +638,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseExpressionInvalidMissingOperandTwoOperators() throws IOException, SourceReaderError,
-            LexicalError, ParserError {
+            LexicalError, ParserError, ErrorHandlerError {
         String input = "5 + *;";
         Parser parser = Utils.createParser(input);
 
@@ -651,7 +651,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseExpressionInvalidUnexpectedToken() throws IOException, SourceReaderError,
-            LexicalError, ParserError {
+            LexicalError, ParserError, ErrorHandlerError {
         String input = "5 + 3 4;";
         Parser parser = Utils.createParser(input);
 
@@ -664,7 +664,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseExpressionInvalidMissingSemicolon() throws IOException, SourceReaderError,
-            LexicalError, ParserError {
+            LexicalError, ParserError, ErrorHandlerError {
         String input = "5 + 3";
         Parser parser = Utils.createParser(input);
 
@@ -677,7 +677,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseExpressionInvalidNoExpressionInBrackets() throws IOException, SourceReaderError,
-            LexicalError, ParserError {
+            LexicalError, ParserError, ErrorHandlerError {
         String input = "5 + ();";
         Parser parser = Utils.createParser(input);
 
@@ -690,7 +690,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseExpressionInvalidNoExpressionInBracketsButSingleOperand() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "5 + (3);";
         Parser parser = Utils.createParser(input);
 
@@ -703,7 +703,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseExpressionInvalidUnexpectedTokenSingleOperator() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "5 + (+);";
         Parser parser = Utils.createParser(input);
 
@@ -716,7 +716,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseExpressionInvalidNotClosedBracket() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "(4 - 2;";
         Parser parser = Utils.createParser(input);
 
@@ -729,7 +729,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseExpressionInvalidNotClosedBracketNestedBrackets() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "(4 - (2 + 3);";
         Parser parser = Utils.createParser(input);
 
@@ -742,7 +742,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseExpressionInvalidNotOpenedBracket() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "4 - 2);";
         Parser parser = Utils.createParser(input);
 
@@ -755,7 +755,7 @@ public class TestOperatorExpressionsParser {
 
     @Test
     public void parseExpressionInvalidNotOpenedBracketNestedBrackets() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "(4 * 4) - 2);";
         Parser parser = Utils.createParser(input);
 

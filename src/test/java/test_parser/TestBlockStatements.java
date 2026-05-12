@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 
 public class TestBlockStatements {
     @Test
-    public void parseBlockMultipleStatements() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseBlockMultipleStatements() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() {int x=1; float y=2.0;}";
         Parser parser = Utils.createParser(input);
 
@@ -29,7 +29,7 @@ public class TestBlockStatements {
     }
 
     @Test
-    public void parseBlockEmpty() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseBlockEmpty() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() {}";
         Parser parser = Utils.createParser(input);
 
@@ -42,7 +42,7 @@ public class TestBlockStatements {
     }
 
     @Test
-    public void parseBlockIfInside() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseBlockIfInside() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() {if(2 > 1) {}}";
         Parser parser = Utils.createParser(input);
 
@@ -56,7 +56,7 @@ public class TestBlockStatements {
     }
 
     @Test
-    public void parseBlockWhileInside() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseBlockWhileInside() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() {while(2 > 1) {}}";
         Parser parser = Utils.createParser(input);
 
@@ -70,7 +70,7 @@ public class TestBlockStatements {
     }
 
     @Test
-    public void parseBlockForEachInside() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseBlockForEachInside() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() {List<int> nums=[1, 2]; forEach(int i in nums) {}}";
         Parser parser = Utils.createParser(input);
 
@@ -85,7 +85,7 @@ public class TestBlockStatements {
     }
 
     @Test
-    public void parseBlockReturnInside() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseBlockReturnInside() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func int main() {return 0;}";
         Parser parser = Utils.createParser(input);
 
@@ -99,7 +99,7 @@ public class TestBlockStatements {
     }
 
     @Test
-    public void parseBlockInvalidSingleLiteral() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseBlockInvalidSingleLiteral() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() {2;}";
         Parser parser = Utils.createParser(input);
 
@@ -111,7 +111,7 @@ public class TestBlockStatements {
     }
 
     @Test
-    public void parseBlockInvalidSingleSemicolon() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseBlockInvalidSingleSemicolon() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() {;}";
         Parser parser = Utils.createParser(input);
 
@@ -123,7 +123,7 @@ public class TestBlockStatements {
     }
 
     @Test
-    public void parseBlockInvalidNotClosedBlock() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseBlockInvalidNotClosedBlock() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() {";
         Parser parser = Utils.createParser(input);
 
@@ -135,7 +135,7 @@ public class TestBlockStatements {
     }
 
     @Test
-    public void parseBlockInvalidNotOpenedBlock() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseBlockInvalidNotOpenedBlock() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() }";
         Parser parser = Utils.createParser(input);
 
@@ -147,7 +147,7 @@ public class TestBlockStatements {
     }
 
     @Test
-    public void parseIfInvalidNoCondition() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseIfInvalidNoCondition() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() {if () {}}";
         Parser parser = Utils.createParser(input);
 
@@ -159,7 +159,7 @@ public class TestBlockStatements {
     }
 
     @Test
-    public void parseIfInvalidDeclarationInCondition() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseIfInvalidDeclarationInCondition() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() {if (int x = 0;) {}}";
         Parser parser = Utils.createParser(input);
 
@@ -171,7 +171,7 @@ public class TestBlockStatements {
     }
 
     @Test
-    public void parseIfInvalidStatementNoCondition() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseIfInvalidStatementNoCondition() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() {if (getName();) {}}";
         Parser parser = Utils.createParser(input);
 

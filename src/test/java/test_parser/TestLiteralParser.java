@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class TestLiteralParser {
     @Test
-    public void parseBoolLiteralTrue() throws IOException, SourceReaderError, LexicalError, ParserError {
+    public void parseBoolLiteralTrue() throws IOException, SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func bool main() {return true;}";
         Parser parser = Utils.createParser(input);
 
@@ -30,7 +30,7 @@ public class TestLiteralParser {
     }
 
     @Test
-    public void parseBoolLiteralFalse() throws IOException, SourceReaderError, LexicalError, ParserError {
+    public void parseBoolLiteralFalse() throws IOException, SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func bool main() {return false;}";
         Parser parser = Utils.createParser(input);
 
@@ -44,7 +44,7 @@ public class TestLiteralParser {
     }
 
     @Test
-    public void parseIntLiteral() throws IOException, SourceReaderError, LexicalError, ParserError {
+    public void parseIntLiteral() throws IOException, SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func int main() {return 523;}";
         Parser parser = Utils.createParser(input);
 
@@ -58,7 +58,7 @@ public class TestLiteralParser {
     }
 
     @Test
-    public void parseFloatLiteral() throws IOException, SourceReaderError, LexicalError, ParserError {
+    public void parseFloatLiteral() throws IOException, SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func float main() {return 123.13;}";
         Parser parser = Utils.createParser(input);
 
@@ -72,7 +72,7 @@ public class TestLiteralParser {
     }
 
     @Test
-    public void parseCharLiteral() throws IOException, SourceReaderError, LexicalError, ParserError {
+    public void parseCharLiteral() throws IOException, SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func char main() {return 'a';}";
         Parser parser = Utils.createParser(input);
 
@@ -86,7 +86,7 @@ public class TestLiteralParser {
     }
 
     @Test
-    public void parseFuncidLiteral() throws IOException, SourceReaderError, LexicalError, ParserError {
+    public void parseFuncidLiteral() throws IOException, SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func funcid main() {funcid name = \"test\"; return name;}";
         Parser parser = Utils.createParser(input);
 
@@ -101,7 +101,7 @@ public class TestLiteralParser {
     }
 
     @Test
-    public void parseStringLiteral() throws IOException, SourceReaderError, LexicalError, ParserError {
+    public void parseStringLiteral() throws IOException, SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func String main() {return \"Test\";}";
         Parser parser = Utils.createParser(input);
 
@@ -115,7 +115,7 @@ public class TestLiteralParser {
     }
 
     @Test
-    public void parseComplexDictLiteral() throws IOException, SourceReaderError, LexicalError, ParserError {
+    public void parseComplexDictLiteral() throws IOException, SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func Dict<String, int> main() {Dict<String, int> grades = " +
             "{\"Bob\": 4, \"Sue\": 3}; return grades;}";
         Parser parser = Utils.createParser(input);
@@ -131,7 +131,7 @@ public class TestLiteralParser {
     }
 
     @Test
-    public void parseComplexListLiteral() throws IOException, SourceReaderError, LexicalError, ParserError {
+    public void parseComplexListLiteral() throws IOException, SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func List<int> main() {List<int> grades = [1, 2]; return grades;}";
         Parser parser = Utils.createParser(input);
 
@@ -146,7 +146,7 @@ public class TestLiteralParser {
     }
 
     @Test
-    public void parseComplexTupleLiteral() throws IOException, SourceReaderError, LexicalError, ParserError {
+    public void parseComplexTupleLiteral() throws IOException, SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func Tuple<int, bool> main() {Tuple<int, bool> info = <1, true>; return info;}";
         Parser parser = Utils.createParser(input);
 
@@ -162,7 +162,7 @@ public class TestLiteralParser {
 
     @Test
     public void parseListInvalidMissingLessSign() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func void main() {List int> nums = [1, 2];}";
         Parser parser = Utils.createParser(input);
 
@@ -174,7 +174,7 @@ public class TestLiteralParser {
 
     @Test
     public void parseListInvalidEmptyTypeArgs() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func void main() {List<> nums = [1, 2];}";
         Parser parser = Utils.createParser(input);
 
@@ -186,7 +186,7 @@ public class TestLiteralParser {
 
     @Test
     public void parseListInvalidMissingGreaterSign() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func void main() {List<int nums = [1, 2];}";
         Parser parser = Utils.createParser(input);
 
@@ -198,7 +198,7 @@ public class TestLiteralParser {
 
     @Test
     public void parseListInvalidLiteralMissingBracket() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func void main() {List<int> nums = 1, 2];}";
         Parser parser = Utils.createParser(input);
 
@@ -210,7 +210,7 @@ public class TestLiteralParser {
 
     @Test
     public void parseListInvalidLiteralUnterminated() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func void main() {List<int> nums = [1, 2;}";
         Parser parser = Utils.createParser(input);
 
@@ -222,7 +222,7 @@ public class TestLiteralParser {
 
     @Test
     public void parseTupleInvalidMissingLessSign() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func void main() {Tuple int, String> t = <1, \"a\">;}";
         Parser parser = Utils.createParser(input);
 
@@ -234,7 +234,7 @@ public class TestLiteralParser {
 
     @Test
     public void parseTupleInvalidMissingGreaterSign() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func void main() {Tuple<int, int t = <1, 2>;}";
         Parser parser = Utils.createParser(input);
 
@@ -246,7 +246,7 @@ public class TestLiteralParser {
 
     @Test
     public void parseTupleInvalidNotOpened() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func void main() {Tuple<int, int> t = 1, 2>;}";
         Parser parser = Utils.createParser(input);
 
@@ -258,7 +258,7 @@ public class TestLiteralParser {
 
     @Test
     public void parseTupleInvalidNotClosed() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func void main() {Tuple<int, int> t = <1, 2;}";
         Parser parser = Utils.createParser(input);
 
@@ -270,7 +270,7 @@ public class TestLiteralParser {
 
     @Test
     public void parseTupleInvalidTrailingCommaInTypes() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func void main() {Tuple<int, int,> t = <1, 2>;}";
         Parser parser = Utils.createParser(input);
 
@@ -282,7 +282,7 @@ public class TestLiteralParser {
 
     @Test
     public void parseTupleInvalidLiteralMissingComma() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func void main() {Tuple<int, int> t = <1 2>;}";
         Parser parser = Utils.createParser(input);
 
@@ -294,7 +294,7 @@ public class TestLiteralParser {
 
     @Test
     public void parseTupleInvalidLiteralEmpty() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func void main() {Tuple<int> t = <>;}";
         Parser parser = Utils.createParser(input);
 
@@ -306,7 +306,7 @@ public class TestLiteralParser {
 
     @Test
     public void parseDictInvalidMissingLessSign() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func void main() {Dict int, int> d = {1: 1};}";
         Parser parser = Utils.createParser(input);
 
@@ -318,7 +318,7 @@ public class TestLiteralParser {
 
     @Test
     public void parseDictInvalidIncompleteTypes() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func void main() {Dict<int> d = {1: 1};}";
         Parser parser = Utils.createParser(input);
 
@@ -330,7 +330,7 @@ public class TestLiteralParser {
 
     @Test
     public void parseDictLiteralMissingComma() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func void main() {Dict<int, int> d = {1: 1 2: 2};}";
         Parser parser = Utils.createParser(input);
 
@@ -342,7 +342,7 @@ public class TestLiteralParser {
 
     @Test
     public void parseDictLiteralTrailingComma() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func void main() {Dict<int, int> d = {1: 1,};}";
         Parser parser = Utils.createParser(input);
 
@@ -354,7 +354,7 @@ public class TestLiteralParser {
 
     @Test
     public void parseDictLiteralInvalidKeyPair() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func void main() {Dict<int, int> d = {1: 2: 3};}";
         Parser parser = Utils.createParser(input);
 
@@ -366,7 +366,7 @@ public class TestLiteralParser {
 
     @Test
     public void parseDictLiteralUnterminated() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func void main() {Dict<int, int> d = {1: 2 ;}";
         Parser parser = Utils.createParser(input);
 
@@ -378,7 +378,7 @@ public class TestLiteralParser {
 
     @Test
     public void parseDictLiteralMissingValue() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func void main() {Dict<int, int> d = {1: };}";
         Parser parser = Utils.createParser(input);
 
@@ -390,7 +390,7 @@ public class TestLiteralParser {
 
     @Test
     public void parseDictMissingOpeningBracket() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func void main() {Dict<int, int> d = 1: 1};}";
         Parser parser = Utils.createParser(input);
 
@@ -402,7 +402,7 @@ public class TestLiteralParser {
 
     @Test
     public void parseDictMissingClosingBracket() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func void main() {Dict<int, int> d = {1: 1;";
         Parser parser = Utils.createParser(input);
 

@@ -4,10 +4,7 @@ import lexer.exceptions.LexicalError;
 import org.junit.jupiter.api.Test;
 import parser.ErrorHandler;
 import parser.Parser;
-import parser.exceptions.InvalidLeftPartOfAssignmentError;
-import parser.exceptions.MissingOperandError;
-import parser.exceptions.ParserError;
-import parser.exceptions.UnexpectedTokenError;
+import parser.exceptions.*;
 import parser.nodes.ProgramNode;
 import source_reader.exceptions.SourceReaderError;
 
@@ -17,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class TestAssigmentParser {
     @Test
-    public void parseAssignmentPrimitive() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseAssignmentPrimitive() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() {x=1;}";
         Parser parser = Utils.createParser(input);
 
@@ -31,7 +28,7 @@ public class TestAssigmentParser {
     }
 
     @Test
-    public void parseAssignmentComplex() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseAssignmentComplex() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() {x=[1, 2];}";
         Parser parser = Utils.createParser(input);
 
@@ -45,7 +42,7 @@ public class TestAssigmentParser {
     }
 
     @Test
-    public void parseAssignmentFromVariable() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseAssignmentFromVariable() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() {x=y;}";
         Parser parser = Utils.createParser(input);
 
@@ -59,7 +56,7 @@ public class TestAssigmentParser {
     }
 
     @Test
-    public void parseAssignmentToList() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseAssignmentToList() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() {x[0]=2;}";
         Parser parser = Utils.createParser(input);
 
@@ -73,7 +70,7 @@ public class TestAssigmentParser {
     }
 
     @Test
-    public void parseAssignmentToDict() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseAssignmentToDict() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() {x[\"Bob\"]=2;}";
         Parser parser = Utils.createParser(input);
 
@@ -87,7 +84,7 @@ public class TestAssigmentParser {
     }
 
     @Test
-    public void parseAssignmentFromFunc() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseAssignmentFromFunc() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() {x=getName();}";
         Parser parser = Utils.createParser(input);
 
@@ -101,7 +98,7 @@ public class TestAssigmentParser {
     }
 
     @Test
-    public void parseAssignmentFromCollectionIndexCall() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseAssignmentFromCollectionIndexCall() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() {x=names[0];}";
         Parser parser = Utils.createParser(input);
 
@@ -115,7 +112,7 @@ public class TestAssigmentParser {
     }
 
     @Test
-    public void parseAssignmentFromCollectionMethodCall() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseAssignmentFromCollectionMethodCall() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() {x=names.size();}";
         Parser parser = Utils.createParser(input);
 
@@ -129,7 +126,7 @@ public class TestAssigmentParser {
     }
 
     @Test
-    public void parseAssignmentTypeConversion() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseAssignmentTypeConversion() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() {x=toInt('3');}";
         Parser parser = Utils.createParser(input);
 
@@ -143,7 +140,7 @@ public class TestAssigmentParser {
     }
 
     @Test
-    public void parseAssignmentLinq() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseAssignmentLinq() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() {x=from name, grade in grades where grade > 2 orderBy grade desc take 1 select name, grade;}";
         Parser parser = Utils.createParser(input);
 
@@ -159,7 +156,7 @@ public class TestAssigmentParser {
     }
 
     @Test
-    public void parseAssignmentAdditive() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseAssignmentAdditive() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() {x=4+3;}";
         Parser parser = Utils.createParser(input);
 
@@ -173,7 +170,7 @@ public class TestAssigmentParser {
     }
 
     @Test
-    public void parseAssignmentMultiplicative() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseAssignmentMultiplicative() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() {x=4*3;}";
         Parser parser = Utils.createParser(input);
 
@@ -187,7 +184,7 @@ public class TestAssigmentParser {
     }
 
     @Test
-    public void parseAssignmentLogical() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseAssignmentLogical() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() {x=true and false;}";
         Parser parser = Utils.createParser(input);
 
@@ -201,7 +198,7 @@ public class TestAssigmentParser {
     }
 
     @Test
-    public void parseAssignmentRelational() throws LexicalError, SourceReaderError, IOException, ParserError {
+    public void parseAssignmentRelational() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() {x=1>2;}";
         Parser parser = Utils.createParser(input);
 
@@ -216,7 +213,7 @@ public class TestAssigmentParser {
 
     @Test
     public void parseAssigmentInvalidLValueLiteral() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func void main() {5=3;}";
         Parser parser = Utils.createParser(input);
 
@@ -229,7 +226,7 @@ public class TestAssigmentParser {
 
     @Test
     public void parseAssigmentInvalidLValueFuncCall() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func void main() {getName()=3;}";
         Parser parser = Utils.createParser(input);
 
@@ -242,7 +239,7 @@ public class TestAssigmentParser {
 
     @Test
     public void parseAssigmentInvalidMissingRightSide() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func void main() {x=;}";
         Parser parser = Utils.createParser(input);
 
@@ -255,7 +252,7 @@ public class TestAssigmentParser {
 
     @Test
     public void parseAssigmentInvalidMissingLeftSide() throws IOException,
-            SourceReaderError, LexicalError, ParserError {
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func void main() {=2;}";
         Parser parser = Utils.createParser(input);
 

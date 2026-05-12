@@ -15,7 +15,7 @@ public class Main {
     public static void main(String[] args) {
         Main app = new Main();
 
-        String program = "func List<int> main() {List<int> grades = [1, 2]; return grades;}";
+        String program = "func char main() {return 'e';}";
 
         try {
             app.run(program);

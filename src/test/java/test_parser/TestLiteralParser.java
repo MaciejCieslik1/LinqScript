@@ -77,8 +77,7 @@ public class TestLiteralParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(char), Identifier(main), Parameters(), " +
-                "Block(Return(Type(char), Value('a'))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(char)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(char(a)))))])]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());

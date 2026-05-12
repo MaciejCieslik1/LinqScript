@@ -15,10 +15,7 @@ import parser.nodes.expression_nodes.operators.AdditiveOperator;
 import parser.nodes.expression_nodes.operators.LogicalOperator;
 import parser.nodes.expression_nodes.operators.MultiplicativeOperator;
 import parser.nodes.expression_nodes.operators.RelationalOperator;
-import parser.nodes.literal_nodes.BoolLitNode;
-import parser.nodes.literal_nodes.FloatLitNode;
-import parser.nodes.literal_nodes.IntLitNode;
-import parser.nodes.literal_nodes.StringLitNode;
+import parser.nodes.literal_nodes.*;
 import parser.nodes.literal_nodes.complex.DictNode;
 import parser.nodes.literal_nodes.complex.ListNode;
 import parser.nodes.literal_nodes.complex.TupleNode;
@@ -285,6 +282,7 @@ public class Parser {
             else {
                 skipToNextStatement();
             }
+            System.out.println(statementNodeOpt);
         }
 
         if (lastToken.type() != TokenType.T_R_C_BRACKET) {
@@ -314,6 +312,7 @@ public class Parser {
 
     private Optional<StatementNode> tryParseStatement() throws LexicalError, SourceReaderError, IOException {
         TokenType type = lastToken.type();
+        System.out.println("X: " + lastToken);
 
         switch(type) {
             case T_IF: return tryParseIfStatement();
@@ -617,6 +616,11 @@ public class Parser {
                 consumeToken();
                 return new FloatLitNode(position, floatValue);
 
+            case T_CHAR_LIT:
+                char charValue = (char) lastToken.value();
+                consumeToken();
+                return new CharLitNode(position, charValue);
+
             case T_STRING_LIT:
                 String stringValue = (String) lastToken.value();
                 consumeToken();
@@ -875,7 +879,9 @@ public class Parser {
 
     private Optional<StatementNode> tryParseDeclaration() throws LexicalError, SourceReaderError, IOException {
         Position position = lastToken.position();
+        System.out.println("X: " + lastToken);
         TypeNode typeNode = parseTypeNode();
+        System.out.println("typeNode: " + typeNode);
         if (typeNode == null) {return Optional.empty();}
 
         IdentifierNode identifierNode = parseIdentifierNode();

@@ -73,29 +73,34 @@ public class Parser {
                 "Missing 'func' keyword in function definition. Found: '" + lastToken.value() + "'"));
             return Optional.empty();
         }
+        System.out.println("1: " + lastToken);
         Position position = lastToken.position();
         consumeToken();
+        System.out.println("2: " + lastToken);
 
         TypeNode typeNode = parseTypeNode();
         if (typeNode == null) {
             return Optional.empty();
         }
+        System.out.println("3: " + lastToken);
 
         IdentifierNode identifierNode = parseIdentifierNode();
         if (identifierNode == null) {
             return Optional.empty();
         }
+        System.out.println("4: " + lastToken);
 
         List<ParameterNode> parameterNodes = parseParameterNodes();
         if (parameterNodes == null) {
             return Optional.empty();
         }
 
+        System.out.println("5: " + lastToken);
+
         BlockNode blockNode = parseBlockNode();
         if (blockNode == null) {
             return Optional.empty();
         }
-
         return Optional.of(new FunctionDefinitionNode(position, typeNode, identifierNode, parameterNodes,
             blockNode));
     }
@@ -163,21 +168,18 @@ public class Parser {
     }
 
     private ListTypeNode parseListTypeNode() throws LexicalError, SourceReaderError, IOException {
-        consumeToken();
         if (!Utils.isCorrectCollectionBeginning(lastToken, errorHandler, filename)) {return null;}
-
         consumeToken();
+
         TypeNode typeNode = parseTypeNode();
         if (typeNode == null) {return null;}
 
-        consumeToken();
         if (!Utils.isCorrectCollectionEnding(lastToken, errorHandler, filename)) {return null;}
 
         return new ListTypeNode(lastToken.position(), typeNode);
     }
 
     private TupleTypeNode parseTupleTypeNode() throws LexicalError, SourceReaderError, IOException {
-        consumeToken();
         if (!Utils.isCorrectCollectionBeginning(lastToken, errorHandler, filename)) {return null;}
 
         TypeNode typeNode;
@@ -198,7 +200,6 @@ public class Parser {
     }
 
     private DictTypeNode parseDictTypeNode() throws LexicalError, SourceReaderError, IOException {
-        consumeToken();
         if (Utils.isCorrectCollectionBeginning(lastToken, errorHandler, filename)) {return null;}
 
         TypeNode parsedKeyTypeNode;
@@ -278,7 +279,6 @@ public class Parser {
 
         while (lastToken.type() != TokenType.T_R_C_BRACKET && lastToken.type() != TokenType.T_EOF) {
             statementNodeOpt = tryParseStatement();
-
             if (statementNodeOpt.isPresent()) {
                 statementNodes.add(statementNodeOpt.get());
             }
@@ -643,6 +643,7 @@ public class Parser {
 
         List<ExpressionNode> argumentNodes = parseCollectionLiteral(TokenType.T_R_S_BRACKET, ']');
         if (argumentNodes == null) {return null;}
+        consumeToken();
 
         return new ListNode(position, argumentNodes);
     }
@@ -656,8 +657,12 @@ public class Parser {
             argumentNodes.add(argumentNode);
 
             if (!Utils.isCorrectCollectionCommaOrBracket(lastToken, errorHandler, filename, collectionEnding)) {
-                return null;}
-            consumeToken();
+                return null;
+            }
+            if (lastToken.type() == TokenType.T_COMMA) {
+                consumeToken();
+            }
+
         }
         return argumentNodes;
     }
@@ -668,6 +673,7 @@ public class Parser {
 
         List<ExpressionNode> argumentNodes = parseCollectionLiteral(TokenType.T_GREATER, '>');
         if (argumentNodes == null) {return null;}
+        consumeToken();
 
         return new TupleNode(position, argumentNodes);
     }
@@ -858,7 +864,7 @@ public class Parser {
         if (!Utils.isCorrectAssignment(lastToken, errorHandler, filename)) {return Optional.empty();}
         consumeToken();
 
-        ExpressionNode rightNode = parseCondition();
+        ExpressionNode rightNode = parseConditionBody();
         if (rightNode == null) return Optional.empty();
 
         if (!Utils.isCorrectSemicolon(lastToken, errorHandler, filename)) return Optional.empty();
@@ -878,10 +884,10 @@ public class Parser {
         if (!Utils.isCorrectAssignment(lastToken, errorHandler, filename)) {return Optional.empty();}
         consumeToken();
 
-        ExpressionNode rightNode = parseCondition();
+        ExpressionNode rightNode = parseConditionBody();
         if (rightNode == null) return Optional.empty();
 
-        if (!Utils.isCorrectSemicolon(lastToken, errorHandler, filename)) return Optional.empty();
+        if (!Utils.isCorrectSemicolon(lastToken, errorHandler, filename)) {return Optional.empty();}
         consumeToken();
 
         return Optional.of(new VariableDeclarationNode(position, typeNode, identifierNode, rightNode));

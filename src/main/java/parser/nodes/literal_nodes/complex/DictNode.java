@@ -27,6 +27,11 @@ public class DictNode extends ExpressionNode {
 
     @Override
     public String toString() {
-        return "";
+        StringBuilder listRepresentation = new StringBuilder();
+        for (int i = 0; i < keys.size(); i++) {
+            listRepresentation.append(keys.get(i).toString()).append(": ").append(values.get(i).toString())
+                .append(", ");
+        }
+        return "Dict{" + listRepresentation.substring(0, listRepresentation.length() - 2) + "}";
     }
 }

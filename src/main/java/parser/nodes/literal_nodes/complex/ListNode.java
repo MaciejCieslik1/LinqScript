@@ -25,6 +25,10 @@ public class ListNode extends ExpressionNode {
 
     @Override
     public String toString() {
-        return "";
+        StringBuilder listRepresentation = new StringBuilder();
+        for (ExpressionNode expression : elements) {
+            listRepresentation.append(expression.toString()).append(", ");
+        }
+        return "List[" + listRepresentation.substring(0, listRepresentation.length() - 2) + "]";
     }
 }

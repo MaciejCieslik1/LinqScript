@@ -70,4 +70,23 @@ public class Utils {
         }
         return true;
     }
+
+    public static boolean isTokenAggregateFunction(TokenType type) {
+        return type == TokenType.T_COUNT || type == TokenType.T_SUM || type == TokenType.T_MAX ||
+            type == TokenType.T_MIN;
+    }
+
+    public static boolean isTokenRelational(TokenType type) {
+        return type ==  TokenType.T_LESS || type == TokenType.T_GREATER || type == TokenType.T_EQUAL ||
+                type == TokenType.T_NOT_EQUAL || type == TokenType.T_LESS_EQUAL ||
+                type == TokenType.T_GREATER_EQUAL;
+    }
+
+    public static boolean isTokenAdditive(TokenType type) {
+        return type == TokenType.T_PLUS || type == TokenType.T_MINUS;
+    }
+
+    public static boolean isTokenMultiplicative(TokenType type) {
+        return type == TokenType.T_MULTIPLICATION || type == TokenType.T_DIVISION;
+    }
 }

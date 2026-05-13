@@ -194,7 +194,9 @@ public class Parser {
             if (typeNode == null) {return null;}
             parsedTupleTypeNodes.add(typeNode);
 
-            if (!Utils.isCorrectCollectionCommaOrBracket(lastToken, errorHandler, filename, '>')) {return null;}
+            if (!Utils.isCorrectCollectionCommaOrBracket(lastToken, errorHandler, filename, '>')) {
+                return null;
+            }
             if (lastToken.type() == TokenType.T_COMMA) {
                 wasComma = true;
                 lastCommaPosition = lastToken.position();
@@ -406,7 +408,6 @@ public class Parser {
         ExpressionNode conditionNode = parseConditionBody();
         if (conditionNode == null) {return null;}
 
-
         if (!Utils.isCorrectToken(TokenType.T_R_BRACKET, ")", lastToken, errorHandler, filename)) {
             return null;
         }
@@ -461,25 +462,7 @@ public class Parser {
             consumeToken();
         }
 
-        Integer takeValue = null;
-        Position takePosition = lastToken.position();
-        if (lastToken.type() == TokenType.T_TAKE) {
-            consumeToken();
-
-            if (lastToken.type() == TokenType.T_INT_LIT) {
-                takeValue = (Integer) lastToken.value();
-                consumeToken();
-            }
-            else {
-                errorHandler.addError(new InvalidTokenError(filename, lastToken.position(),
-                "Expected integer literal after 'take' keyword in Linq query. Found: '" +
-                    lastToken.value() + "'"));
-            }
-        }
-        IntLitNode takeNode = null;
-        if (takeValue != null) {
-            takeNode = new IntLitNode(takePosition, takeValue);
-        }
+        IntLitNode takeNode = checkTakeOption();
 
         if (!Utils.isCorrectToken(TokenType.T_SELECT, "select", lastToken, errorHandler, filename)) {
             return null;
@@ -492,12 +475,31 @@ public class Parser {
             orderByClauseNode, ascending, takeNode, selectResult);
     }
 
+    private IntLitNode checkTakeOption() throws LexicalError, SourceReaderError, IOException {
+        Integer takeValue = null;
+        Position takePosition = lastToken.position();
+        if (lastToken.type() == TokenType.T_TAKE) {
+            consumeToken();
+
+            if (lastToken.type() == TokenType.T_INT_LIT) {
+                takeValue = (Integer) lastToken.value();
+                consumeToken();
+            }
+            else {
+                errorHandler.addError(new InvalidTokenError(filename, lastToken.position(),
+                    "Expected integer literal after 'take' keyword in Linq query. Found: '" +
+                            lastToken.value() + "'"));
+            }
+        }
+
+        return takeValue != null ? new IntLitNode(takePosition, takeValue) : null;
+    }
+
     private ExpressionNode parseSelectBody() throws LexicalError, SourceReaderError, IOException {
         Position position = lastToken.position();
         TokenType type = lastToken.type();
 
-        if (type == TokenType.T_COUNT || type == TokenType.T_SUM ||
-                type == TokenType.T_MAX || type == TokenType.T_MIN) {
+        if (Utils.isTokenAggregateFunction(type)) {
 
             consumeToken();
 
@@ -557,10 +559,7 @@ public class Parser {
     private ExpressionNode parseRelational() throws LexicalError, SourceReaderError, IOException {
         ExpressionNode leftNode = parseAdditive();
 
-        while ((lastToken.type() ==  TokenType.T_LESS || lastToken.type() == TokenType.T_GREATER ||
-                lastToken.type() == TokenType.T_EQUAL || lastToken.type() == TokenType.T_NOT_EQUAL ||
-                lastToken.type() == TokenType.T_LESS_EQUAL || lastToken.type() == TokenType.T_GREATER_EQUAL) &&
-                !isParsingTuple) {
+        while (Utils.isTokenRelational(lastToken.type()) && !isParsingTuple) {
             Position position = lastToken.position();
             RelationalOperator operator = Utils.mapToRelationalOperator(lastToken.type());
             if (operator == null) {
@@ -579,7 +578,7 @@ public class Parser {
     private ExpressionNode parseAdditive() throws LexicalError, SourceReaderError, IOException {
         ExpressionNode leftNode = parseMultiplicative();
 
-        while (lastToken.type() == TokenType.T_PLUS || lastToken.type() == TokenType.T_MINUS) {
+        while (Utils.isTokenAdditive(lastToken.type())) {
             Position position = lastToken.position();
             AdditiveOperator operator = (lastToken.type() == TokenType.T_PLUS) ?
                     AdditiveOperator.PLUS : AdditiveOperator.MINUS;
@@ -594,7 +593,7 @@ public class Parser {
     private ExpressionNode parseMultiplicative() throws LexicalError, SourceReaderError, IOException {
         ExpressionNode leftNode = parseUnary();
 
-        while (lastToken.type() == TokenType.T_MULTIPLICATION || lastToken.type() == TokenType.T_DIVISION) {
+        while (Utils.isTokenMultiplicative(lastToken.type())) {
             Position position = lastToken.position();
             MultiplicativeOperator operator = (lastToken.type() == TokenType.T_MULTIPLICATION) ?
                     MultiplicativeOperator.MULTIPLICATION : MultiplicativeOperator.DIVISION;

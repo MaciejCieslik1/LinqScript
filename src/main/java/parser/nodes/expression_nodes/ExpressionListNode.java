@@ -27,6 +27,9 @@ public class ExpressionListNode extends ExpressionNode {
         for (ExpressionNode expression : expressions) {
             listRepresentation.append(expression.toString()).append(", ");
         }
-        return "ExpressionList([" + listRepresentation.substring(0, expressions.size() - 2) + "])";
+        if (listRepresentation.length() < 2) {
+            listRepresentation.append("[]");
+        }
+        return "ExpressionList([" + listRepresentation.substring(0, listRepresentation.length() - 2) + "])";
     }
 }

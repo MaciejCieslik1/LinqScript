@@ -30,6 +30,9 @@ public class FunctionCallNode extends ExpressionNode {
         for (ExpressionNode expression : arguments) {
             listRepresentation.append(expression.toString()).append(", ");
         }
+        if (listRepresentation.length() < 2) {
+            listRepresentation.append("()");
+        }
         return "FunctionCall(LeftSide(" + target.toString() + "), Arguments([" +
             listRepresentation.substring(0, listRepresentation.length() - 2) + "]))";
     }

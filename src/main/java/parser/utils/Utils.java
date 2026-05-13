@@ -92,7 +92,7 @@ public class Utils {
                     "Unexpected end of file"));
             return false;
         }
-        else if (type != TokenType.T_R_BRACKET) {
+        else if (type != TokenType.T_R_S_BRACKET) {
             errorHandler.addError(new CollectionConstructionError(filename, position,
                     "Expected ']' at the end of the indexing. Found: '" + value + "'."));
             return false;

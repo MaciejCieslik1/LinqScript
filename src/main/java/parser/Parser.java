@@ -452,8 +452,8 @@ public class Parser {
 
         if (!Utils.isCorrectSelectLinq(lastToken, errorHandler, filename)) {return null;}
         consumeToken();
-
         ExpressionNode selectResult = parseSelectBody();
+        System.out.println("expression after: " + selectResult);
 
         return new LinqQueryNode(position, aliasNode, secondAliasNode, dataSourceNode, whereClauseNode,
             orderByClauseNode, ascending, takeNode, selectResult);
@@ -490,6 +490,7 @@ public class Parser {
             expressions.add(parseLogicalOr());
         }
 
+        System.out.println("expressionist: " + expressions);
         return new ExpressionListNode(position, expressions);
     }
 
@@ -738,7 +739,6 @@ public class Parser {
                 identifierWithSuffixNode = parseDotOperator(identifierWithSuffixNode);
             }
         }
-
         return identifierWithSuffixNode;
     }
 
@@ -790,12 +790,7 @@ public class Parser {
         consumeToken();
         Position position = lastToken.position();
 
-        if (!Utils.isCorrectConditionIndexEnding(lastToken, errorHandler, filename)) {
-            return null;
-        }
-
         IdentifierNode method = parseIdentifierNode();
-        consumeToken();
 
         if (!Utils.isCorrectConditionBeginning(lastToken, errorHandler, filename)) {
             return null;

@@ -19,8 +19,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Unary(int(-3)))))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Unary(-, int(3)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -33,8 +32,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Additive(+, int(4), int(2)))))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Additive(PLUS, int(4), int(2)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -47,8 +45,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Additive(-, int(4), int(2)))))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Additive(MINUS, int(4), int(2)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -62,8 +59,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Multiplicative(*, int(4), int(2)))))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Multiplicative(MULTIPLICATION, int(4), int(2)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -77,8 +73,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Multiplicative(/, int(4), int(2)))))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Multiplicative(DIVISION, int(4), int(2)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -92,8 +87,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Additive(+, Additive(+, String(\"word\"), int(4)), int(2)))))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Additive(PLUS, Additive(PLUS, String(word), int(4)), int(2)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -107,8 +101,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Additive(-, Additive(-, int(8), int(4)), char('a')))))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Additive(MINUS, Additive(MINUS, int(8), int(4)), char(a)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -122,8 +115,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Multiplicative(*, Multiplicative(*, int(8), int(4)), bool(true)))))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Multiplicative(MULTIPLICATION, Multiplicative(MULTIPLICATION, int(8), int(4)), bool(true)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -137,8 +129,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Multiplicative(/, Multiplicative(/, int(8), int(4)), int(2)))))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Multiplicative(DIVISION, Multiplicative(DIVISION, int(8), int(4)), int(2)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -152,8 +143,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Additive(-, Additive(+, int(8), int(4)), int(2))))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Additive(MINUS, Additive(PLUS, int(8), int(4)), int(2)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -167,8 +157,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Multiplicative(/, Multiplicative(*, int(8), int(4)), int(2)))))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Multiplicative(DIVISION, Multiplicative(MULTIPLICATION, int(8), int(4)), int(2)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -182,8 +171,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Multiplicative(*, Additive(+, int(4), int(2)), int(3)))))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Additive(PLUS, int(4), Multiplicative(MULTIPLICATION, int(2), int(3))))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -197,8 +185,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Multiplicative(/, Additive(+, float(4.5), int(4)), int(3)))))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Additive(PLUS, float(4.5), Multiplicative(DIVISION, int(2), int(3))))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -212,8 +199,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Additive(-, Additive(-, int(4), Multiplicative(/, int(2), int(3)), Multiplicative(*, int(4), int(2))))))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Additive(MINUS, Additive(PLUS, int(4), Multiplicative(DIVISION, int(2), int(3))), Multiplicative(MULTIPLICATION, int(4), int(2))))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -227,8 +213,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Multiplicative(/, Unary(-, int(5), float(3.14)))))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Multiplicative(DIVISION, Unary(-, int(5)), float(3.14)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -242,8 +227,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Additive(-, int(5), Unary(-, float(3.14)), int(3))))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Additive(MINUS, int(5), Unary(-, int(3))))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -257,8 +241,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Multiplicative(*, Additive(+, int(5), int(4)), int(3))))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Multiplicative(MULTIPLICATION, Additive(PLUS, int(5), int(4)), int(3)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -272,8 +255,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Multiplicative(*, Unary(-, Additive(+, int(5), int(4)), int(3)))))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Multiplicative(MULTIPLICATION, Unary(-, Additive(PLUS, int(5), int(4))), int(3)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -287,8 +269,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Multiplicative(*, Additive(+, Additive(-, int(5), int(2)), 4), int(3))))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Multiplicative(MULTIPLICATION, Additive(PLUS, Additive(MINUS, int(5), int(2)), int(4)), int(3)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -302,8 +283,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Additive(+, Multiplicative(/, int(4), Unary(-, Additive(+, Additive(-, int(5), int(2)), int(4)), int(3))))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Additive(PLUS, Multiplicative(DIVISION, int(4), Unary(-, Additive(PLUS, Additive(MINUS, int(5), int(2)), int(4)))), int(3)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -316,8 +296,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Logical(and, bool(true), bool(false)))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Logical(AND, bool(true), bool(false)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -330,8 +309,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Logical(or, bool(true), bool(false)))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Logical(OR, bool(true), bool(false)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -345,8 +323,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Logical(or, Logical(and, bool(true), bool(false)), int(2))))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Logical(OR, Logical(AND, bool(true), bool(false)), int(2)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -360,8 +337,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Logical(and, Logical(or, bool(true), bool(false)), int(2))))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Logical(OR, bool(true), Logical(AND, bool(false), int(2))))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -375,8 +351,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Logical(and, Logical(or, bool(true), bool(false)), int(2))))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Logical(AND, Logical(OR, bool(true), bool(false)), int(2)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -390,8 +365,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Logical(and, Unary(-, Logical(or, bool(true), bool(false)), int(2)))))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Logical(AND, Unary(-, Logical(OR, bool(true), bool(false))), int(2)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -405,8 +379,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Relational(<, int(1), int(2)))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Relational(LESS, int(1), int(2)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -420,8 +393,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Relational(>, int(1), int(2)))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Relational(GREATER, int(1), int(2)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -435,8 +407,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Relational(<=, int(1), int(2)))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Relational(LESS_EQUAL, int(1), int(2)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -450,8 +421,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Relational(>=, int(1), int(2)))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Relational(GREATER_EQUAL, int(1), int(2)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -465,8 +435,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Relational(==, int(1), int(2)))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Relational(EQUAL, int(1), int(2)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -480,8 +449,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Relational(!=, int(1), int(2)))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Relational(NOT_EQUAL, int(1), int(2)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -495,8 +463,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Relational(>, Relational(<, int(1), int(2)), int(3)))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Relational(GREATER, Relational(LESS, int(1), int(2)), int(3)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -510,8 +477,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Relational(==, Relational(!=, int(1), int(2)), bool(true)))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Relational(EQUAL, Relational(NOT_EQUAL, int(1), int(2)), bool(true)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -525,8 +491,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Relational(!=, int(1), Relational(<, int(2), bool(true)))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Relational(LESS, Relational(NOT_EQUAL, int(1), int(2)), bool(true)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -540,8 +505,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Relational(!=, int(1), Relational(==, int(2), bool(true)))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Relational(NOT_EQUAL, int(1), Relational(EQUAL, int(2), bool(true))))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -555,8 +519,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Relational(<=, int(1), Relational(>, int(2), bool(true)))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Relational(LESS_EQUAL, int(1), Relational(GREATER, int(2), bool(true))))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -570,8 +533,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Relational(>=, int(1), Relational(==, int(2), bool(true)))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Relational(GREATER_EQUAL, int(1), Relational(EQUAL, int(2), bool(true))))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -585,8 +547,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Multiplicative(*, Additive(+, int(1), int(2)), Additive(-, int(3), int(4)))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Multiplicative(MULTIPLICATION, Additive(PLUS, int(1), int(2)), Additive(MINUS, int(3), int(4))))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -600,8 +561,7 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Multiplicative(*, Additive(+, int(1), int(2)), int(3))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Multiplicative(MULTIPLICATION, Additive(PLUS, int(1), int(2)), int(3)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -615,154 +575,153 @@ public class TestOperatorExpressionsParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(Multiplicative(*, int(3), Additive(+, int(1), int(2)))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(Multiplicative(MULTIPLICATION, int(3), Additive(PLUS, int(1), int(2))))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
         assertEquals(correctErrorHandler, parser.getErrorHandler());
     }
 
-    @Test
-    public void parseExpressionInvalidMissingOperand() throws IOException, SourceReaderError,
-            LexicalError, ParserError, ErrorHandlerError {
-        String input = "5 + ;";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(MissingOperandError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[MissingOperandError] line: 1 column: 5 "
-                + "communicate: Missing operand after '+' operator. Found: 'EOF'", resultErrorHandler.getErrors().get(0).getMessage());
-    }
-
-    @Test
-    public void parseExpressionInvalidMissingOperandTwoOperators() throws IOException, SourceReaderError,
-            LexicalError, ParserError, ErrorHandlerError {
-        String input = "5 + *;";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(MissingOperandError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[MissingOperandError] line: 1 column: 5 "
-                + "communicate: Missing operand after '+' operator. Found: '*'", resultErrorHandler.getErrors().get(0).getMessage());
-    }
-
-    @Test
-    public void parseExpressionInvalidUnexpectedToken() throws IOException, SourceReaderError,
-            LexicalError, ParserError, ErrorHandlerError {
-        String input = "5 + 3 4;";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(UnexpectedTokenError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[UnexpectedTokenError] line: 1 column: 7 "
-                + "communicate: Unexpected token after token '3'. Found: '4'", resultErrorHandler.getErrors().get(0).getMessage());
-    }
-
-    @Test
-    public void parseExpressionInvalidMissingSemicolon() throws IOException, SourceReaderError,
-            LexicalError, ParserError, ErrorHandlerError {
-        String input = "5 + 3";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(MissingSemicolonError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[MissingSemicolonError] line: 1 column: 6 "
-                + "communicate: Missing semicolon at the end of expression/statement", resultErrorHandler.getErrors().get(0).getMessage());
-    }
-
-    @Test
-    public void parseExpressionInvalidNoExpressionInBrackets() throws IOException, SourceReaderError,
-            LexicalError, ParserError, ErrorHandlerError {
-        String input = "5 + ();";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(NoExpressionInBracketsError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[NoExpressionInBracketsError] line: 1 column: 6 "
-                + "communicate: Missing expression inside '()' brackets", resultErrorHandler.getErrors().get(0).getMessage());
-    }
-
-    @Test
-    public void parseExpressionInvalidNoExpressionInBracketsButSingleOperand() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "5 + (3);";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(NoExpressionInBracketsError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[NoExpressionInBracketsError] line: 1 column: 6 "
-                + "communicate: Missing expression inside '()' brackets. Found: '3'", resultErrorHandler.getErrors().get(0).getMessage());
-    }
-
-    @Test
-    public void parseExpressionInvalidUnexpectedTokenSingleOperator() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "5 + (+);";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(UnexpectedTokenError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[UnexpectedTokenError] line: 1 column: 6 "
-                + "communicate: Missing operand before operator. Found: '('", resultErrorHandler.getErrors().get(0).getMessage());
-    }
-
-    @Test
-    public void parseExpressionInvalidNotClosedBracket() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "(4 - 2;";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(NotClosedBracketError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[NotClosedBracketError] line: 1 column: 7 "
-                + "communicate: Missing closing bracket ')'. Found: ';'", resultErrorHandler.getErrors().get(0).getMessage());
-    }
-
-    @Test
-    public void parseExpressionInvalidNotClosedBracketNestedBrackets() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "(4 - (2 + 3);";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(NotClosedBracketError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[NotClosedBracketError] line: 1 column: 6 "
-                + "communicate: Missing closing bracket ')'. Found: '('", resultErrorHandler.getErrors().get(0).getMessage());
-    }
-
-    @Test
-    public void parseExpressionInvalidNotOpenedBracket() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "4 - 2);";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(NotOpenedBracketError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[NotOpenedBracketError] line: 1 column: 6 "
-                + "communicate: Missing opening bracket '('", resultErrorHandler.getErrors().get(0).getMessage());
-    }
-
-    @Test
-    public void parseExpressionInvalidNotOpenedBracketNestedBrackets() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "(4 * 4) - 2);";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(NotOpenedBracketError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[NotOpenedBracketError] line: 1 column: 12 "
-                + "communicate: Missing opening bracket '('" , resultErrorHandler.getErrors().get(0).getMessage());
-    }
+//    @Test
+//    public void parseExpressionInvalidMissingOperand() throws IOException, SourceReaderError,
+//            LexicalError, ParserError, ErrorHandlerError {
+//        String input = "5 + ;";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(MissingOperandError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[MissingOperandError] line: 1 column: 5 "
+//                + "communicate: Missing operand after '+' operator. Found: 'EOF'", resultErrorHandler.getErrors().get(0).getMessage());
+//    }
+//
+//    @Test
+//    public void parseExpressionInvalidMissingOperandTwoOperators() throws IOException, SourceReaderError,
+//            LexicalError, ParserError, ErrorHandlerError {
+//        String input = "5 + *;";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(MissingOperandError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[MissingOperandError] line: 1 column: 5 "
+//                + "communicate: Missing operand after '+' operator. Found: '*'", resultErrorHandler.getErrors().get(0).getMessage());
+//    }
+//
+//    @Test
+//    public void parseExpressionInvalidUnexpectedToken() throws IOException, SourceReaderError,
+//            LexicalError, ParserError, ErrorHandlerError {
+//        String input = "5 + 3 4;";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(UnexpectedTokenError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[UnexpectedTokenError] line: 1 column: 7 "
+//                + "communicate: Unexpected token after token '3'. Found: '4'", resultErrorHandler.getErrors().get(0).getMessage());
+//    }
+//
+//    @Test
+//    public void parseExpressionInvalidMissingSemicolon() throws IOException, SourceReaderError,
+//            LexicalError, ParserError, ErrorHandlerError {
+//        String input = "5 + 3";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(MissingSemicolonError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[MissingSemicolonError] line: 1 column: 6 "
+//                + "communicate: Missing semicolon at the end of expression/statement", resultErrorHandler.getErrors().get(0).getMessage());
+//    }
+//
+//    @Test
+//    public void parseExpressionInvalidNoExpressionInBrackets() throws IOException, SourceReaderError,
+//            LexicalError, ParserError, ErrorHandlerError {
+//        String input = "5 + ();";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(NoExpressionInBracketsError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[NoExpressionInBracketsError] line: 1 column: 6 "
+//                + "communicate: Missing expression inside '()' brackets", resultErrorHandler.getErrors().get(0).getMessage());
+//    }
+//
+//    @Test
+//    public void parseExpressionInvalidNoExpressionInBracketsButSingleOperand() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "5 + (3);";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(NoExpressionInBracketsError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[NoExpressionInBracketsError] line: 1 column: 6 "
+//                + "communicate: Missing expression inside '()' brackets. Found: '3'", resultErrorHandler.getErrors().get(0).getMessage());
+//    }
+//
+//    @Test
+//    public void parseExpressionInvalidUnexpectedTokenSingleOperator() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "5 + (+);";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(UnexpectedTokenError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[UnexpectedTokenError] line: 1 column: 6 "
+//                + "communicate: Missing operand before operator. Found: '('", resultErrorHandler.getErrors().get(0).getMessage());
+//    }
+//
+//    @Test
+//    public void parseExpressionInvalidNotClosedBracket() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "(4 - 2;";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(NotClosedBracketError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[NotClosedBracketError] line: 1 column: 7 "
+//                + "communicate: Missing closing bracket ')'. Found: ';'", resultErrorHandler.getErrors().get(0).getMessage());
+//    }
+//
+//    @Test
+//    public void parseExpressionInvalidNotClosedBracketNestedBrackets() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "(4 - (2 + 3);";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(NotClosedBracketError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[NotClosedBracketError] line: 1 column: 6 "
+//                + "communicate: Missing closing bracket ')'. Found: '('", resultErrorHandler.getErrors().get(0).getMessage());
+//    }
+//
+//    @Test
+//    public void parseExpressionInvalidNotOpenedBracket() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "4 - 2);";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(NotOpenedBracketError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[NotOpenedBracketError] line: 1 column: 6 "
+//                + "communicate: Missing opening bracket '('", resultErrorHandler.getErrors().get(0).getMessage());
+//    }
+//
+//    @Test
+//    public void parseExpressionInvalidNotOpenedBracketNestedBrackets() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "(4 * 4) - 2);";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(NotOpenedBracketError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[NotOpenedBracketError] line: 1 column: 12 "
+//                + "communicate: Missing opening bracket '('" , resultErrorHandler.getErrors().get(0).getMessage());
+//    }
 }

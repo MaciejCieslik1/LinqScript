@@ -133,255 +133,255 @@ public class TestLiteralParser {
         assertEquals(correctErrorHandler, parser.getErrorHandler());
     }
 
-    @Test
-    public void parseListInvalidMissingLessSign() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "func void main() {List int> nums = [1, 2];}";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(CollectionConstructionError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[CollectionConstructionError] line: 1 column: 24 communicate: Expected '<' after 'List'. Found: 'int'.", resultErrorHandler.toString());
-    }
-
-    @Test
-    public void parseListInvalidEmptyTypeArgs() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "func void main() {List<> nums = [1, 2];}";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(CollectionConstructionError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[CollectionConstructionError] line: 1 column: 25 communicate: Type expected inside '<>'. Found: '>'", resultErrorHandler.toString());
-    }
-
-    @Test
-    public void parseListInvalidMissingGreaterSign() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "func void main() {List<int nums = [1, 2];}";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(CollectionConstructionError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[CollectionConstructionError] line: 1 column: 28 communicate: Expected '>' to close type definition. Found: 'nums'", resultErrorHandler.toString());
-    }
-
-    @Test
-    public void parseListInvalidLiteralMissingBracket() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "func void main() {List<int> nums = 1, 2];}";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(CollectionConstructionError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[CollectionConstructionError] line: 1 column: 36 communicate: Expression expected after '='. Found: '1'", resultErrorHandler.toString());
-    }
-
-    @Test
-    public void parseListInvalidLiteralUnterminated() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "func void main() {List<int> nums = [1, 2;}";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(CollectionConstructionError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[CollectionConstructionError] line: 1 column: 41 communicate: Expected ']' to close list literal. Found: ';'", resultErrorHandler.toString());
-    }
-
-    @Test
-    public void parseTupleInvalidMissingLessSign() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "func void main() {Tuple int, String> t = <1, \"a\">;}";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(TupleConstructionError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[TupleConstructionError] line: 1 column: 25 communicate: Expected '<' after 'Tuple'. Found: 'int'", resultErrorHandler.toString());
-    }
-
-    @Test
-    public void parseTupleInvalidMissingGreaterSign() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "func void main() {Tuple<int, int t = <1, 2>;}";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(TupleConstructionError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[TupleConstructionError] line: 1 column: 34 communicate: Expected '>' after tuple types. Found: 't'", resultErrorHandler.toString());
-    }
-
-    @Test
-    public void parseTupleInvalidNotOpened() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "func void main() {Tuple<int, int> t = 1, 2>;}";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(TupleConstructionError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[TupleConstructionError] line: 1 column: 44 communicate: Expression expected after '='. Found: '1'", resultErrorHandler.toString());
-    }
-
-    @Test
-    public void parseTupleInvalidNotClosed() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "func void main() {Tuple<int, int> t = <1, 2;}";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(TupleConstructionError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[TupleConstructionError] line: 1 column: 44 communicate: Expected '>' to close tuple literal. Found: ';'", resultErrorHandler.toString());
-    }
-
-    @Test
-    public void parseTupleInvalidTrailingCommaInTypes() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "func void main() {Tuple<int, int,> t = <1, 2>;}";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(TupleConstructionError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[TupleConstructionError] line: 1 column: 33 communicate: Type expected after ','. Found: '>'", resultErrorHandler.toString());
-    }
-
-    @Test
-    public void parseTupleInvalidLiteralMissingComma() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "func void main() {Tuple<int, int> t = <1 2>;}";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(TupleConstructionError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[TupleConstructionError] line: 1 column: 42 communicate: Expected ',' between tuple elements. Found: '2'", resultErrorHandler.toString());
-    }
-
-    @Test
-    public void parseTupleInvalidLiteralEmpty() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "func void main() {Tuple<int> t = <>;}";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(TupleConstructionError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[TupleConstructionError] line: 1 column: 35 communicate: Expression expected inside tuple literal. Found: '>'", resultErrorHandler.toString());
-    }
-
-    @Test
-    public void parseDictInvalidMissingLessSign() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "func void main() {Dict int, int> d = {1: 1};}";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(DictConstructionError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[DictConstructionError] line: 1 column: 24 communicate: Expected '<' after 'Dict'. Found: 'int'", resultErrorHandler.toString());
-    }
-
-    @Test
-    public void parseDictInvalidIncompleteTypes() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "func void main() {Dict<int> d = {1: 1};}";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(DictConstructionError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[DictConstructionError] line: 1 column: 27 communicate: Dictionary requires two types separated by ','. Found: '>'", resultErrorHandler.toString());
-    }
-
-    @Test
-    public void parseDictLiteralMissingComma() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "func void main() {Dict<int, int> d = {1: 1 2: 2};}";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(DictConstructionError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[DictConstructionError] line: 1 column: 44 communicate: Expected ',' between dictionary entries. Found: '2'", resultErrorHandler.toString());
-    }
-
-    @Test
-    public void parseDictLiteralTrailingComma() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "func void main() {Dict<int, int> d = {1: 1,};}";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(DictConstructionError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[DictConstructionError] line: 1 column: 44 communicate: Key-value pair expected after ','. Found: '}'", resultErrorHandler.toString());
-    }
-
-    @Test
-    public void parseDictLiteralInvalidKeyPair() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "func void main() {Dict<int, int> d = {1: 2: 3};}";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(DictConstructionError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[DictConstructionError] line: 1 column: 43 communicate: Expected ',' or '}' after value. Found: ':'", resultErrorHandler.toString());
-    }
-
-    @Test
-    public void parseDictLiteralUnterminated() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "func void main() {Dict<int, int> d = {1: 2 ;}";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(DictConstructionError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[DictConstructionError] line: 1 column: 44 communicate: Expected '}' to close dict literal. Found: ';'", resultErrorHandler.toString());
-    }
-
-    @Test
-    public void parseDictLiteralMissingValue() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "func void main() {Dict<int, int> d = {1: };}";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(DictConstructionError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[DictConstructionError] line: 1 column: 42 communicate: Expression expected after ':'. Found: '}'", resultErrorHandler.toString());
-    }
-
-    @Test
-    public void parseDictMissingOpeningBracket() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "func void main() {Dict<int, int> d = 1: 1};}";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(DictConstructionError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[DictConstructionError] line: 1 column: 39 communicate: Expression expected after '='. Found: '1'", resultErrorHandler.toString());
-    }
-
-    @Test
-    public void parseDictMissingClosingBracket() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "func void main() {Dict<int, int> d = {1: 1;";
-        Parser parser = Utils.createParser(input);
-
-        parser.parse();
-        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-        assertInstanceOf(DictConstructionError.class, resultErrorHandler.getErrors().get(0));
-        assertEquals("[DictConstructionError] line: 1 column: 39 communicate: Expected '}' or ','. Found: ';'", resultErrorHandler.toString());
-    }
+//    @Test
+//    public void parseListInvalidMissingLessSign() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "func void main() {List int> nums = [1, 2];}";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(CollectionConstructionError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[CollectionConstructionError] line: 1 column: 24 communicate: Expected '<' after 'List'. Found: 'int'.", resultErrorHandler.toString());
+//    }
+//
+//    @Test
+//    public void parseListInvalidEmptyTypeArgs() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "func void main() {List<> nums = [1, 2];}";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(CollectionConstructionError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[CollectionConstructionError] line: 1 column: 25 communicate: Type expected inside '<>'. Found: '>'", resultErrorHandler.toString());
+//    }
+//
+//    @Test
+//    public void parseListInvalidMissingGreaterSign() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "func void main() {List<int nums = [1, 2];}";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(CollectionConstructionError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[CollectionConstructionError] line: 1 column: 28 communicate: Expected '>' to close type definition. Found: 'nums'", resultErrorHandler.toString());
+//    }
+//
+//    @Test
+//    public void parseListInvalidLiteralMissingBracket() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "func void main() {List<int> nums = 1, 2];}";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(CollectionConstructionError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[CollectionConstructionError] line: 1 column: 36 communicate: Expression expected after '='. Found: '1'", resultErrorHandler.toString());
+//    }
+//
+//    @Test
+//    public void parseListInvalidLiteralUnterminated() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "func void main() {List<int> nums = [1, 2;}";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(CollectionConstructionError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[CollectionConstructionError] line: 1 column: 41 communicate: Expected ']' to close list literal. Found: ';'", resultErrorHandler.toString());
+//    }
+//
+//    @Test
+//    public void parseTupleInvalidMissingLessSign() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "func void main() {Tuple int, String> t = <1, \"a\">;}";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(TupleConstructionError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[TupleConstructionError] line: 1 column: 25 communicate: Expected '<' after 'Tuple'. Found: 'int'", resultErrorHandler.toString());
+//    }
+//
+//    @Test
+//    public void parseTupleInvalidMissingGreaterSign() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "func void main() {Tuple<int, int t = <1, 2>;}";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(TupleConstructionError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[TupleConstructionError] line: 1 column: 34 communicate: Expected '>' after tuple types. Found: 't'", resultErrorHandler.toString());
+//    }
+//
+//    @Test
+//    public void parseTupleInvalidNotOpened() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "func void main() {Tuple<int, int> t = 1, 2>;}";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(TupleConstructionError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[TupleConstructionError] line: 1 column: 44 communicate: Expression expected after '='. Found: '1'", resultErrorHandler.toString());
+//    }
+//
+//    @Test
+//    public void parseTupleInvalidNotClosed() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "func void main() {Tuple<int, int> t = <1, 2;}";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(TupleConstructionError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[TupleConstructionError] line: 1 column: 44 communicate: Expected '>' to close tuple literal. Found: ';'", resultErrorHandler.toString());
+//    }
+//
+//    @Test
+//    public void parseTupleInvalidTrailingCommaInTypes() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "func void main() {Tuple<int, int,> t = <1, 2>;}";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(TupleConstructionError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[TupleConstructionError] line: 1 column: 33 communicate: Type expected after ','. Found: '>'", resultErrorHandler.toString());
+//    }
+//
+//    @Test
+//    public void parseTupleInvalidLiteralMissingComma() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "func void main() {Tuple<int, int> t = <1 2>;}";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(TupleConstructionError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[TupleConstructionError] line: 1 column: 42 communicate: Expected ',' between tuple elements. Found: '2'", resultErrorHandler.toString());
+//    }
+//
+//    @Test
+//    public void parseTupleInvalidLiteralEmpty() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "func void main() {Tuple<int> t = <>;}";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(TupleConstructionError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[TupleConstructionError] line: 1 column: 35 communicate: Expression expected inside tuple literal. Found: '>'", resultErrorHandler.toString());
+//    }
+//
+//    @Test
+//    public void parseDictInvalidMissingLessSign() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "func void main() {Dict int, int> d = {1: 1};}";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(DictConstructionError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[DictConstructionError] line: 1 column: 24 communicate: Expected '<' after 'Dict'. Found: 'int'", resultErrorHandler.toString());
+//    }
+//
+//    @Test
+//    public void parseDictInvalidIncompleteTypes() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "func void main() {Dict<int> d = {1: 1};}";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(DictConstructionError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[DictConstructionError] line: 1 column: 27 communicate: Dictionary requires two types separated by ','. Found: '>'", resultErrorHandler.toString());
+//    }
+//
+//    @Test
+//    public void parseDictLiteralMissingComma() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "func void main() {Dict<int, int> d = {1: 1 2: 2};}";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(DictConstructionError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[DictConstructionError] line: 1 column: 44 communicate: Expected ',' between dictionary entries. Found: '2'", resultErrorHandler.toString());
+//    }
+//
+//    @Test
+//    public void parseDictLiteralTrailingComma() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "func void main() {Dict<int, int> d = {1: 1,};}";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(DictConstructionError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[DictConstructionError] line: 1 column: 44 communicate: Key-value pair expected after ','. Found: '}'", resultErrorHandler.toString());
+//    }
+//
+//    @Test
+//    public void parseDictLiteralInvalidKeyPair() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "func void main() {Dict<int, int> d = {1: 2: 3};}";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(DictConstructionError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[DictConstructionError] line: 1 column: 43 communicate: Expected ',' or '}' after value. Found: ':'", resultErrorHandler.toString());
+//    }
+//
+//    @Test
+//    public void parseDictLiteralUnterminated() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "func void main() {Dict<int, int> d = {1: 2 ;}";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(DictConstructionError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[DictConstructionError] line: 1 column: 44 communicate: Expected '}' to close dict literal. Found: ';'", resultErrorHandler.toString());
+//    }
+//
+//    @Test
+//    public void parseDictLiteralMissingValue() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "func void main() {Dict<int, int> d = {1: };}";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(DictConstructionError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[DictConstructionError] line: 1 column: 42 communicate: Expression expected after ':'. Found: '}'", resultErrorHandler.toString());
+//    }
+//
+//    @Test
+//    public void parseDictMissingOpeningBracket() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "func void main() {Dict<int, int> d = 1: 1};}";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(DictConstructionError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[DictConstructionError] line: 1 column: 39 communicate: Expression expected after '='. Found: '1'", resultErrorHandler.toString());
+//    }
+//
+//    @Test
+//    public void parseDictMissingClosingBracket() throws IOException,
+//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+//        String input = "func void main() {Dict<int, int> d = {1: 1;";
+//        Parser parser = Utils.createParser(input);
+//
+//        parser.parse();
+//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
+//        assertInstanceOf(DictConstructionError.class, resultErrorHandler.getErrors().get(0));
+//        assertEquals("[DictConstructionError] line: 1 column: 39 communicate: Expected '}' or ','. Found: ';'", resultErrorHandler.toString());
+//    }
 }

@@ -101,6 +101,7 @@ public class Parser {
             return Optional.empty();
         }
         System.out.println("6: " + lastToken);
+        System.out.println("block: " + blockNode);
         return Optional.of(new FunctionDefinitionNode(position, typeNode, identifierNode, parameterNodes,
             blockNode));
     }
@@ -521,18 +522,21 @@ public class Parser {
     private ExpressionNode parseRelational() throws LexicalError, SourceReaderError, IOException {
         ExpressionNode leftNode = parseAdditive();
 
-        if (Utils.isRelationalOperator(lastToken.type()) && !isParsingTuple) {
+        while ((lastToken.type() ==  TokenType.T_LESS || lastToken.type() == TokenType.T_GREATER ||
+                lastToken.type() == TokenType.T_EQUAL || lastToken.type() == TokenType.T_NOT_EQUAL ||
+                lastToken.type() == TokenType.T_LESS_EQUAL || lastToken.type() == TokenType.T_GREATER_EQUAL) &&
+                !isParsingTuple) {
             Position position = lastToken.position();
             RelationalOperator operator = Utils.mapToRelationalOperator(lastToken.type());
             if (operator == null) {
                 errorHandler.addError(new InvalidRelationalOperatorError(filename, lastToken.position(),
                     "Expected relational operator but invalid symbol occurred. Found: '" +
-                                lastToken.value() + "'"));
+                            lastToken.value() + "'"));
             }
-
             consumeToken();
+
             ExpressionNode rightNode = parseAdditive();
-            return new RelationalExpressionNode(position, leftNode, rightNode, operator);
+            leftNode = new RelationalExpressionNode(position, leftNode, rightNode, operator);
         }
         return leftNode;
     }
@@ -852,9 +856,11 @@ public class Parser {
     private Optional<StatementNode> tryParseReturnStatement() throws LexicalError, SourceReaderError, IOException {
         Position position = lastToken.position();
         consumeToken();
+        System.out.println(lastToken);
 
         ExpressionNode expressionNode = parseConditionBody();
         if (expressionNode == null) {return Optional.empty();}
+        System.out.println(expressionNode);
 
         if(!Utils.isCorrectSemicolon(lastToken, errorHandler, filename)) {return Optional.empty();}
         consumeToken();
@@ -894,7 +900,6 @@ public class Parser {
 
         ExpressionNode rightNode = parseConditionBody();
         if (rightNode == null) return Optional.empty();
-        System.out.println(lastToken);
         if (!Utils.isCorrectSemicolon(lastToken, errorHandler, filename)) {return Optional.empty();}
         consumeToken();
 

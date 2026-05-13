@@ -34,6 +34,7 @@ public class Parser {
     private final Lexer lexer;
     private final ErrorHandler errorHandler;
     private Token lastToken;
+    private boolean isParsingTuple;
 
     public Parser(String filename, Lexer lexer, ErrorHandler errorHandler) throws IOException,
             SourceReaderError, LexicalError {
@@ -41,6 +42,7 @@ public class Parser {
         this.lexer = lexer;
         this.errorHandler = errorHandler;
         this.lastToken = lexer.nextToken();
+        this.isParsingTuple = false;
     }
 
     public ProgramNode parse() throws IOException, SourceReaderError, LexicalError, ParserError,
@@ -187,12 +189,12 @@ public class Parser {
             typeNode = parseTypeNode();
             if (typeNode == null) {return null;}
             parsedTupleTypeNodes.add(typeNode);
-            consumeToken();
 
             if (!Utils.isCorrectCollectionCommaOrGreater(lastToken, errorHandler, filename)) {return null;}
-            consumeToken();
+            if (lastToken.type() != TokenType.T_GREATER) {
+                consumeToken();
+            }
         }
-
         return new TupleTypeNode(lastToken.position(), parsedTupleTypeNodes);
     }
 
@@ -519,7 +521,7 @@ public class Parser {
     private ExpressionNode parseRelational() throws LexicalError, SourceReaderError, IOException {
         ExpressionNode leftNode = parseAdditive();
 
-        if (Utils.isRelationalOperator(lastToken.type())) {
+        if (Utils.isRelationalOperator(lastToken.type()) && !isParsingTuple) {
             Position position = lastToken.position();
             RelationalOperator operator = Utils.mapToRelationalOperator(lastToken.type());
             if (operator == null) {
@@ -667,6 +669,7 @@ public class Parser {
     }
 
     private ExpressionNode parseTupleLiteral() throws LexicalError, SourceReaderError, IOException {
+        isParsingTuple = true;
         Position position = lastToken.position();
         consumeToken();
 
@@ -674,6 +677,7 @@ public class Parser {
         if (argumentNodes == null) {return null;}
         consumeToken();
 
+        isParsingTuple = false;
         return new TupleNode(position, argumentNodes);
     }
 

@@ -126,9 +126,7 @@ public class TestLiteralParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(Tuple<int, bool>), Identifier(main), Parameters(), " +
-                "Block(Declaration(Type(Tuple<int, bool>), Identifier(info), " +
-                "Elements(<1, true>)), Return(Type(Tuple<int, bool>), Identifier(info))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(Tuple<Type(int), Type(bool)>)), Identifier(main), Parameters([]), Block([Statement(Declaration(Type(Tuple<Type(int), Type(bool)>), Identifier(info), Expression(Tuple<int(1), bool(true)>))), Statement(Return(Expression(Identifier(info))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());

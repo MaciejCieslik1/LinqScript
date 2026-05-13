@@ -29,6 +29,7 @@ public class BlockNode extends Node {
         for (StatementNode expression : statements) {
             listRepresentation.append("Statement(").append(expression.toString()).append("), ");
         }
+        if (listRepresentation.length() < 2) { listRepresentation.append("[]"); }
         return "Block([" + listRepresentation.substring(0, listRepresentation.length() - 2) + "])";
     }
 }

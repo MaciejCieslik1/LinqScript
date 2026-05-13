@@ -15,7 +15,7 @@ public class Main {
     public static void main(String[] args) {
         Main app = new Main();
 
-        String program = "func char main() {return 'e';}";
+        String program = "func void main() {List<Tuple<String, int>> x=from name, grade in grades where grade > 2 orderBy grade desc take 1 select name, grade, grade * 2;}";
 
         try {
             app.run(program);
@@ -40,8 +40,6 @@ public class Main {
 
         System.out.println("################################################################");
         System.out.println(programNode.toString());
-        System.out.println("################################################################");
         System.out.println(errorHandler);
-        System.out.println("################################################################");
     }
 }

@@ -930,16 +930,8 @@ public class Parser {
         ExpressionNode leftNode = parseIdentifierOrSuffixOperations();
         if (leftNode == null) {return Optional.empty();}
 
-        if (!Utils.isCorrectToken(TokenType.T_ASSIGNMENT ,"=", lastToken, errorHandler, filename)) {return Optional.empty();}
-        consumeToken();
-
-        ExpressionNode rightNode = parseConditionBody();
-        if (rightNode == null) return Optional.empty();
-
-        if (!Utils.isCorrectToken(TokenType.T_SEMICOLON, ";", lastToken, errorHandler, filename)) {
-            return Optional.empty();
-        }
-        consumeToken();
+        ExpressionNode rightNode = extractRightSide();
+        if (rightNode == null) {return Optional.empty();}
 
         return Optional.of(new AssignmentNode(position, leftNode, rightNode));
     }
@@ -953,18 +945,25 @@ public class Parser {
         IdentifierNode identifierNode = parseIdentifierNode();
         if (identifierNode == null) {return Optional.empty();}
 
+        ExpressionNode rightNode = extractRightSide();
+        if (rightNode == null) {return Optional.empty();}
+
+        return Optional.of(new VariableDeclarationNode(position, typeNode, identifierNode, rightNode));
+    }
+
+    private ExpressionNode extractRightSide() throws LexicalError, SourceReaderError, IOException {
         if (!Utils.isCorrectToken(TokenType.T_ASSIGNMENT ,"=", lastToken, errorHandler, filename)) {
-            return Optional.empty();
+            return null;
         }
         consumeToken();
 
         ExpressionNode rightNode = parseConditionBody();
-        if (rightNode == null) return Optional.empty();
+        if (rightNode == null) return null;
         if (!Utils.isCorrectToken(TokenType.T_SEMICOLON, ";", lastToken, errorHandler, filename)) {
-            return Optional.empty();
+            return null;
         }
         consumeToken();
 
-        return Optional.of(new VariableDeclarationNode(position, typeNode, identifierNode, rightNode));
+        return rightNode;
     }
 }

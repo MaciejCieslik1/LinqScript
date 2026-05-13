@@ -5,7 +5,7 @@ import lexer.TokenType;
 import parser.ErrorHandler;
 import parser.exceptions.CollectionConstructionError;
 import parser.exceptions.EOFError;
-import parser.exceptions.NotIdentifierError;
+
 import parser.nodes.expression_nodes.operators.RelationalOperator;
 import source_reader.Position;
 

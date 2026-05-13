@@ -105,7 +105,7 @@ public class TestBlockStatements {
     }
 
     @Test
-    public void parseBlockInvalidSingleLiteral() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
+    public void parseBlockInvalidSingleLiteral() throws LexicalError, SourceReaderError, IOException {
         String input = "func void main() {2;}";
         Parser parser = Utils.createParser(input);
 
@@ -113,7 +113,7 @@ public class TestBlockStatements {
     }
 
     @Test
-    public void parseBlockInvalidSingleSemicolon() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
+    public void parseBlockInvalidSingleSemicolon() throws LexicalError, SourceReaderError, IOException {
         String input = "func void main() {;}";
         Parser parser = Utils.createParser(input);
 
@@ -121,7 +121,7 @@ public class TestBlockStatements {
     }
 
     @Test
-    public void parseBlockInvalidNotClosedBlock() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
+    public void parseBlockInvalidNotClosedBlock() throws LexicalError, SourceReaderError, IOException {
         String input = "func void main() {";
         Parser parser = Utils.createParser(input);
 
@@ -129,7 +129,7 @@ public class TestBlockStatements {
     }
 
     @Test
-    public void parseBlockInvalidNotOpenedBlock() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
+    public void parseBlockInvalidNotOpenedBlock() throws LexicalError, SourceReaderError, IOException {
         String input = "func void main() }";
         Parser parser = Utils.createParser(input);
 
@@ -137,7 +137,7 @@ public class TestBlockStatements {
     }
 
     @Test
-    public void parseIfInvalidNoCondition() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
+    public void parseIfInvalidNoCondition() throws LexicalError, SourceReaderError, IOException {
         String input = "func void main() {if () {}}";
         Parser parser = Utils.createParser(input);
 
@@ -145,7 +145,7 @@ public class TestBlockStatements {
     }
 
     @Test
-    public void parseIfInvalidDeclarationInCondition() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
+    public void parseIfInvalidDeclarationInCondition() throws LexicalError, SourceReaderError, IOException {
         String input = "func void main() {if (int x = 0;) {}}";
         Parser parser = Utils.createParser(input);
 
@@ -153,7 +153,7 @@ public class TestBlockStatements {
     }
 
     @Test
-    public void parseIfInvalidStatementNoCondition() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
+    public void parseIfInvalidStatementNoCondition() throws LexicalError, SourceReaderError, IOException {
         String input = "func void main() {if (getName();) {}}";
         Parser parser = Utils.createParser(input);
 

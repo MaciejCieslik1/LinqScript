@@ -4,7 +4,7 @@ import lexer.exceptions.LexicalError;
 import org.junit.jupiter.api.Test;
 import parser.ErrorHandler;
 import parser.Parser;
-import parser.exceptions.ErrorHandlerError;;
+import parser.exceptions.ErrorHandlerError;
 import parser.exceptions.ParserError;
 import parser.nodes.ProgramNode;
 import source_reader.exceptions.SourceReaderError;
@@ -94,7 +94,7 @@ public class TestExpressionsParser {
 
     @Test
     public void parseExpressionInvalidAbandonedIndex() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+            SourceReaderError, LexicalError {
         String input = "func void main() {int x=[0]}";
         Parser parser = Utils.createParser(input);
 
@@ -103,7 +103,7 @@ public class TestExpressionsParser {
 
     @Test
     public void parseExpressionInvalidAbandonedMethod() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+            SourceReaderError, LexicalError {
         String input = "func void main() {int x=.getName()}";
         Parser parser = Utils.createParser(input);
 
@@ -112,7 +112,7 @@ public class TestExpressionsParser {
 
     @Test
     public void parseExpressionInvalidMethodIndexMismatch() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+            SourceReaderError, LexicalError {
         String input = "func void main() {int x=.[0]}";
         Parser parser = Utils.createParser(input);
 

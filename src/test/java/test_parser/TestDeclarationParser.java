@@ -4,7 +4,7 @@ import lexer.exceptions.LexicalError;
 import org.junit.jupiter.api.Test;
 import parser.ErrorHandler;
 import parser.Parser;
-import parser.exceptions.ErrorHandlerError;;
+import parser.exceptions.ErrorHandlerError;
 import parser.exceptions.ParserError;
 import parser.nodes.ProgramNode;
 import source_reader.exceptions.SourceReaderError;
@@ -198,7 +198,7 @@ public class TestDeclarationParser {
 
     @Test
     public void parseDeclarationInvalidLValueLiteral() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+            SourceReaderError, LexicalError {
         String input = "func void main() {int 5=3;}";
         Parser parser = Utils.createParser(input);
 
@@ -207,7 +207,7 @@ public class TestDeclarationParser {
 
     @Test
     public void parseDeclarationInvalidMissingIdentifier() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+            SourceReaderError, LexicalError {
         String input = "func void main() {int =2;}";
         Parser parser = Utils.createParser(input);
 
@@ -215,7 +215,7 @@ public class TestDeclarationParser {
     }
 
     @Test
-    public void parseDeclarationInvalidCollectionIndexUsage() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
+    public void parseDeclarationInvalidCollectionIndexUsage() throws LexicalError, SourceReaderError, IOException {
         String input = "func void main() {int x[0]=2;}";
         Parser parser = Utils.createParser(input);
 
@@ -224,7 +224,7 @@ public class TestDeclarationParser {
 
     @Test
     public void parseDeclarationInvalidAbandonedType() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+            SourceReaderError, LexicalError {
         String input = "func void main() {int;}";
         Parser parser = Utils.createParser(input);
 

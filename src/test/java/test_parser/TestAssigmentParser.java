@@ -197,7 +197,7 @@ public class TestAssigmentParser {
 
     @Test
     public void parseAssigmentInvalidLValueLiteral() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+            SourceReaderError, LexicalError {
         String input = "func void main() {5=3;}";
         Parser parser = Utils.createParser(input);
 
@@ -206,7 +206,7 @@ public class TestAssigmentParser {
 
     @Test
     public void parseAssigmentInvalidMissingRightSide() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+            SourceReaderError, LexicalError {
         String input = "func void main() {x=;}";
         Parser parser = Utils.createParser(input);
 
@@ -215,7 +215,7 @@ public class TestAssigmentParser {
 
     @Test
     public void parseAssigmentInvalidMissingLeftSide() throws IOException,
-            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+            SourceReaderError, LexicalError {
         String input = "func void main() {=2;}";
         Parser parser = Utils.createParser(input);
 

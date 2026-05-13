@@ -274,6 +274,8 @@ public class Parser {
             else {
                 skipToNextStatement();
             }
+
+            errorHandler.setShouldAddError(true);
         }
 
         if (lastToken.type() != TokenType.T_R_C_BRACKET) {

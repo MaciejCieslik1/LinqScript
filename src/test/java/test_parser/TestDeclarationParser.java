@@ -28,6 +28,19 @@ public class TestDeclarationParser {
     }
 
     @Test
+    public void parseDeclarationFuncid() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
+        String input = "func void main() {funcid x=\"test\";}";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization = "Program[Function(ReturnType(Type(void)), Identifier(main), Parameters([]), Block([Statement(Declaration(Type(funcid), Identifier(x), Expression(String(test))))]))]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
     public void parseDeclarationComplex() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
         String input = "func void main() {List<int> x=[1, 2];}";
         Parser parser = Utils.createParser(input);

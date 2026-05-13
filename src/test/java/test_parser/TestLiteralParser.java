@@ -81,6 +81,19 @@ public class TestLiteralParser {
     }
 
     @Test
+    public void parseFuncidLiteral() throws IOException, SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+        String input = "func funcid main() {return \"Test\";}";
+        Parser parser = Utils.createParser(input);
+
+        ProgramNode result = parser.parse();
+        String correctVisualization = "Program[Function(ReturnType(Type(funcid)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(String(Test))))]))]";
+        ErrorHandler correctErrorHandler = new ErrorHandler();
+
+        assertEquals(correctVisualization, result.toString());
+        assertEquals(correctErrorHandler, parser.getErrorHandler());
+    }
+
+    @Test
     public void parseStringLiteral() throws IOException, SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func String main() {return \"Test\";}";
         Parser parser = Utils.createParser(input);

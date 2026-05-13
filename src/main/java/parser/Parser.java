@@ -342,7 +342,7 @@ public class Parser {
             case T_FOREACH: return tryParseForEachStatement();
             case T_RETURN: return tryParseReturnStatement();
             case T_IDENTIFIER: return tryParseAssignment();
-            case T_INT: case T_FLOAT: case T_BOOL: case T_CHAR:
+            case T_INT: case T_FLOAT: case T_BOOL: case T_CHAR: case T_FUNCID:
             case T_STRING: case T_LIST: case T_DICT: case T_TUPLE:
                 return tryParseDeclaration();
             default: errorHandler.addError(new UnexpectedTokenError(filename, lastToken.position(),

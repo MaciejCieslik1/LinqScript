@@ -627,7 +627,8 @@ public class Parser {
                 consumeToken();
                 ExpressionNode node = parseConditionBody();
                 if (lastToken.type() != TokenType.T_R_BRACKET) {
-                    errorHandler.addError(new MissingOperandError(filename, lastToken.position(), "Expected ')'"));
+                    errorHandler.addError(new MissingOperandError(filename, lastToken.position(),
+                            "Expected ')'"));
                 }
                 consumeToken();
                 return node;
@@ -755,6 +756,7 @@ public class Parser {
             valueNode = parseConditionBody();
             if (valueNode == null) {return null;}
             valueNodes.add(valueNode);
+
             if (!Utils.isCorrectCollectionCommaOrBracket(lastToken, errorHandler, filename, '}')) {return null;}
             if (lastToken.type() == TokenType.T_COMMA) {
                 wasComma = true;
@@ -783,8 +785,7 @@ public class Parser {
 
         ExpressionNode identifierWithSuffixNode = new IdentifierNode(position, name);
 
-        while (lastToken.type() == TokenType.T_L_BRACKET || lastToken.type() == TokenType.T_L_S_BRACKET ||
-                lastToken.type() == TokenType.T_DOT) {
+        while (Utils.isTokenIdentifierManipulating(lastToken.type())) {
             if (lastToken.type() == TokenType.T_L_BRACKET) {
                 identifierWithSuffixNode = parseFunctionCall(identifierWithSuffixNode);
             }

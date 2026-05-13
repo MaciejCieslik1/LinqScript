@@ -89,4 +89,8 @@ public class Utils {
     public static boolean isTokenMultiplicative(TokenType type) {
         return type == TokenType.T_MULTIPLICATION || type == TokenType.T_DIVISION;
     }
+
+    public static boolean isTokenIdentifierManipulating(TokenType type) {
+        return type == TokenType.T_L_BRACKET || type == TokenType.T_L_S_BRACKET || type == TokenType.T_DOT;
+    }
 }

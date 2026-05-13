@@ -21,10 +21,13 @@ public class ErrorHandler {
     }
 
     public String toString() {
-        StringBuilder listRepresentation = new StringBuilder("Found " + errors.size() + " error(s):\nErrors:");
+        StringBuilder listRepresentation =
+            new StringBuilder("#######################################################\n" +
+                "Found " + errors.size() + " error(s):\nErrors:\n");
         for (ParserError error : errors) {
             listRepresentation.append(error.toString()).append("\n");
         }
+        listRepresentation.append("#######################################################\n");
         return listRepresentation.toString();
     }
 }

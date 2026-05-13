@@ -72,35 +72,28 @@ public class Parser {
                 "Missing 'func' keyword in function definition. Found: '" + lastToken.value() + "'"));
             return Optional.empty();
         }
-        System.out.println("1: " + lastToken);
         Position position = lastToken.position();
         consumeToken();
-        System.out.println("2: " + lastToken);
 
         TypeNode typeNode = parseTypeNode();
         if (typeNode == null) {
             return Optional.empty();
         }
-        System.out.println("3: " + lastToken);
 
         IdentifierNode identifierNode = parseIdentifierNode();
         if (identifierNode == null) {
             return Optional.empty();
         }
-        System.out.println("4: " + lastToken);
 
         List<ParameterNode> parameterNodes = parseParameterNodes();
         if (parameterNodes == null) {
             return Optional.empty();
         }
 
-        System.out.println("5: " + lastToken);
-
         BlockNode blockNode = parseBlockNode();
         if (blockNode == null) {
             return Optional.empty();
         }
-        System.out.println("6: " + lastToken);
         return Optional.of(new FunctionDefinitionNode(position, typeNode, identifierNode, parameterNodes,
             blockNode));
     }

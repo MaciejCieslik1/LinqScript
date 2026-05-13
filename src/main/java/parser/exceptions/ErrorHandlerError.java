@@ -16,14 +16,14 @@ public class ErrorHandlerError extends Exception {
     @Override
     public String getMessage() {
         List<ParserError> errors = errorHandler.getErrors();
-        StringBuilder errorsMessage = new StringBuilder("#######################################################");
-        String communicate = "Found " + errors.size() + " errors in file: " + filename + ", while parsing:\n\n";
+        StringBuilder errorsMessage = new StringBuilder("\n#######################################################\n");
+        String communicate = "Found " + errors.size() + " errors in file: " + filename + ", while parsing:\n";
         errorsMessage.append(communicate);
 
         for (ParserError error: errors) {
-            errorsMessage.append(error.toString());
+            errorsMessage.append(error.toString()).append("\n");
         }
-        errorsMessage.append("#######################################################");
+        errorsMessage.append("#######################################################\n");
 
         return errorsMessage.toString();
     }

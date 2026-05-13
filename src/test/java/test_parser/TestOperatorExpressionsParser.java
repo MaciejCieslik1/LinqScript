@@ -582,146 +582,102 @@ public class TestOperatorExpressionsParser {
         assertEquals(correctErrorHandler, parser.getErrorHandler());
     }
 
-//    @Test
-//    public void parseExpressionInvalidMissingOperand() throws IOException, SourceReaderError,
-//            LexicalError, ParserError, ErrorHandlerError {
-//        String input = "5 + ;";
-//        Parser parser = Utils.createParser(input);
-//
-//        parser.parse();
-//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-//        assertInstanceOf(MissingOperandError.class, resultErrorHandler.getErrors().get(0));
-//        assertEquals("[MissingOperandError] line: 1 column: 5 "
-//                + "communicate: Missing operand after '+' operator. Found: 'EOF'", resultErrorHandler.getErrors().get(0).getMessage());
-//    }
-//
-//    @Test
-//    public void parseExpressionInvalidMissingOperandTwoOperators() throws IOException, SourceReaderError,
-//            LexicalError, ParserError, ErrorHandlerError {
-//        String input = "5 + *;";
-//        Parser parser = Utils.createParser(input);
-//
-//        parser.parse();
-//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-//        assertInstanceOf(MissingOperandError.class, resultErrorHandler.getErrors().get(0));
-//        assertEquals("[MissingOperandError] line: 1 column: 5 "
-//                + "communicate: Missing operand after '+' operator. Found: '*'", resultErrorHandler.getErrors().get(0).getMessage());
-//    }
-//
-//    @Test
-//    public void parseExpressionInvalidUnexpectedToken() throws IOException, SourceReaderError,
-//            LexicalError, ParserError, ErrorHandlerError {
-//        String input = "5 + 3 4;";
-//        Parser parser = Utils.createParser(input);
-//
-//        parser.parse();
-//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-//        assertInstanceOf(UnexpectedTokenError.class, resultErrorHandler.getErrors().get(0));
-//        assertEquals("[UnexpectedTokenError] line: 1 column: 7 "
-//                + "communicate: Unexpected token after token '3'. Found: '4'", resultErrorHandler.getErrors().get(0).getMessage());
-//    }
-//
-//    @Test
-//    public void parseExpressionInvalidMissingSemicolon() throws IOException, SourceReaderError,
-//            LexicalError, ParserError, ErrorHandlerError {
-//        String input = "5 + 3";
-//        Parser parser = Utils.createParser(input);
-//
-//        parser.parse();
-//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-//        assertInstanceOf(MissingSemicolonError.class, resultErrorHandler.getErrors().get(0));
-//        assertEquals("[MissingSemicolonError] line: 1 column: 6 "
-//                + "communicate: Missing semicolon at the end of expression/statement", resultErrorHandler.getErrors().get(0).getMessage());
-//    }
-//
-//    @Test
-//    public void parseExpressionInvalidNoExpressionInBrackets() throws IOException, SourceReaderError,
-//            LexicalError, ParserError, ErrorHandlerError {
-//        String input = "5 + ();";
-//        Parser parser = Utils.createParser(input);
-//
-//        parser.parse();
-//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-//        assertInstanceOf(NoExpressionInBracketsError.class, resultErrorHandler.getErrors().get(0));
-//        assertEquals("[NoExpressionInBracketsError] line: 1 column: 6 "
-//                + "communicate: Missing expression inside '()' brackets", resultErrorHandler.getErrors().get(0).getMessage());
-//    }
-//
-//    @Test
-//    public void parseExpressionInvalidNoExpressionInBracketsButSingleOperand() throws IOException,
-//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-//        String input = "5 + (3);";
-//        Parser parser = Utils.createParser(input);
-//
-//        parser.parse();
-//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-//        assertInstanceOf(NoExpressionInBracketsError.class, resultErrorHandler.getErrors().get(0));
-//        assertEquals("[NoExpressionInBracketsError] line: 1 column: 6 "
-//                + "communicate: Missing expression inside '()' brackets. Found: '3'", resultErrorHandler.getErrors().get(0).getMessage());
-//    }
-//
-//    @Test
-//    public void parseExpressionInvalidUnexpectedTokenSingleOperator() throws IOException,
-//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-//        String input = "5 + (+);";
-//        Parser parser = Utils.createParser(input);
-//
-//        parser.parse();
-//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-//        assertInstanceOf(UnexpectedTokenError.class, resultErrorHandler.getErrors().get(0));
-//        assertEquals("[UnexpectedTokenError] line: 1 column: 6 "
-//                + "communicate: Missing operand before operator. Found: '('", resultErrorHandler.getErrors().get(0).getMessage());
-//    }
-//
-//    @Test
-//    public void parseExpressionInvalidNotClosedBracket() throws IOException,
-//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-//        String input = "(4 - 2;";
-//        Parser parser = Utils.createParser(input);
-//
-//        parser.parse();
-//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-//        assertInstanceOf(NotClosedBracketError.class, resultErrorHandler.getErrors().get(0));
-//        assertEquals("[NotClosedBracketError] line: 1 column: 7 "
-//                + "communicate: Missing closing bracket ')'. Found: ';'", resultErrorHandler.getErrors().get(0).getMessage());
-//    }
-//
-//    @Test
-//    public void parseExpressionInvalidNotClosedBracketNestedBrackets() throws IOException,
-//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-//        String input = "(4 - (2 + 3);";
-//        Parser parser = Utils.createParser(input);
-//
-//        parser.parse();
-//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-//        assertInstanceOf(NotClosedBracketError.class, resultErrorHandler.getErrors().get(0));
-//        assertEquals("[NotClosedBracketError] line: 1 column: 6 "
-//                + "communicate: Missing closing bracket ')'. Found: '('", resultErrorHandler.getErrors().get(0).getMessage());
-//    }
-//
-//    @Test
-//    public void parseExpressionInvalidNotOpenedBracket() throws IOException,
-//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-//        String input = "4 - 2);";
-//        Parser parser = Utils.createParser(input);
-//
-//        parser.parse();
-//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-//        assertInstanceOf(NotOpenedBracketError.class, resultErrorHandler.getErrors().get(0));
-//        assertEquals("[NotOpenedBracketError] line: 1 column: 6 "
-//                + "communicate: Missing opening bracket '('", resultErrorHandler.getErrors().get(0).getMessage());
-//    }
-//
-//    @Test
-//    public void parseExpressionInvalidNotOpenedBracketNestedBrackets() throws IOException,
-//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-//        String input = "(4 * 4) - 2);";
-//        Parser parser = Utils.createParser(input);
-//
-//        parser.parse();
-//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-//        assertInstanceOf(NotOpenedBracketError.class, resultErrorHandler.getErrors().get(0));
-//        assertEquals("[NotOpenedBracketError] line: 1 column: 12 "
-//                + "communicate: Missing opening bracket '('" , resultErrorHandler.getErrors().get(0).getMessage());
-//    }
+    @Test
+    public void parseExpressionInvalidMissingOperand() throws IOException, SourceReaderError,
+            LexicalError, ParserError, ErrorHandlerError {
+        String input = "5 + ;";
+        Parser parser = Utils.createParser(input);
+
+        assertThrows(ErrorHandlerError.class, parser::parse);
+    }
+
+    @Test
+    public void parseExpressionInvalidMissingOperandTwoOperators() throws IOException, SourceReaderError,
+            LexicalError, ParserError, ErrorHandlerError {
+        String input = "5 + *;";
+        Parser parser = Utils.createParser(input);
+
+        assertThrows(ErrorHandlerError.class, parser::parse);
+    }
+
+    @Test
+    public void parseExpressionInvalidUnexpectedToken() throws IOException, SourceReaderError,
+            LexicalError, ParserError, ErrorHandlerError {
+        String input = "5 + 3 4;";
+        Parser parser = Utils.createParser(input);
+
+        assertThrows(ErrorHandlerError.class, parser::parse);
+    }
+
+    @Test
+    public void parseExpressionInvalidMissingSemicolon() throws IOException, SourceReaderError,
+            LexicalError, ParserError, ErrorHandlerError {
+        String input = "5 + 3";
+        Parser parser = Utils.createParser(input);
+
+        assertThrows(ErrorHandlerError.class, parser::parse);
+    }
+
+    @Test
+    public void parseExpressionInvalidNoExpressionInBrackets() throws IOException, SourceReaderError,
+            LexicalError, ParserError, ErrorHandlerError {
+        String input = "5 + ();";
+        Parser parser = Utils.createParser(input);
+
+        assertThrows(ErrorHandlerError.class, parser::parse);
+    }
+
+    @Test
+    public void parseExpressionInvalidNoExpressionInBracketsButSingleOperand() throws IOException,
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+        String input = "5 + (3);";
+        Parser parser = Utils.createParser(input);
+
+        assertThrows(ErrorHandlerError.class, parser::parse);
+    }
+
+    @Test
+    public void parseExpressionInvalidUnexpectedTokenSingleOperator() throws IOException,
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+        String input = "5 + (+);";
+        Parser parser = Utils.createParser(input);
+
+        assertThrows(ErrorHandlerError.class, parser::parse);
+    }
+
+    @Test
+    public void parseExpressionInvalidNotClosedBracket() throws IOException,
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+        String input = "(4 - 2;";
+        Parser parser = Utils.createParser(input);
+
+        assertThrows(ErrorHandlerError.class, parser::parse);
+    }
+
+    @Test
+    public void parseExpressionInvalidNotClosedBracketNestedBrackets() throws IOException,
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+        String input = "(4 - (2 + 3);";
+        Parser parser = Utils.createParser(input);
+
+        assertThrows(ErrorHandlerError.class, parser::parse);
+    }
+
+    @Test
+    public void parseExpressionInvalidNotOpenedBracket() throws IOException,
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+        String input = "4 - 2);";
+        Parser parser = Utils.createParser(input);
+
+        assertThrows(ErrorHandlerError.class, parser::parse);
+    }
+
+    @Test
+    public void parseExpressionInvalidNotOpenedBracketNestedBrackets() throws IOException,
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+        String input = "(4 * 4) - 2);";
+        Parser parser = Utils.createParser(input);
+
+        assertThrows(ErrorHandlerError.class, parser::parse);
+    }
 }

@@ -10,8 +10,7 @@ import source_reader.exceptions.SourceReaderError;
 
 import java.io.IOException;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class TestBlockStatements {
     @Test
@@ -105,87 +104,59 @@ public class TestBlockStatements {
         assertEquals(correctErrorHandler, parser.getErrorHandler());
     }
 
-//    @Test
-//    public void parseBlockInvalidSingleLiteral() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
-//        String input = "func void main() {2;}";
-//        Parser parser = Utils.createParser(input);
-//
-//        parser.parse();
-//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-//        assertInstanceOf(UnexpectedTokenError.class, resultErrorHandler.getErrors().get(0));
-//        assertEquals("[UnexpectedTokenError] line: 1 column: 19 communicate: Abandoned literal. " +
-//            "Found: '2'", resultErrorHandler.getErrors().get(0).getMessage());
-//    }
-//
-//    @Test
-//    public void parseBlockInvalidSingleSemicolon() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
-//        String input = "func void main() {;}";
-//        Parser parser = Utils.createParser(input);
-//
-//        parser.parse();
-//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-//        assertInstanceOf(UnexpectedTokenError.class, resultErrorHandler.getErrors().get(0));
-//        assertEquals("[UnexpectedTokenError] line: 1 column: 19 communicate: No statement found " +
-//                "before ';'.", resultErrorHandler.getErrors().get(0).getMessage());
-//    }
-//
-//    @Test
-//    public void parseBlockInvalidNotClosedBlock() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
-//        String input = "func void main() {";
-//        Parser parser = Utils.createParser(input);
-//
-//        parser.parse();
-//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-//        assertInstanceOf(NotClosedBracketError.class, resultErrorHandler.getErrors().get(0));
-//        assertEquals("[NotClosedBracketError] line: 1 column: 19 communicate: Block not closed. " +
-//                "Found: 'EOF'.", resultErrorHandler.getErrors().get(0).getMessage());
-//    }
-//
-//    @Test
-//    public void parseBlockInvalidNotOpenedBlock() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
-//        String input = "func void main() }";
-//        Parser parser = Utils.createParser(input);
-//
-//        parser.parse();
-//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-//        assertInstanceOf(NotOpenedBracketError.class, resultErrorHandler.getErrors().get(0));
-//        assertEquals("[NotOpenedBracketError] line: 1 column: 18 communicate: Block not opened " +
-//                "before closing. Found: '}'.", resultErrorHandler.getErrors().get(0).getMessage());
-//    }
-//
-//    @Test
-//    public void parseIfInvalidNoCondition() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
-//        String input = "func void main() {if () {}}";
-//        Parser parser = Utils.createParser(input);
-//
-//        parser.parse();
-//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-//        assertInstanceOf(MissingOperandError.class, resultErrorHandler.getErrors().get(0));
-//        assertEquals("[MissingOperandError] line: 1 column: 23 communicate: Empty condition " +
-//                "in if statement. Found: ')'.", resultErrorHandler.getErrors().get(0).getMessage());
-//    }
-//
-//    @Test
-//    public void parseIfInvalidDeclarationInCondition() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
-//        String input = "func void main() {if (int x = 0;) {}}";
-//        Parser parser = Utils.createParser(input);
-//
-//        parser.parse();
-//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-//        assertInstanceOf(UnexpectedTokenError.class, resultErrorHandler.getErrors().get(0));
-//        assertEquals("[UnexpectedTokenError] line: 1 column: 23 communicate: Unexpected token " +
-//                "as condition. Found: 'int'.", resultErrorHandler.getErrors().get(0).getMessage());
-//    }
-//
-//    @Test
-//    public void parseIfInvalidStatementNoCondition() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
-//        String input = "func void main() {if (getName();) {}}";
-//        Parser parser = Utils.createParser(input);
-//
-//        parser.parse();
-//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-//        assertInstanceOf(StatementAsConditionError.class, resultErrorHandler.getErrors().get(0));
-//        assertEquals("[StatementAsConditionError] line: 1 column: 32 communicate: Statement instead" +
-//                "of condition. Found: ';'.", resultErrorHandler.getErrors().get(0).getMessage());
-//    }
+    @Test
+    public void parseBlockInvalidSingleLiteral() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
+        String input = "func void main() {2;}";
+        Parser parser = Utils.createParser(input);
+
+        assertThrows(ErrorHandlerError.class, parser::parse);
+    }
+
+    @Test
+    public void parseBlockInvalidSingleSemicolon() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
+        String input = "func void main() {;}";
+        Parser parser = Utils.createParser(input);
+
+        assertThrows(ErrorHandlerError.class, parser::parse);
+    }
+
+    @Test
+    public void parseBlockInvalidNotClosedBlock() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
+        String input = "func void main() {";
+        Parser parser = Utils.createParser(input);
+
+        assertThrows(ErrorHandlerError.class, parser::parse);
+    }
+
+    @Test
+    public void parseBlockInvalidNotOpenedBlock() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
+        String input = "func void main() }";
+        Parser parser = Utils.createParser(input);
+
+        assertThrows(ErrorHandlerError.class, parser::parse);
+    }
+
+    @Test
+    public void parseIfInvalidNoCondition() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
+        String input = "func void main() {if () {}}";
+        Parser parser = Utils.createParser(input);
+
+        assertThrows(ErrorHandlerError.class, parser::parse);
+    }
+
+    @Test
+    public void parseIfInvalidDeclarationInCondition() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
+        String input = "func void main() {if (int x = 0;) {}}";
+        Parser parser = Utils.createParser(input);
+
+        assertThrows(ErrorHandlerError.class, parser::parse);
+    }
+
+    @Test
+    public void parseIfInvalidStatementNoCondition() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
+        String input = "func void main() {if (getName();) {}}";
+        Parser parser = Utils.createParser(input);
+
+        assertThrows(ErrorHandlerError.class, parser::parse);
+    }
 }

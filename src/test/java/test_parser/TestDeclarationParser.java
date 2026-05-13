@@ -4,10 +4,8 @@ import lexer.exceptions.LexicalError;
 import org.junit.jupiter.api.Test;
 import parser.ErrorHandler;
 import parser.Parser;
-import parser.exceptions.ErrorHandlerError;
-import parser.exceptions.NotIdentifierError;
+import parser.exceptions.ErrorHandlerError;;
 import parser.exceptions.ParserError;
-import parser.exceptions.UnexpectedTokenError;
 import parser.nodes.ProgramNode;
 import source_reader.exceptions.SourceReaderError;
 
@@ -185,54 +183,38 @@ public class TestDeclarationParser {
         assertEquals(correctErrorHandler, parser.getErrorHandler());
     }
 
-//    @Test
-//    public void parseDeclarationInvalidLValueLiteral() throws IOException,
-//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-//        String input = "func void main() {int 5=3;}";
-//        Parser parser = Utils.createParser(input);
-//
-//        parser.parse();
-//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-//        assertInstanceOf(NotIdentifierError.class, resultErrorHandler.getErrors().get(0));
-//        assertEquals("[[NotIdentifierError] line: 1 column: 23 communicate: Cannot declare literal, " +
-//                "identifier needed. Found: '5']", resultErrorHandler.getErrors().get(0).getMessage());
-//    }
-//
-//    @Test
-//    public void parseDeclarationInvalidMissingIdentifier() throws IOException,
-//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-//        String input = "func void main() {int =2;}";
-//        Parser parser = Utils.createParser(input);
-//
-//        parser.parse();
-//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-//        assertInstanceOf(NotIdentifierError.class, resultErrorHandler.getErrors().get(0));
-//        assertEquals("[UnexpectedTokenError] line: 1 column: 23 communicate: Unexpected token occurred. " +
-//                "Found: '='", resultErrorHandler.getErrors().get(0).getMessage());
-//    }
-//
-//    @Test
-//    public void parseDeclarationInvalidCollectionIndexUsage() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
-//        String input = "func void main() {int x[0]=2;}";
-//        Parser parser = Utils.createParser(input);
-//
-//        parser.parse();
-//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-//        assertInstanceOf(UnexpectedTokenError.class, resultErrorHandler.getErrors().get(0));
-//        assertEquals("[UnexpectedTokenError] line: 1 column: 24 communicate: Cannot declare " +
-//            " collection's element as identifier. Found: '['", resultErrorHandler.getErrors().get(0).getMessage());
-//    }
-//
-//    @Test
-//    public void parseDeclarationInvalidAbandonedType() throws IOException,
-//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-//        String input = "func void main() {int;}";
-//        Parser parser = Utils.createParser(input);
-//
-//        parser.parse();
-//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-//        assertInstanceOf(NotIdentifierError.class, resultErrorHandler.getErrors().get(0));
-//        assertEquals("[NotIdentifierError] line: 1 column: 23 communicate: Missing identifier after type. " +
-//                "Found: ';'", resultErrorHandler.getErrors().get(0).getMessage());
-//    }
+    @Test
+    public void parseDeclarationInvalidLValueLiteral() throws IOException,
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+        String input = "func void main() {int 5=3;}";
+        Parser parser = Utils.createParser(input);
+
+        assertThrows(ErrorHandlerError.class, parser::parse);
+    }
+
+    @Test
+    public void parseDeclarationInvalidMissingIdentifier() throws IOException,
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+        String input = "func void main() {int =2;}";
+        Parser parser = Utils.createParser(input);
+
+        assertThrows(ErrorHandlerError.class, parser::parse);
+    }
+
+    @Test
+    public void parseDeclarationInvalidCollectionIndexUsage() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
+        String input = "func void main() {int x[0]=2;}";
+        Parser parser = Utils.createParser(input);
+
+        assertThrows(ErrorHandlerError.class, parser::parse);
+    }
+
+    @Test
+    public void parseDeclarationInvalidAbandonedType() throws IOException,
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+        String input = "func void main() {int;}";
+        Parser parser = Utils.createParser(input);
+
+        assertThrows(ErrorHandlerError.class, parser::parse);
+    }
 }

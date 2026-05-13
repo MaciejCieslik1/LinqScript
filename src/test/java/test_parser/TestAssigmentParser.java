@@ -195,55 +195,30 @@ public class TestAssigmentParser {
         assertEquals(correctErrorHandler, parser.getErrorHandler());
     }
 
-//    @Test
-//    public void parseAssigmentInvalidLValueLiteral() throws IOException,
-//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-//        String input = "func void main() {5=3;}";
-//        Parser parser = Utils.createParser(input);
-//
-//        parser.parse();
-//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-//        assertInstanceOf(InvalidLeftPartOfAssignmentError.class, resultErrorHandler.getErrors().get(0));
-//        assertEquals("[InvalidLeftPartOfAssignmentError] line: 1 column: 19 "
-//                + "communicate: Cannot assign value to the literal. Found: '5'", resultErrorHandler.getErrors().get(0).getMessage());
-//    }
-//
-//    @Test
-//    public void parseAssigmentInvalidLValueFuncCall() throws IOException,
-//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-//        String input = "func void main() {getName()=3;}";
-//        Parser parser = Utils.createParser(input);
-//
-//        parser.parse();
-//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-//        assertInstanceOf(InvalidLeftPartOfAssignmentError.class, resultErrorHandler.getErrors().get(0));
-//        assertEquals("[InvalidLeftPartOfAssignmentError] line: 1 column: 19 "
-//                + "communicate: Cannot assign value to the function call. Found: 'getName'", resultErrorHandler.getErrors().get(0).getMessage());
-//    }
-//
-//    @Test
-//    public void parseAssigmentInvalidMissingRightSide() throws IOException,
-//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-//        String input = "func void main() {x=;}";
-//        Parser parser = Utils.createParser(input);
-//
-//        parser.parse();
-//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-//        assertInstanceOf(MissingOperandError.class, resultErrorHandler.getErrors().get(0));
-//        assertEquals("[MissingOperandError] line: 1 column: 21 "
-//                + "communicate: Cannot find right side of assignment. Found: ';'", resultErrorHandler.getErrors().get(0).getMessage());
-//    }
-//
-//    @Test
-//    public void parseAssigmentInvalidMissingLeftSide() throws IOException,
-//            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-//        String input = "func void main() {=2;}";
-//        Parser parser = Utils.createParser(input);
-//
-//        parser.parse();
-//        ErrorHandler resultErrorHandler = parser.getErrorHandler();
-//        assertInstanceOf(UnexpectedTokenError.class, resultErrorHandler.getErrors().get(0));
-//        assertEquals("[UnexpectedTokenError] line: 1 column: 19 communicate: Unexpected token " +
-//                "occurred. Found: '='", resultErrorHandler.getErrors().get(0).getMessage());
-//    }
+    @Test
+    public void parseAssigmentInvalidLValueLiteral() throws IOException,
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+        String input = "func void main() {5=3;}";
+        Parser parser = Utils.createParser(input);
+
+        assertThrows(ErrorHandlerError.class, parser::parse);
+    }
+
+    @Test
+    public void parseAssigmentInvalidMissingRightSide() throws IOException,
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+        String input = "func void main() {x=;}";
+        Parser parser = Utils.createParser(input);
+
+        assertThrows(ErrorHandlerError.class, parser::parse);
+    }
+
+    @Test
+    public void parseAssigmentInvalidMissingLeftSide() throws IOException,
+            SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
+        String input = "func void main() {=2;}";
+        Parser parser = Utils.createParser(input);
+
+        assertThrows(ErrorHandlerError.class, parser::parse);
+    }
 }

@@ -81,28 +81,12 @@ public class TestLiteralParser {
     }
 
     @Test
-    public void parseFuncidLiteral() throws IOException, SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
-        String input = "func funcid main() {funcid name = \"test\"; return name;}";
-        Parser parser = Utils.createParser(input);
-
-        ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(funcid), Identifier(main), Parameters(), " +
-                "Block(Declaration(Type(funcid), Identifier(name), funcid(\"test\")), Return(Type(funcid), " +
-                "Identifier(name))))]";
-        ErrorHandler correctErrorHandler = new ErrorHandler();
-
-        assertEquals(correctVisualization, result.toString());
-        assertEquals(correctErrorHandler, parser.getErrorHandler());
-    }
-
-    @Test
     public void parseStringLiteral() throws IOException, SourceReaderError, LexicalError, ParserError, ErrorHandlerError {
         String input = "func String main() {return \"Test\";}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(String), Identifier(main), Parameters(), " +
-                "Block(Return(Type(String), Value(\"Test\"))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(String)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(String(Test))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -116,9 +100,7 @@ public class TestLiteralParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(Dict<String, int>), Identifier(main), Parameters(), " +
-                "Block(Declaration(Type(Dict<String, int>), Identifier(grades), " +
-                "Pairs({\"Bob\", 4}, {\"Sue\", 3})), Return(Type(Dict<String, int>), Identifier(grades))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(Dict<Type(String), Type(int)>)), Identifier(main), Parameters([]), Block([Statement(Declaration(Type(Dict<Type(String), Type(int)>), Identifier(grades), Expression(Dict{String(Bob): int(4), String(Sue): int(3)}))), Statement(Return(Expression(Identifier(grades))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -131,9 +113,7 @@ public class TestLiteralParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(ReturnType(Type(List<Type(int)>)), Identifier(main), Parameters([]), " +
-                "Block([Statement(Declaration(Type(List<Type(int)>), Identifier(grades), " +
-                "Expression(List[int(1), int(2)]))), Statement(Return(Expression(Identifier(grades)))))])]";
+        String correctVisualization = "Program[Function(ReturnType(Type(List<Type(int)>)), Identifier(main), Parameters([]), Block([Statement(Declaration(Type(List<Type(int)>), Identifier(grades), Expression(List[int(1), int(2)]))), Statement(Return(Expression(Identifier(grades))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());

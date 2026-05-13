@@ -98,6 +98,7 @@ public class Parser {
         if (blockNode == null) {
             return Optional.empty();
         }
+        System.out.println("6: " + lastToken);
         return Optional.of(new FunctionDefinitionNode(position, typeNode, identifierNode, parameterNodes,
             blockNode));
     }
@@ -140,28 +141,27 @@ public class Parser {
             case T_BOOL -> "bool";
             case T_VOID -> "void";
             case T_FUNCID -> "funcid";
+            case T_STRING -> "String";
             default -> null;
         };
-        consumeToken();
+        if (typeName != null) {
+            consumeToken();
+        }
 
         return new PrimaryTypeNode(position, typeName);
     }
 
     private TypeNode findComplexTypeNode(TokenType type) throws LexicalError, SourceReaderError, IOException {
+        consumeToken();
+
         TypeNode typeNode =  switch (type) {
-            case T_STRING -> parseStringTypeNode();
             case T_LIST -> parseListTypeNode();
             case T_TUPLE -> parseTupleTypeNode();
             case T_DICT -> parseDictTypeNode();
             default -> null;
         };
         consumeToken();
-
         return typeNode;
-    }
-
-    private TypeNode parseStringTypeNode() {
-        return new PrimaryTypeNode(lastToken.position(), "String");
     }
 
     private ListTypeNode parseListTypeNode() throws LexicalError, SourceReaderError, IOException {
@@ -178,11 +178,11 @@ public class Parser {
 
     private TupleTypeNode parseTupleTypeNode() throws LexicalError, SourceReaderError, IOException {
         if (!Utils.isCorrectCollectionBeginning(lastToken, errorHandler, filename)) {return null;}
+        consumeToken();
 
         TypeNode typeNode;
         List<TypeNode> parsedTupleTypeNodes = new ArrayList<>();
 
-        consumeToken();
         while (lastToken.type() != TokenType.T_GREATER) {
             typeNode = parseTypeNode();
             if (typeNode == null) {return null;}
@@ -197,24 +197,21 @@ public class Parser {
     }
 
     private DictTypeNode parseDictTypeNode() throws LexicalError, SourceReaderError, IOException {
-        if (Utils.isCorrectCollectionBeginning(lastToken, errorHandler, filename)) {return null;}
+        if (!Utils.isCorrectCollectionBeginning(lastToken, errorHandler, filename)) {return null;}
+        consumeToken();
 
         TypeNode parsedKeyTypeNode;
         TypeNode parsedValueTypeNode;
 
-        consumeToken();
         parsedKeyTypeNode = parseTypeNode();
         if (parsedKeyTypeNode == null) {return null;}
-
-        consumeToken();
         if (!Utils.isCorrectCollectionComma(lastToken, errorHandler, filename)) {return null;}
-
         consumeToken();
+
         parsedValueTypeNode = parseTypeNode();
         if (parsedValueTypeNode == null) {return null;}
 
-        consumeToken();
-        if (Utils.isCorrectCollectionEnding(lastToken, errorHandler, filename)) {return null;}
+        if (!Utils.isCorrectCollectionEnding(lastToken, errorHandler, filename)) {return null;}
 
         return new DictTypeNode(lastToken.position(), parsedKeyTypeNode, parsedValueTypeNode);
     }
@@ -282,7 +279,6 @@ public class Parser {
             else {
                 skipToNextStatement();
             }
-            System.out.println(statementNodeOpt);
         }
 
         if (lastToken.type() != TokenType.T_R_C_BRACKET) {
@@ -312,7 +308,6 @@ public class Parser {
 
     private Optional<StatementNode> tryParseStatement() throws LexicalError, SourceReaderError, IOException {
         TokenType type = lastToken.type();
-        System.out.println("X: " + lastToken);
 
         switch(type) {
             case T_IF: return tryParseIfStatement();
@@ -690,6 +685,7 @@ public class Parser {
         ExpressionNode valueNode;
         List<ExpressionNode> keyNodes = new ArrayList<>();
         List<ExpressionNode> valueNodes = new ArrayList<>();
+
         while (lastToken.type() != TokenType.T_R_C_BRACKET) {
             keyNode = parseConditionBody();
             if (keyNode == null) {return null;}
@@ -705,8 +701,11 @@ public class Parser {
             valueNodes.add(valueNode);
 
             if (!Utils.isCorrectCollectionCommaOrBracket(lastToken, errorHandler, filename, '}')) {return null;}
-            consumeToken();
+            if (lastToken.type() == TokenType.T_COMMA) {
+                consumeToken();
+            }
         }
+        consumeToken();
 
         return new DictNode(position, keyNodes, valueNodes);
     }
@@ -879,9 +878,8 @@ public class Parser {
 
     private Optional<StatementNode> tryParseDeclaration() throws LexicalError, SourceReaderError, IOException {
         Position position = lastToken.position();
-        System.out.println("X: " + lastToken);
+
         TypeNode typeNode = parseTypeNode();
-        System.out.println("typeNode: " + typeNode);
         if (typeNode == null) {return Optional.empty();}
 
         IdentifierNode identifierNode = parseIdentifierNode();
@@ -892,7 +890,7 @@ public class Parser {
 
         ExpressionNode rightNode = parseConditionBody();
         if (rightNode == null) return Optional.empty();
-
+        System.out.println(lastToken);
         if (!Utils.isCorrectSemicolon(lastToken, errorHandler, filename)) {return Optional.empty();}
         consumeToken();
 

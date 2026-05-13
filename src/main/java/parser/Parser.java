@@ -101,7 +101,6 @@ public class Parser {
             return Optional.empty();
         }
         System.out.println("6: " + lastToken);
-        System.out.println("block: " + blockNode);
         return Optional.of(new FunctionDefinitionNode(position, typeNode, identifierNode, parameterNodes,
             blockNode));
     }
@@ -340,10 +339,12 @@ public class Parser {
         ExpressionNode elifConditionNode;
         List<BlockNode> elifBlockNodes = new ArrayList<>();
         BlockNode elifBlockNode;
-        BlockNode elseBlockNode = null;
+        BlockNode elseBlockNode = new BlockNode(null, List.of());
 
         if (lastToken.type() == TokenType.T_ELIF) {
             while (lastToken.type() == TokenType.T_ELIF) {
+                consumeToken();
+
                 elifConditionNode = parseCondition();
                 if (elifConditionNode == null) {
                     return Optional.empty();
@@ -361,6 +362,8 @@ public class Parser {
                 errorHandler.addError(new MissingElseStatementError(filename, lastToken.position(),
                     "Missing else keyword after elif block. Found: '" +  lastToken.value() + "'"));
             }
+            consumeToken();
+
             elseBlockNode = parseBlockNode();
             if (elseBlockNode == null) {return Optional.empty();}
         }
@@ -373,6 +376,7 @@ public class Parser {
         if (!Utils.isCorrectConditionBeginning(lastToken, errorHandler, filename)) {
             return null;
         }
+        consumeToken();
 
         ExpressionNode conditionNode = parseConditionBody();
         if (conditionNode == null) {return null;}
@@ -453,7 +457,7 @@ public class Parser {
         if (!Utils.isCorrectSelectLinq(lastToken, errorHandler, filename)) {return null;}
         consumeToken();
         ExpressionNode selectResult = parseSelectBody();
-        System.out.println("expression after: " + selectResult);
+
 
         return new LinqQueryNode(position, aliasNode, secondAliasNode, dataSourceNode, whereClauseNode,
             orderByClauseNode, ascending, takeNode, selectResult);
@@ -490,7 +494,6 @@ public class Parser {
             expressions.add(parseLogicalOr());
         }
 
-        System.out.println("expressionist: " + expressions);
         return new ExpressionListNode(position, expressions);
     }
 
@@ -811,7 +814,7 @@ public class Parser {
         Position position = lastToken.position();
         consumeToken();
 
-        ExpressionNode conditionNode = parseCondition();
+        ExpressionNode conditionNode = parseConditionBody();
         if (conditionNode == null) {return Optional.empty();}
 
         BlockNode blockNode = parseBlockNode();
@@ -836,7 +839,7 @@ public class Parser {
         if(!Utils.isCorrectInKeywordToken(lastToken, errorHandler, filename)) {return Optional.empty();}
         consumeToken();
 
-        ExpressionNode expressionNode = parseCondition();
+        ExpressionNode expressionNode = parseConditionBody();
         if (expressionNode == null) {return Optional.empty();}
 
         if(!Utils.isCorrectConditionEnding(lastToken, errorHandler, filename)) {return Optional.empty();}
@@ -851,11 +854,9 @@ public class Parser {
     private Optional<StatementNode> tryParseReturnStatement() throws LexicalError, SourceReaderError, IOException {
         Position position = lastToken.position();
         consumeToken();
-        System.out.println(lastToken);
 
         ExpressionNode expressionNode = parseConditionBody();
         if (expressionNode == null) {return Optional.empty();}
-        System.out.println(expressionNode);
 
         if(!Utils.isCorrectSemicolon(lastToken, errorHandler, filename)) {return Optional.empty();}
         consumeToken();

@@ -68,8 +68,11 @@ public class Parser {
     private Optional<FunctionDefinitionNode> tryParseFunctionDefinition() throws IOException,
             SourceReaderError, LexicalError {
         if (lastToken.type() != TokenType.T_FUNCTION) {
-            errorHandler.addError(new MissingOperandError(filename, lastToken.position(),
-                "Missing 'func' keyword in function definition. Found: '" + lastToken.value() + "'"));
+            if (errorHandler.getErrors().isEmpty()) {
+                errorHandler.addError(new MissingOperandError(filename, lastToken.position(),
+                    "Missing 'func' keyword in function definition. Found: '" + lastToken.value() + "'"));
+            }
+            consumeToken();
             return Optional.empty();
         }
         Position position = lastToken.position();
@@ -177,16 +180,28 @@ public class Parser {
 
         TypeNode typeNode;
         List<TypeNode> parsedTupleTypeNodes = new ArrayList<>();
+        boolean wasComma = false;
+        Position lastCommaPosition = lastToken.position();
 
-        while (lastToken.type() != TokenType.T_GREATER) {
+        while (lastToken.type() != TokenType.T_GREATER ) {
             typeNode = parseTypeNode();
             if (typeNode == null) {return null;}
             parsedTupleTypeNodes.add(typeNode);
 
             if (!Utils.isCorrectCollectionCommaOrGreater(lastToken, errorHandler, filename)) {return null;}
-            if (lastToken.type() != TokenType.T_GREATER) {
+            if (lastToken.type() == TokenType.T_COMMA) {
+                wasComma = true;
+                lastCommaPosition = lastToken.position();
                 consumeToken();
             }
+            else {
+                wasComma = false;
+            }
+        }
+        if (wasComma) {
+            errorHandler.addError(new CollectionConstructionError(filename, lastCommaPosition,
+                    "Additional, wrong comma at the end of collection"));
+            return null;
         }
         return new TupleTypeNode(lastToken.position(), parsedTupleTypeNodes);
     }
@@ -273,9 +288,8 @@ public class Parser {
             }
             else {
                 skipToNextStatement();
+                errorHandler.setShouldAddError(true);
             }
-
-            errorHandler.setShouldAddError(true);
         }
 
         if (lastToken.type() != TokenType.T_R_C_BRACKET) {
@@ -655,7 +669,10 @@ public class Parser {
     private List<ExpressionNode> parseCollectionLiteral(TokenType collectionEndingType, char collectionEnding) throws LexicalError, SourceReaderError, IOException {
         ExpressionNode argumentNode;
         List<ExpressionNode> argumentNodes = new ArrayList<>();
-        while (lastToken.type() != collectionEndingType) {
+        boolean wasComma = false;
+        Position lastCommaPosition = lastToken.position();
+
+        while (lastToken.type() != collectionEndingType || argumentNodes.isEmpty()) {
             argumentNode = parseConditionBody();
             if (argumentNode == null) {return null;}
             argumentNodes.add(argumentNode);
@@ -664,9 +681,18 @@ public class Parser {
                 return null;
             }
             if (lastToken.type() == TokenType.T_COMMA) {
+                wasComma = true;
+                lastCommaPosition = lastToken.position();
                 consumeToken();
             }
-
+            else {
+                wasComma = false;
+            }
+        }
+        if (wasComma) {
+            errorHandler.addError(new CollectionConstructionError(filename, lastCommaPosition,
+                "Additional, wrong comma at the end of collection"));
+            return null;
         }
         return argumentNodes;
     }
@@ -692,6 +718,8 @@ public class Parser {
         ExpressionNode valueNode;
         List<ExpressionNode> keyNodes = new ArrayList<>();
         List<ExpressionNode> valueNodes = new ArrayList<>();
+        boolean wasComma = false;
+        Position lastCommaPosition = lastToken.position();
 
         while (lastToken.type() != TokenType.T_R_C_BRACKET) {
             keyNode = parseConditionBody();
@@ -706,11 +734,20 @@ public class Parser {
             valueNode = parseConditionBody();
             if (valueNode == null) {return null;}
             valueNodes.add(valueNode);
-
             if (!Utils.isCorrectCollectionCommaOrBracket(lastToken, errorHandler, filename, '}')) {return null;}
             if (lastToken.type() == TokenType.T_COMMA) {
+                wasComma = true;
+                lastCommaPosition = lastToken.position();
                 consumeToken();
             }
+            else {
+                wasComma = false;
+            }
+        }
+        if (wasComma) {
+            errorHandler.addError(new CollectionConstructionError(filename, lastCommaPosition,
+                    "Additional, wrong comma at the end of collection"));
+            return null;
         }
         consumeToken();
 

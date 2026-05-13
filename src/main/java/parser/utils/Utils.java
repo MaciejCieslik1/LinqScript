@@ -287,7 +287,8 @@ public class Utils {
             return false;
         }
         else if (type != TokenType.T_COMMA) {
-            if (collectionType == null) {
+            if (collectionType == null || (type != TokenType.T_R_BRACKET && type != TokenType.T_R_S_BRACKET &&
+                    type != TokenType.T_R_C_BRACKET  && type != TokenType.T_GREATER)) {
                 errorHandler.addError(new CollectionConstructionError(filename, position,
                         "Expected ',' to separate types in collection. Found: '" + value + "'."));
                 return false;

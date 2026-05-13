@@ -26,6 +26,6 @@ public class AssignmentNode extends StatementNode {
 
     @Override
     public String toString() {
-        return "Assignment(Expression(" + leftNode.toString() + "), Expression(" + rightNode.toString() + "))";
+        return "Assignment(ExpressionLeft(" + leftNode.toString() + "), ExpressionRight(" + rightNode.toString() + "))";
     }
 }

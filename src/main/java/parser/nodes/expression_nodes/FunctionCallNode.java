@@ -31,6 +31,6 @@ public class FunctionCallNode extends ExpressionNode {
             listRepresentation.append(expression.toString()).append(", ");
         }
         return "FunctionCall(LeftSide(" + target.toString() + "), Arguments([" +
-            listRepresentation.substring(0, listRepresentation.length() - 2) + "])";
+            listRepresentation.substring(0, listRepresentation.length() - 2) + "]))";
     }
 }

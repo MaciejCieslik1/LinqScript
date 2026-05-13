@@ -627,7 +627,7 @@ public class Parser {
                 return new StringLitNode(position, stringValue);
 
             case T_BOOL_LIT_FALSE: case T_BOOL_LIT_TRUE:
-                boolean boolValue = (boolean) lastToken.value();
+                boolean boolValue = lastToken.type() == TokenType.T_BOOL_LIT_TRUE;
                 consumeToken();
                 return new BoolLitNode(position, boolValue);
 

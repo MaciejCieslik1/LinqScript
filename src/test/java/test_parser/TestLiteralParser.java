@@ -21,8 +21,7 @@ public class TestLiteralParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(bool), Identifier(main), Parameters(), " +
-            "Block(Return(Type(bool), Value(true))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(bool)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(bool(true))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -35,8 +34,7 @@ public class TestLiteralParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(bool), Identifier(main), Parameters(), " +
-                "Block(Return(Type(bool), Value(false))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(bool)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(bool(false))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -49,8 +47,7 @@ public class TestLiteralParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(int), Identifier(main), Parameters(), " +
-                "Block(Return(Type(int), Value(523))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(int(523))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -63,8 +60,7 @@ public class TestLiteralParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(Type(float), Identifier(main), Parameters(), " +
-                "Block(Return(Type(float), Value(123.13))))]";
+        String correctVisualization = "Program[Function(ReturnType(Type(float)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(float(123.13))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -77,7 +73,7 @@ public class TestLiteralParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(ReturnType(Type(char)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(char(a)))))])]";
+        String correctVisualization = "Program[Function(ReturnType(Type(char)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(char(a))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());

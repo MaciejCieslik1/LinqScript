@@ -163,19 +163,25 @@ public class Parser {
     }
 
     private ListTypeNode parseListTypeNode() throws LexicalError, SourceReaderError, IOException {
-        if (!Utils.isCorrectCollectionBeginning(lastToken, errorHandler, filename)) {return null;}
+        if (!Utils.isCorrectToken(TokenType.T_LESS, "<", lastToken, errorHandler, filename)) {
+            return null;
+        }
         consumeToken();
 
         TypeNode typeNode = parseTypeNode();
         if (typeNode == null) {return null;}
 
-        if (!Utils.isCorrectCollectionEnding(lastToken, errorHandler, filename)) {return null;}
+        if (!Utils.isCorrectToken(TokenType.T_GREATER, ">", lastToken, errorHandler, filename)) {
+            return null;
+        }
 
         return new ListTypeNode(lastToken.position(), typeNode);
     }
 
     private TupleTypeNode parseTupleTypeNode() throws LexicalError, SourceReaderError, IOException {
-        if (!Utils.isCorrectCollectionBeginning(lastToken, errorHandler, filename)) {return null;}
+        if (!Utils.isCorrectToken(TokenType.T_LESS, "<", lastToken, errorHandler, filename)) {
+            return null;
+        }
         consumeToken();
 
         TypeNode typeNode;
@@ -188,7 +194,7 @@ public class Parser {
             if (typeNode == null) {return null;}
             parsedTupleTypeNodes.add(typeNode);
 
-            if (!Utils.isCorrectCollectionCommaOrGreater(lastToken, errorHandler, filename)) {return null;}
+            if (!Utils.isCorrectCollectionCommaOrBracket(lastToken, errorHandler, filename, '>')) {return null;}
             if (lastToken.type() == TokenType.T_COMMA) {
                 wasComma = true;
                 lastCommaPosition = lastToken.position();
@@ -207,7 +213,9 @@ public class Parser {
     }
 
     private DictTypeNode parseDictTypeNode() throws LexicalError, SourceReaderError, IOException {
-        if (!Utils.isCorrectCollectionBeginning(lastToken, errorHandler, filename)) {return null;}
+        if (!Utils.isCorrectToken(TokenType.T_LESS, "<", lastToken, errorHandler, filename)) {
+            return null;
+        }
         consumeToken();
 
         TypeNode parsedKeyTypeNode;
@@ -215,13 +223,17 @@ public class Parser {
 
         parsedKeyTypeNode = parseTypeNode();
         if (parsedKeyTypeNode == null) {return null;}
-        if (!Utils.isCorrectCollectionComma(lastToken, errorHandler, filename)) {return null;}
+        if (!Utils.isCorrectToken(TokenType.T_COMMA, ",", lastToken, errorHandler, filename)) {
+            return null;
+        }
         consumeToken();
 
         parsedValueTypeNode = parseTypeNode();
         if (parsedValueTypeNode == null) {return null;}
 
-        if (!Utils.isCorrectCollectionEnding(lastToken, errorHandler, filename)) {return null;}
+        if (!Utils.isCorrectToken(TokenType.T_GREATER, ">", lastToken, errorHandler, filename)) {
+            return null;
+        }
 
         return new DictTypeNode(lastToken.position(), parsedKeyTypeNode, parsedValueTypeNode);
     }
@@ -240,7 +252,9 @@ public class Parser {
     }
 
     private List<ParameterNode> parseParameterNodes() throws LexicalError, SourceReaderError, IOException {
-        if (!Utils.isCorrectParametersBeginning(lastToken, errorHandler, filename)) {return null;}
+        if (!Utils.isCorrectToken(TokenType.T_L_BRACKET, "(", lastToken, errorHandler, filename)) {
+            return null;
+        }
 
         consumeToken();
 
@@ -275,7 +289,9 @@ public class Parser {
     }
 
     private BlockNode parseBlockNode() throws LexicalError, SourceReaderError, IOException {
-        if (!Utils.isCorrectBlockBeginning(lastToken, errorHandler, filename)) {return null;}
+        if (!Utils.isCorrectToken(TokenType.T_L_C_BRACKET, "{", lastToken, errorHandler, filename)) {
+            return null;
+        }
         consumeToken();
 
         List<StatementNode> statementNodes = new ArrayList<>();
@@ -382,7 +398,7 @@ public class Parser {
     }
 
     private ExpressionNode parseCondition() throws LexicalError, SourceReaderError, IOException {
-        if (!Utils.isCorrectConditionBeginning(lastToken, errorHandler, filename)) {
+        if (!Utils.isCorrectToken(TokenType.T_L_BRACKET, "(", lastToken, errorHandler, filename)) {
             return null;
         }
         consumeToken();
@@ -391,7 +407,7 @@ public class Parser {
         if (conditionNode == null) {return null;}
 
 
-        if (!Utils.isCorrectConditionEnding(lastToken, errorHandler, filename)) {
+        if (!Utils.isCorrectToken(TokenType.T_R_BRACKET, ")", lastToken, errorHandler, filename)) {
             return null;
         }
         consumeToken();
@@ -419,7 +435,9 @@ public class Parser {
             secondAliasNode = parseIdentifierNode();
         }
 
-        if (!Utils.isCorrectInKeywordToken(lastToken, errorHandler, filename)) {return null;}
+        if (!Utils.isCorrectToken(TokenType.T_IN, "in", lastToken, errorHandler, filename)) {
+            return null;
+        }
         consumeToken();
 
         ExpressionNode dataSourceNode = parseLogicalOr();
@@ -463,7 +481,9 @@ public class Parser {
             takeNode = new IntLitNode(takePosition, takeValue);
         }
 
-        if (!Utils.isCorrectSelectLinq(lastToken, errorHandler, filename)) {return null;}
+        if (!Utils.isCorrectToken(TokenType.T_SELECT, "select", lastToken, errorHandler, filename)) {
+            return null;
+        }
         consumeToken();
         ExpressionNode selectResult = parseSelectBody();
 
@@ -481,7 +501,7 @@ public class Parser {
 
             consumeToken();
 
-            if (!Utils.isCorrectConditionBeginning(lastToken, errorHandler, filename)) {return null;}
+            if (!Utils.isCorrectToken(TokenType.T_L_BRACKET, "(", lastToken, errorHandler, filename)) {return null;}
             consumeToken();
 
             IdentifierNode aggregateColumnNode = null;
@@ -489,7 +509,9 @@ public class Parser {
                 aggregateColumnNode = parseIdentifierNode();
             }
 
-            if (!Utils.isCorrectConditionEnding(lastToken, errorHandler, filename)) {return null;}
+            if (!Utils.isCorrectToken(TokenType.T_R_BRACKET, ")", lastToken, errorHandler, filename)) {
+                return null;
+            }
             consumeToken();
 
             return new AggregateFunctionNode(position, type, aggregateColumnNode);
@@ -726,7 +748,7 @@ public class Parser {
             if (keyNode == null) {return null;}
             keyNodes.add(keyNode);
 
-            if (!Utils.isCorrectColon(lastToken, errorHandler, filename)) {
+            if (!Utils.isCorrectToken(TokenType.T_COLON, ":", lastToken, errorHandler, filename)) {
                 return null;
             }
             consumeToken();
@@ -784,7 +806,7 @@ public class Parser {
 
         List<ExpressionNode> argumentNodes = parseArgumentList();
 
-        if (!Utils.isCorrectConditionEnding(lastToken, errorHandler, filename)) {
+        if (!Utils.isCorrectToken(TokenType.T_R_BRACKET ,")", lastToken, errorHandler, filename)) {
             return null;
         }
         consumeToken();
@@ -813,7 +835,7 @@ public class Parser {
 
         ExpressionNode index = parseConditionBody();
 
-        if (!Utils.isCorrectConditionIndexEnding(lastToken, errorHandler, filename)) {
+        if (!Utils.isCorrectToken(TokenType.T_R_S_BRACKET ,"]", lastToken, errorHandler, filename)) {
             return null;
         }
         consumeToken();
@@ -827,14 +849,14 @@ public class Parser {
 
         IdentifierNode method = parseIdentifierNode();
 
-        if (!Utils.isCorrectConditionBeginning(lastToken, errorHandler, filename)) {
+        if (!Utils.isCorrectToken(TokenType.T_L_BRACKET ,"(", lastToken, errorHandler, filename)) {
             return null;
         }
         consumeToken();
 
         List<ExpressionNode> argumentNodes = parseArgumentList();
 
-        if (!Utils.isCorrectConditionEnding(lastToken, errorHandler, filename)) {
+        if (!Utils.isCorrectToken(TokenType.T_R_BRACKET ,")", lastToken, errorHandler, filename)) {
             return null;
         }
         consumeToken();
@@ -859,7 +881,9 @@ public class Parser {
         Position position = lastToken.position();
         consumeToken();
 
-        if(!Utils.isCorrectConditionBeginning(lastToken, errorHandler, filename)) {return Optional.empty();}
+        if(!Utils.isCorrectToken(TokenType.T_L_BRACKET ,"(", lastToken, errorHandler, filename)) {
+            return Optional.empty();
+        }
         consumeToken();
 
         TypeNode typeNode = parseTypeNode();
@@ -868,13 +892,15 @@ public class Parser {
         IdentifierNode identifierNode = parseIdentifierNode();
         if (identifierNode == null) {return Optional.empty();}
 
-        if(!Utils.isCorrectInKeywordToken(lastToken, errorHandler, filename)) {return Optional.empty();}
+        if(!Utils.isCorrectToken(TokenType.T_IN ,"in", lastToken, errorHandler, filename)) {return Optional.empty();}
         consumeToken();
 
         ExpressionNode expressionNode = parseConditionBody();
         if (expressionNode == null) {return Optional.empty();}
 
-        if(!Utils.isCorrectConditionEnding(lastToken, errorHandler, filename)) {return Optional.empty();}
+        if(!Utils.isCorrectToken(TokenType.T_R_BRACKET, ")", lastToken, errorHandler, filename)) {
+            return Optional.empty();
+        }
         consumeToken();
 
         BlockNode blockNode = parseBlockNode();
@@ -890,7 +916,9 @@ public class Parser {
         ExpressionNode expressionNode = parseConditionBody();
         if (expressionNode == null) {return Optional.empty();}
 
-        if(!Utils.isCorrectSemicolon(lastToken, errorHandler, filename)) {return Optional.empty();}
+        if(!Utils.isCorrectToken(TokenType.T_SEMICOLON ,";", lastToken, errorHandler, filename)) {
+            return Optional.empty();
+        }
         consumeToken();
 
         return Optional.of(new ReturnStatementNode(position, expressionNode));
@@ -902,13 +930,15 @@ public class Parser {
         ExpressionNode leftNode = parseIdentifierOrSuffixOperations();
         if (leftNode == null) {return Optional.empty();}
 
-        if (!Utils.isCorrectAssignment(lastToken, errorHandler, filename)) {return Optional.empty();}
+        if (!Utils.isCorrectToken(TokenType.T_ASSIGNMENT ,"=", lastToken, errorHandler, filename)) {return Optional.empty();}
         consumeToken();
 
         ExpressionNode rightNode = parseConditionBody();
         if (rightNode == null) return Optional.empty();
 
-        if (!Utils.isCorrectSemicolon(lastToken, errorHandler, filename)) return Optional.empty();
+        if (!Utils.isCorrectToken(TokenType.T_SEMICOLON, ";", lastToken, errorHandler, filename)) {
+            return Optional.empty();
+        }
         consumeToken();
 
         return Optional.of(new AssignmentNode(position, leftNode, rightNode));
@@ -923,12 +953,16 @@ public class Parser {
         IdentifierNode identifierNode = parseIdentifierNode();
         if (identifierNode == null) {return Optional.empty();}
 
-        if (!Utils.isCorrectAssignment(lastToken, errorHandler, filename)) {return Optional.empty();}
+        if (!Utils.isCorrectToken(TokenType.T_ASSIGNMENT ,"=", lastToken, errorHandler, filename)) {
+            return Optional.empty();
+        }
         consumeToken();
 
         ExpressionNode rightNode = parseConditionBody();
         if (rightNode == null) return Optional.empty();
-        if (!Utils.isCorrectSemicolon(lastToken, errorHandler, filename)) {return Optional.empty();}
+        if (!Utils.isCorrectToken(TokenType.T_SEMICOLON, ";", lastToken, errorHandler, filename)) {
+            return Optional.empty();
+        }
         consumeToken();
 
         return Optional.of(new VariableDeclarationNode(position, typeNode, identifierNode, rightNode));

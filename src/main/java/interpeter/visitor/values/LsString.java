@@ -1,0 +1,82 @@
+package interpeter.visitor.values;
+
+import interpeter.visitor.exceptions.values_exceptions.IndexOutOfBoundError;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+
+@Getter
+@EqualsAndHashCode(callSuper = false)
+public class LsString extends RuntimeValue {
+
+    private char[] buffer;
+    private int length;
+
+    public LsString() {
+        this.buffer = new char[32];
+        this.length = 0;
+    }
+
+    public LsString(String initialValue) {
+        this.length = initialValue.length();
+        int capacity = Math.max(32, this.length);
+        this.buffer = new char[capacity];
+
+        initialValue.getChars(0, length, buffer, 0);
+    }
+
+    @Override
+    public String getTypeName() {
+        return "String";
+    }
+
+    @Override
+    public boolean isString() {
+        return true;
+    }
+
+    @Override
+    public LsString asString() {
+        return this;
+    }
+
+    public int size() {
+        return length;
+    }
+
+    public char get(int index) {
+        if (index < 0 || index >= length) {
+            throw new IndexOutOfBoundError("String index out of range");
+        }
+        return buffer[index];
+    }
+
+    public void set(int index, char value) {
+        if (index < 0 || index >= length) {
+            throw new IndexOutOfBoundError("String index out of range");
+        }
+        buffer[index] = value;
+    }
+
+    public LsString concat(LsString other) {
+        int newLength = length + other.length;
+        int capacity = buffer.length;
+
+        while (capacity < newLength) {
+            capacity *= 2;
+        }
+
+        LsString result = new LsString();
+        result.buffer = new char[capacity];
+        result.length = newLength;
+
+        System.arraycopy(buffer, 0, result.buffer, 0, length);
+        System.arraycopy(other.buffer, 0, result.buffer, length, other.length);
+
+        return result;
+    }
+
+    @Override
+    public String toString() {
+        return new String(buffer, 0, length);
+    }
+}

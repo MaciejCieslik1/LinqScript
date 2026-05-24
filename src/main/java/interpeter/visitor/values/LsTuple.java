@@ -1,0 +1,74 @@
+package interpeter.visitor.values;
+
+import interpeter.visitor.exceptions.values_exceptions.IndexOutOfBoundError;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Getter
+@EqualsAndHashCode(callSuper = false)
+public class LsTuple extends RuntimeValue {
+    private final List<RuntimeValue> elements;
+    private final List<String> types;
+
+    public LsTuple(List<String> types, List<RuntimeValue> elements) {
+        this.types = types;
+        this.elements = new ArrayList<>(elements);
+    }
+
+    @Override
+    public String getTypeName() {
+        StringBuilder typeName = new StringBuilder("Tuple<");
+        for (int i = 0; i < types.size(); i++) {
+            typeName.append(types.get(i));
+            if (i < types.size() - 1) {
+                typeName.append(", ");
+            }
+        }
+        typeName.append(">");
+        return typeName.toString();
+    }
+
+    @Override
+    public boolean isTuple() {
+        return true;
+    }
+
+    @Override
+    public LsTuple asTuple() {
+        return this;
+    }
+
+    public RuntimeValue get(int index) {
+        if (index < 0 || index >= elements.size()) {
+            throw new IndexOutOfBoundError("Tuple index out of range: " + index);
+        }
+        return elements.get(index);
+    }
+
+    public void set(int index, RuntimeValue value) {
+        if (index < 0 || index >= elements.size()) {
+            throw new IndexOutOfBoundError("Tuple index out of range: " + index);
+        }
+        elements.set(index, value);
+    }
+
+    public int size() {
+        return elements.size();
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder tuple = new StringBuilder("<");
+        for (int i = 0; i < elements.size(); i++) {
+            tuple.append(elements.get(i).toString());
+            if (i < elements.size() - 1) {
+                tuple.append(", ");
+            }
+        }
+        tuple.append(">");
+        return tuple.toString();
+    }
+}

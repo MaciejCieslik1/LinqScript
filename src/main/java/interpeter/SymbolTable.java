@@ -1,6 +1,6 @@
 package interpeter;
 
-import interpeter.exceptions.*;
+import interpeter.exceptions.symbol_table_exceptions.*;
 import interpeter.values.RuntimeValue;
 import parser.nodes.FunctionDefinitionNode;
 

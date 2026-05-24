@@ -18,7 +18,7 @@ public abstract class RuntimeValue {
     public boolean asBool() {throw new RuntimeException("Expected bool type, received: " + getTypeName());}
     public char asChar() {throw new RuntimeException("Expected char type, received: " + getTypeName());}
     public LsString asString() {throw new RuntimeException("Expected String type, received: " + getTypeName());}
-    public LsFuncid asFuncid() {throw new RuntimeException("Expected Funcid type, received: " + getTypeName());}
+    public LsFuncid asFuncid() {throw new RuntimeException("Expected funcid type, received: " + getTypeName());}
     public LsList asList() {throw new RuntimeException("Expected List type, received: " + getTypeName());}
     public LsTuple asTuple() {throw new RuntimeException("Expected Tuple type, received: " + getTypeName());}
     public LsDict asDict() {throw new RuntimeException("Expected Dict type, received: " + getTypeName());}

@@ -1,24 +1,24 @@
-package interpeter.visitor.values;
+package interpeter.values;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 
 @Getter
 @EqualsAndHashCode(callSuper = false)
-public class LsFloat extends RuntimeValue {
-    private final float value;
+public class LsChar extends RuntimeValue {
+    private final char value;
 
-    public LsFloat(float value) {
+    public LsChar(char value) {
         this.value = value;
     }
 
     @Override
     public String getTypeName() {
-        return "float";
+        return "char";
     }
 
     @Override
-    public float asFloat() {
+    public char asChar() {
         return value;
     }
 

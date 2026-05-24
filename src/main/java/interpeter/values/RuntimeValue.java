@@ -1,4 +1,4 @@
-package interpeter.visitor.values;
+package interpeter.values;
 
 public abstract class RuntimeValue {
     public abstract String getTypeName();

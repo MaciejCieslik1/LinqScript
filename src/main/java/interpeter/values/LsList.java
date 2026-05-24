@@ -1,7 +1,7 @@
-package interpeter.visitor.values;
+package interpeter.values;
 
-import interpeter.visitor.exceptions.values_exceptions.EmptyCollectionError;
-import interpeter.visitor.exceptions.values_exceptions.IndexOutOfBoundError;
+import interpeter.exceptions.values_exceptions.EmptyCollectionError;
+import interpeter.exceptions.values_exceptions.IndexOutOfBoundError;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 

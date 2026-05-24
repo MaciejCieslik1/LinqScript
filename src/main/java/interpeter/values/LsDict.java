@@ -1,8 +1,8 @@
-package interpeter.visitor.values;
+package interpeter.values;
 
-import interpeter.visitor.exceptions.values_exceptions.CollectionTypeError;
-import interpeter.visitor.exceptions.values_exceptions.DuplicateKeyError;
-import interpeter.visitor.exceptions.values_exceptions.KeyNotFoundError;
+import interpeter.exceptions.values_exceptions.CollectionTypeError;
+import interpeter.exceptions.values_exceptions.DuplicateKeyError;
+import interpeter.exceptions.values_exceptions.KeyNotFoundError;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import java.util.HashMap;

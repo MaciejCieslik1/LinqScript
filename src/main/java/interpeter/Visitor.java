@@ -1,4 +1,4 @@
-package interpeter.visitor;
+package interpeter;
 
 import parser.nodes.*;
 import parser.nodes.expression_nodes.*;

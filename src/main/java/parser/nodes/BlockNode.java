@@ -1,6 +1,6 @@
 package parser.nodes;
 
-import interpeter.visitor.Visitor;
+import interpeter.Visitor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import parser.nodes.statements_nodes.StatementNode;

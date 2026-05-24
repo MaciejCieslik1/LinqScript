@@ -1,4 +1,4 @@
-package interpeter.visitor.values;
+package interpeter.values;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;

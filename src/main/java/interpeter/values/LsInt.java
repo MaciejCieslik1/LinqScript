@@ -1,24 +1,24 @@
-package interpeter.visitor.values;
+package interpeter.values;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 
 @Getter
 @EqualsAndHashCode(callSuper = false)
-public class LsChar extends RuntimeValue {
-    private final char value;
+public class LsInt extends RuntimeValue {
+    private final int value;
 
-    public LsChar(char value) {
+    public LsInt(int value) {
         this.value = value;
     }
 
     @Override
     public String getTypeName() {
-        return "char";
+        return "int";
     }
 
     @Override
-    public char asChar() {
+    public int asInt() {
         return value;
     }
 

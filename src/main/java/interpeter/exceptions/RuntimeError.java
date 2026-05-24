@@ -1,4 +1,4 @@
-package interpeter.visitor.exceptions;
+package interpeter.exceptions;
 
 import source_reader.Position;
 

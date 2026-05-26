@@ -2,7 +2,7 @@ package interpeter.exceptions;
 
 import source_reader.Position;
 
-public abstract class RuntimeError extends Exception {
+public abstract class RuntimeError extends RuntimeException {
     protected final String filename;
     protected final int line;
     protected final int column;

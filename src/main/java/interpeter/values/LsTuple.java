@@ -1,6 +1,8 @@
 package interpeter.values;
 
 import interpeter.exceptions.values_exceptions.IndexOutOfBoundError;
+import interpeter.interfaces.Indexable;
+import interpeter.interfaces.LsIterable;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 
@@ -9,13 +11,27 @@ import java.util.List;
 
 @Getter
 @EqualsAndHashCode(callSuper = false)
-public class LsTuple extends RuntimeValue {
+public class LsTuple extends RuntimeValue implements Indexable, LsIterable {
     private final List<RuntimeValue> elements;
     private final List<String> types;
 
     public LsTuple(List<String> types, List<RuntimeValue> elements) {
         this.types = types;
         this.elements = new ArrayList<>(elements);
+    }
+
+    public LsTuple(List<RuntimeValue> elements) {
+        this.elements = new ArrayList<>(elements);
+        this.types = new ArrayList<>();
+
+        for (RuntimeValue element : elements) {
+            this.types.add(element.getTypeName());
+        }
+    }
+
+    @Override
+    public List<RuntimeValue> getElements() {
+        return elements;
     }
 
     @Override
@@ -41,7 +57,10 @@ public class LsTuple extends RuntimeValue {
         return this;
     }
 
-    public RuntimeValue get(int index) {
+    @Override
+    public RuntimeValue get(RuntimeValue wrappedIndex) {
+        int index = wrappedIndex.asInt();
+
         if (index < 0 || index >= elements.size()) {
             throw new IndexOutOfBoundError("Tuple index out of range: " + index);
         }

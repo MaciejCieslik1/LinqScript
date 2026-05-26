@@ -1,12 +1,13 @@
 package interpeter.values;
 
 import interpeter.exceptions.values_exceptions.IndexOutOfBoundError;
+import interpeter.interfaces.Indexable;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 
 @Getter
 @EqualsAndHashCode(callSuper = false)
-public class LsString extends RuntimeValue {
+public class LsString extends RuntimeValue implements Indexable {
 
     private char[] buffer;
     private int length;
@@ -43,11 +44,14 @@ public class LsString extends RuntimeValue {
         return length;
     }
 
-    public char get(int index) {
+    @Override
+    public RuntimeValue get(RuntimeValue wrappedIndex) {
+        int index = wrappedIndex.asInt();
+
         if (index < 0 || index >= length) {
             throw new IndexOutOfBoundError("String index out of range");
         }
-        return buffer[index];
+        return new LsChar(buffer[index]);
     }
 
     public void set(int index, char value) {

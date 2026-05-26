@@ -2,6 +2,8 @@ package interpeter.values;
 
 import interpeter.exceptions.values_exceptions.EmptyCollectionError;
 import interpeter.exceptions.values_exceptions.IndexOutOfBoundError;
+import interpeter.interfaces.Indexable;
+import interpeter.interfaces.LsIterable;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 
@@ -10,19 +12,40 @@ import java.util.List;
 
 @Getter
 @EqualsAndHashCode(callSuper = false)
-public class LsList extends RuntimeValue {
+public class LsList extends RuntimeValue implements Indexable, LsIterable {
     private final List<RuntimeValue> elements;
     private final String type;
-
-    public LsList(String type) {
-        this.type = type;
-        this.elements = new ArrayList<>(8);
-    }
 
     public LsList(String type, List<RuntimeValue> elements) {
         this.type = type;
         this.elements = new ArrayList<>(Math.max(8, elements.size()));
         this.elements.addAll(elements);
+    }
+
+    public LsList(List<RuntimeValue> elements) {
+        this.type = determineElementType(elements);
+        this.elements = new ArrayList<>(Math.max(8, elements.size()));
+        this.elements.addAll(elements);
+    }
+
+    @Override
+    public List<RuntimeValue> getElements() {
+        return elements;
+    }
+
+    private String determineElementType(List<RuntimeValue> elements) {
+        if (elements.isEmpty()) {
+            return "int";
+        }
+
+        String firstType = elements.get(0).getTypeName();
+
+        for (RuntimeValue element : elements) {
+            if (!element.getTypeName().equals(firstType)) {
+                throw new RuntimeException("Type mismatch inside list.");
+            }
+        }
+        return firstType;
     }
 
     @Override
@@ -73,7 +96,10 @@ public class LsList extends RuntimeValue {
         return elements.size();
     }
 
-    public RuntimeValue get(int index) {
+    @Override
+    public RuntimeValue get(RuntimeValue wrappedIndex) {
+        int index = wrappedIndex.asInt();
+
         if (index < 0 || index >= elements.size()) {
             throw new IndexOutOfBoundError("List index out of range: " + index);
         }

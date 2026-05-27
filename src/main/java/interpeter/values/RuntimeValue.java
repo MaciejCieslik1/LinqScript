@@ -1,7 +1,18 @@
 package interpeter.values;
 
+import interpeter.exceptions.InvalidObjectToMethodCallError;
+import parser.nodes.expression_nodes.MethodCallNode;
+
+import java.util.List;
+
 public abstract class RuntimeValue {
     public abstract String getTypeName();
+
+    public RuntimeValue callMethod(String methodName, List<RuntimeValue> arguments, MethodCallNode node,
+            String filename) {
+        throw new InvalidObjectToMethodCallError(filename, node.getPosition(),
+                "Cannot call method '" + methodName + "' on object type: " + getTypeName());
+    }
 
     public boolean isInt() {return false;}
     public boolean isFloat() {return false;}

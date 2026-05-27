@@ -2,15 +2,20 @@ package interpeter.values;
 
 import interpeter.exceptions.values_exceptions.IndexOutOfBoundError;
 import interpeter.interfaces.Indexable;
+import interpeter.interfaces.MethodCallable;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+
+import java.util.List;
+import java.util.Map;
 
 @Getter
 @EqualsAndHashCode(callSuper = false)
 public class LsString extends RuntimeValue implements Indexable {
-
     private char[] buffer;
     private int length;
+    private final Map<String, MethodCallable<LsString>> methods = Map.of(
+            "size", (string, arguments) -> executeSize(arguments));
 
     public LsString() {
         this.buffer = new char[32];
@@ -38,6 +43,10 @@ public class LsString extends RuntimeValue implements Indexable {
     @Override
     public LsString asString() {
         return this;
+    }
+
+    private RuntimeValue executeSize(List<RuntimeValue> arguments) {
+        return new LsInt(size());
     }
 
     public int size() {

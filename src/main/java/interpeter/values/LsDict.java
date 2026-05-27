@@ -5,6 +5,7 @@ import interpeter.exceptions.values_exceptions.DuplicateKeyError;
 import interpeter.exceptions.values_exceptions.KeyNotFoundError;
 import interpeter.interfaces.Indexable;
 import interpeter.interfaces.LsIterable;
+import interpeter.interfaces.MethodCallable;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import java.util.HashMap;
@@ -18,6 +19,21 @@ public class LsDict extends RuntimeValue implements Indexable, LsIterable {
     private final Map<RuntimeValue, RuntimeValue> map;
     private String keyType;
     private String valueType;
+    private final Map<String, MethodCallable<LsDict>> methods = Map.of(
+            "size", (dict, arguments) -> executeSize(arguments),
+            "add",  (dict, arguments) -> executeAdd(arguments),
+            "remove", (dict, arguments) -> executeRemove(arguments),
+            "hasKey",  (dict, arguments) -> executeHasKey(arguments),
+            "keys",  (dict, arguments) -> executeKeys(arguments),
+            "values",  (dict, arguments) -> executeValues(arguments),
+            "items",  (dict, arguments) -> executeItems(arguments)
+    );
+
+    public LsDict(String keyType, String valueType) {
+        this.keyType = keyType;
+        this.valueType = valueType;
+        this.map = new HashMap<>(16, 0.75f);
+    }
 
     public LsDict(Map<RuntimeValue, RuntimeValue> initialElements) {
         if (initialElements.isEmpty()) {
@@ -63,6 +79,37 @@ public class LsDict extends RuntimeValue implements Indexable, LsIterable {
     @Override
     public LsDict asDict() {
         return this;
+    }
+
+    private RuntimeValue executeSize(List<RuntimeValue> arguments) {
+        return new LsInt(size());
+    }
+
+    private RuntimeValue executeAdd(List<RuntimeValue> arguments) {
+        add(arguments.get(0), arguments.get(1));
+        return null;
+    }
+
+    private RuntimeValue executeRemove(List<RuntimeValue> arguments) {
+        remove(arguments.get(0));
+        return null;
+    }
+
+    private RuntimeValue executeHasKey(List<RuntimeValue> arguments) {
+        return new LsBool(hasKey(arguments.get(0)));
+    }
+
+    private RuntimeValue executeKeys(List<RuntimeValue> arguments) {
+        return new LsList(keyType, List.of(keys()));
+    }
+
+    private RuntimeValue executeValues(List<RuntimeValue> arguments) {
+        return new LsList(valueType, List.of(values()));
+    }
+
+    private RuntimeValue executeItems(List<RuntimeValue> arguments) {
+        String type = "Tuple<" + keyType + ", " + valueType + ">";
+        return new LsList(type, List.of(items()));
     }
 
     public void add(RuntimeValue key, RuntimeValue value) {
@@ -119,6 +166,12 @@ public class LsDict extends RuntimeValue implements Indexable, LsIterable {
         List<RuntimeValue> tuplesList = new ArrayList<>(getTuplesForSorting());
 
         return new LsList("Tuple<" + keyType + ", " + valueType + ">", tuplesList);
+    }
+
+    public LsList sort(java.util.function.BiFunction<LsTuple, LsTuple, Boolean> comparator) {
+        List<LsTuple> tuples = getTuplesForSorting();
+        tuples.sort((tuple1, tuple2) -> comparator.apply(tuple1, tuple2) ? -1 : 1);
+        return new LsList("Tuple<" + keyType + ", " + valueType + ">", new ArrayList<>(tuples));
     }
 
     public List<LsTuple> getTuplesForSorting() {

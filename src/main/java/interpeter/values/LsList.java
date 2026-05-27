@@ -4,17 +4,26 @@ import interpeter.exceptions.values_exceptions.EmptyCollectionError;
 import interpeter.exceptions.values_exceptions.IndexOutOfBoundError;
 import interpeter.interfaces.Indexable;
 import interpeter.interfaces.LsIterable;
+import interpeter.interfaces.MethodCallable;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 @Getter
 @EqualsAndHashCode(callSuper = false)
 public class LsList extends RuntimeValue implements Indexable, LsIterable {
     private final List<RuntimeValue> elements;
     private final String type;
+    private final Map<String, MethodCallable<LsList>> methods = Map.of(
+            "size", (list, arguments) -> executeSize(arguments),
+            "add",  (list, arguments) -> executeAdd(arguments),
+            "insert", (list, arguments) -> executeInsert(arguments),
+            "pop",  (list, arguments) -> executePop(arguments)
+    );
+
 
     public LsList(String type, List<RuntimeValue> elements) {
         this.type = type;
@@ -61,6 +70,32 @@ public class LsList extends RuntimeValue implements Indexable, LsIterable {
     @Override
     public LsList asList() {
         return this;
+    }
+
+    private RuntimeValue executeSize(List<RuntimeValue> arguments) {
+        return new LsInt(size());
+    }
+
+    private RuntimeValue executeAdd(List<RuntimeValue> arguments) {
+        add(arguments.get(0));
+        return null;
+    }
+
+    private RuntimeValue executeInsert(List<RuntimeValue> arguments) {
+        RuntimeValue valueToInsert = arguments.get(0);
+        int index = arguments.get(1).asInt();
+
+        this.insert(valueToInsert, index);
+
+        return null;
+    }
+
+    private RuntimeValue executePop(List<RuntimeValue> arguments) {
+        if (arguments.isEmpty()) {
+            return pop();
+        }
+        int index = arguments.get(0).asInt();
+        return pop(index);
     }
 
     public void add(RuntimeValue value) {

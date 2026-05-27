@@ -3,17 +3,21 @@ package interpeter.values;
 import interpeter.exceptions.values_exceptions.IndexOutOfBoundError;
 import interpeter.interfaces.Indexable;
 import interpeter.interfaces.LsIterable;
+import interpeter.interfaces.MethodCallable;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 @Getter
 @EqualsAndHashCode(callSuper = false)
 public class LsTuple extends RuntimeValue implements Indexable, LsIterable {
     private final List<RuntimeValue> elements;
     private final List<String> types;
+    private final Map<String, MethodCallable<LsTuple>> methods = Map.of(
+            "size", (tuple, arguments) -> executeSize(arguments));
 
     public LsTuple(List<String> types, List<RuntimeValue> elements) {
         this.types = types;
@@ -55,6 +59,10 @@ public class LsTuple extends RuntimeValue implements Indexable, LsIterable {
     @Override
     public LsTuple asTuple() {
         return this;
+    }
+
+    private RuntimeValue executeSize(List<RuntimeValue> arguments) {
+        return new LsInt(size());
     }
 
     @Override

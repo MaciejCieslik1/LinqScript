@@ -25,7 +25,7 @@ public class SymbolHandler extends TypeHandler {
         final String ADVANCED_MEANING_SYMBOLS = "/=<>!";
 
         if (SINGLE_MEANING_SYMBOLS.contains(String.valueOf((char) charValue))) {
-            return Optional.of(buildSingleSymbol(charValue, position));
+            return Optional.of(buildSingleSymbol(currentSourceChar));
         }
         else if (ADVANCED_MEANING_SYMBOLS.contains(String.valueOf((char) charValue))) {
             return Optional.of(buildAdvancedSymbol(charValue, position));
@@ -34,10 +34,12 @@ public class SymbolHandler extends TypeHandler {
         return Optional.empty();
     }
 
-    private Token buildSingleSymbol(int charValue, Position position) {
-        TokenType symbolType = SymbolsConfig.SYMBOLS.get(String.valueOf((char) charValue));
+    private Token buildSingleSymbol(SourceChar currentSourceChar) throws SourceReaderError, IOException {
+        String charString = String.valueOf((char) currentSourceChar.value());
+        TokenType symbolType = SymbolsConfig.SYMBOLS.get(charString);
+        lastChar = sourceReader.nextChar();
 
-        return new Token(symbolType, String.valueOf((char) charValue), position);
+        return new Token(symbolType, charString, currentSourceChar.position());
     }
 
     private Token buildAdvancedSymbol(int charValue, Position position) throws IOException, SourceReaderError,

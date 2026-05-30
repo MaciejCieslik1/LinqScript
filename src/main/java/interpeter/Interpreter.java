@@ -1,6 +1,7 @@
 package interpeter;
 
 import interpeter.exceptions.*;
+import interpeter.exceptions.symbol_table_exceptions.InvalidConversionError;
 import interpeter.interfaces.Indexable;
 import interpeter.interfaces.LsIterable;
 import interpeter.interfaces.MethodCallable;
@@ -188,6 +189,16 @@ public class Interpreter implements Visitor<RuntimeValue> {
         }
 
         FunctionDefinitionNode function = symbolTable.getFunction(functionName);
+
+        if (function instanceof BuiltInFunctionNode builtIn) {
+            List<RuntimeValue> evaluatedArguments = new ArrayList<>();
+            for (ExpressionNode argument : node.getArguments()) {
+                evaluatedArguments.add(argument.accept(this));
+            }
+
+            return executeBuiltIn(builtIn, evaluatedArguments, node);
+        }
+
         List<ParameterNode> parameters = function.getParameters();
         List<ExpressionNode> arguments = node.getArguments();
 
@@ -214,6 +225,15 @@ public class Interpreter implements Visitor<RuntimeValue> {
         returnValue = null;
         isReturning = false;
         return result;
+    }
+
+    private RuntimeValue executeBuiltIn(BuiltInFunctionNode builtIn,
+                                        List<RuntimeValue> evaluatedArguments, FunctionCallNode node) {
+        try {
+            return builtIn.execute(evaluatedArguments);
+        } catch (InvalidConversionError error) {
+            throw new TypeMismatchError(filename, node.getPosition(), error.getMessage());
+        }
     }
 
     @Override

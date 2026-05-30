@@ -1,14 +1,9 @@
 package interpeter;
 
-import interpeter.exceptions.InvalidConversionError;
+import interpeter.exceptions.symbol_table_exceptions.InvalidConversionError;
 import interpeter.exceptions.symbol_table_exceptions.*;
 import interpeter.values.*;
-import parser.nodes.BlockNode;
 import parser.nodes.FunctionDefinitionNode;
-import parser.nodes.ParameterNode;
-import parser.nodes.expression_nodes.IdentifierNode;
-import parser.nodes.type_nodes.TypeNode;
-import source_reader.Position;
 
 import java.util.*;
 
@@ -22,117 +17,108 @@ public class SymbolTable {
     }
 
     private void registerBuiltInFunctions() {
-        registerBuiltInFunction("print", printBuiltIn);
-        registerBuiltInFunction("print", inputBuiltIn);
-        registerBuiltInFunction("print", toIntBuiltIn);
-        registerBuiltInFunction("print", toFloatBuiltIn);
-        registerBuiltInFunction("print", toCharBuiltIn);
-        registerBuiltInFunction("print", toBoolBuiltIn);
-        registerBuiltInFunction("print", toStringBuiltIn);
-        registerBuiltInFunction("print", toFuncidBuiltIn);
+        functions.put("print", createPrint());
+        functions.put("input", createInput());
+        functions.put("toInt", createToInt());
+        functions.put("toFloat", createToFloat());
+        functions.put("toChar", createToChar());
+        functions.put("toBool", createToBool());
+        functions.put("toString", createToString());
+        functions.put("toFuncid", createToFuncid());
     }
 
-    private void printBuiltIn(RuntimeValue argument) {
-        System.out.println(argument.toString());
+    private BuiltInFunctionNode createPrint() {
+        return new BuiltInFunctionNode("print", args -> {
+            System.out.println(args.get(0).toString());
+            return null;
+        });
     }
 
-    private LsString inputBuiltIn() {
-        Scanner scanner = new Scanner(System.in);
-        return new LsString(scanner.nextLine());
+    private BuiltInFunctionNode createInput() {
+        return new BuiltInFunctionNode("input", args -> {
+            Scanner scanner = new Scanner(System.in);
+            return new LsString(scanner.nextLine());
+        });
     }
 
-    private LsInt toIntBuiltIn(RuntimeValue argument, String filename, Position position) {
-        if (argument.isInt()) {
-            return new LsInt(argument.asInt());
-        }
-        if (argument.isFloat()) {
-            return new LsInt((int) argument.asFloat());
-        }
-        else {
-            try {
-                return new LsInt(Integer.parseInt(argument.toString()));
+    private BuiltInFunctionNode createToInt() {
+        return new BuiltInFunctionNode("toInt", args -> {
+            RuntimeValue arg = args.get(0);
+            if (arg.isInt())   return new LsInt(arg.asInt());
+            if (arg.isFloat()) return new LsInt((int) arg.asFloat());
+            if (arg.isChar())  return new LsInt((int) arg.asChar());
+            if (arg.isString()) {
+                try {
+                    return new LsInt(Integer.parseInt(arg.asString().toString()));
+                } catch (NumberFormatException e) {
+                    throw new InvalidConversionError("Cannot convert characters to int");
+                }
             }
-            catch (NumberFormatException e) {
-                throw new InvalidConversionError(filename, position,
-                    "Cannot convert characters: " + argument + " to int");
+            throw new InvalidConversionError("Cannot convert " + arg.getTypeName() + " to int");
+        });
+    }
+
+    private BuiltInFunctionNode createToFloat() {
+        return new BuiltInFunctionNode("toFloat", args -> {
+            RuntimeValue arg = args.get(0);
+            if (arg.isFloat()) return new LsFloat(arg.asFloat());
+            if (arg.isInt())   return new LsFloat((float) arg.asInt());
+            if (arg.isChar())  return new LsFloat((float) arg.asChar());
+            if (arg.isString()) {
+                try {
+                    return new LsFloat(Float.parseFloat(arg.asString().toString()));
+                } catch (NumberFormatException e) {
+                    throw new InvalidConversionError("Cannot convert string to float");
+                }
             }
-        }
+            throw new InvalidConversionError("Cannot convert " + arg.getTypeName() + " to float");
+        });
     }
 
-    private LsFloat toFloatBuiltIn(RuntimeValue argument, String filename, Position position) {
-        if (argument.isFloat()) {
-            return new LsFloat(argument.asFloat());
-        }
-        if (argument.isInt()) {
-            return new LsFloat((float) argument.asInt());
-        }
-        else {
-            try {
-                return new LsFloat(Float.parseFloat(argument.toString()));
+    private BuiltInFunctionNode createToChar() {
+        return new BuiltInFunctionNode("toChar", args -> {
+            RuntimeValue arg = args.get(0);
+            if (arg.isChar()) return new LsChar(arg.asChar());
+            if (arg.isInt())  return new LsChar((char) arg.asInt());
+            if (arg.isString()) {
+                String str = arg.asString().toString();
+                if (str.length() != 1)
+                    throw new InvalidConversionError("Cannot convert string to char");
+                return new LsChar(str.charAt(0));
             }
-            catch (NumberFormatException e) {
-                throw new InvalidConversionError(filename, position,
-                        "Cannot convert characters: " + argument + " to float");
+            throw new InvalidConversionError("Cannot convert " + arg.getTypeName() + " to char");
+        });
+    }
+
+    private BuiltInFunctionNode createToBool() {
+        return new BuiltInFunctionNode("toBool", args -> {
+            RuntimeValue arg = args.get(0);
+            if (arg.isString()) {
+                String str = arg.asString().toString();
+                if (str.equals("true"))  return new LsBool(true);
+                if (str.equals("false")) return new LsBool(false);
+                throw new InvalidConversionError("Cannot convert string to bool");
             }
-        }
+            throw new InvalidConversionError("Cannot convert " + arg.getTypeName() + " to bool");
+        });
     }
 
-    private LsChar toCharBuiltIn(RuntimeValue argument, String filename, Position position) {
-        if (argument.isChar()) {
-            return new LsChar(argument.asChar());
-        }
-        if (argument.isInt() && argument.asInt() >= 0 & argument.asInt() < 10) {
-            return new LsChar((char) argument.asInt());
-        }
-        if (argument.isString()) {
-            String stringArgument = argument.asString().toString();
-
-            if (stringArgument.length() != 1)
-                throw new InvalidConversionError(filename, position,
-                    "Cannot convert characters: " + argument + " to char");
-            return new LsChar(stringArgument.charAt(0));
-        }
-        throw new InvalidConversionError(filename, position,
-            "Cannot convert " + argument.getTypeName() + " to char");
+    private BuiltInFunctionNode createToString() {
+        return new BuiltInFunctionNode("toString", args ->
+                new LsString(args.get(0).toString())
+        );
     }
 
-    private LsBool toBoolBuiltIn(RuntimeValue argument, String filename, Position position) {
-        if (argument.isString()) {
-            String str = argument.asString().toString();
-            if (str.equals("true")) {
-                return new LsBool(true);
-            }
-            if (str.equals("false")) {
-                return new LsBool(false);
-            }
-            throw new InvalidConversionError(filename, position,
-                "Cannot convert characters: " + argument + " to bool");
-        }
-        throw new InvalidConversionError(filename, position,
-            "Cannot convert " + argument.getTypeName() + " to bool");
-    }
-
-    private LsString toStringBuiltIn(RuntimeValue argument, String filename, Position position) {
-        return new LsString(argument.toString());
-    }
-
-    private LsFuncid toFuncidBuiltIn(RuntimeValue argument, String filename, Position position) {
-        if (!argument.isString())
-            throw new InvalidConversionError(filename, position,
-                    "Cannot convert characters: " + argument + " to funcid");
-
-        String name = argument.asString().toString();
-        if (!functions.containsKey(name))
-            throw new InvalidConversionError(filename, position,
-                    "No function name found in symbol table: " + name);
-
-        return new LsFuncid(name);
-    }
-
-    private void registerBuiltInFunction(String name, TypeNode returnType, IdentifierNode identifier,
-             List<ParameterNode> parameters, BlockNode body) {
-        functions.put(name, new FunctionDefinitionNode(new Position(0, 0), returnType,
-                identifier, parameters, body));
+    private BuiltInFunctionNode createToFuncid() {
+        return new BuiltInFunctionNode("toFuncid", args -> {
+            RuntimeValue arg = args.get(0);
+            if (!arg.isString())
+                throw new InvalidConversionError("Cannot convert " + arg.getTypeName() + " to funcid");
+            String name = arg.asString().toString();
+            if (!functions.containsKey(name))
+                throw new InvalidConversionError("No function with name: " + name);
+            return new LsFuncid(name);
+        });
     }
 
     public void pushScope() {
@@ -153,7 +139,7 @@ public class SymbolTable {
         }
         if (current.containsKey(name)) {
             throw new VariableRedefinitionError("Variable with this name: " + name +
-                " already exists in this scope");
+                    " already exists in this scope");
         }
         current.put(name, value);
     }
@@ -187,5 +173,9 @@ public class SymbolTable {
             throw new UndeclaredFunctionError("Function with name: " + name + " is not declared");
         }
         return functions.get(name);
+    }
+
+    public boolean hasFunction(String name) {
+        return functions.containsKey(name);
     }
 }

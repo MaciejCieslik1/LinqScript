@@ -189,7 +189,6 @@ public class Interpreter implements Visitor<RuntimeValue> {
                         "Invalid element as function call");
             }
         }
-
         FunctionDefinitionNode function = symbolTable.getFunction(functionName);
 
         if (function instanceof BuiltInFunctionNode builtIn) {
@@ -219,10 +218,9 @@ public class Interpreter implements Visitor<RuntimeValue> {
         for (int i = 0; i < parameters.size(); i++) {
             symbolTable.declareVariable(parameters.get(i).getName().getName(), evaluatedArguments.get(i));
         }
-        function.accept(this);
+        RuntimeValue result = function.accept(this);
 
         symbolTable.popScope();
-        RuntimeValue result = returnValue;
 
         returnValue = null;
         isReturning = false;

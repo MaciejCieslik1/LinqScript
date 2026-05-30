@@ -13,6 +13,11 @@ public class LsInt extends RuntimeValue {
     }
 
     @Override
+    public boolean isInt() {
+        return true;
+    }
+
+    @Override
     public String getTypeName() {
         return "int";
     }

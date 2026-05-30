@@ -13,6 +13,11 @@ public class LsFloat extends RuntimeValue {
     }
 
     @Override
+    public boolean isFloat() {
+        return true;
+    }
+
+    @Override
     public String getTypeName() {
         return "float";
     }

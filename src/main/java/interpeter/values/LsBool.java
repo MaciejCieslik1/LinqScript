@@ -13,6 +13,11 @@ public class LsBool extends RuntimeValue {
     }
 
     @Override
+    public boolean isBool() {
+        return true;
+    }
+
+    @Override
     public String getTypeName() {
         return "bool";
     }

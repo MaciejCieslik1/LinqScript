@@ -13,6 +13,11 @@ public class LsChar extends RuntimeValue {
     }
 
     @Override
+    public boolean isChar() {
+        return true;
+    }
+
+    @Override
     public String getTypeName() {
         return "char";
     }

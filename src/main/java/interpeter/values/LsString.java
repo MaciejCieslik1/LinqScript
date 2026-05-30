@@ -3,8 +3,8 @@ package interpeter.values;
 import interpeter.exceptions.values_exceptions.IndexOutOfBoundError;
 import interpeter.interfaces.Indexable;
 import interpeter.interfaces.MethodCallable;
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import parser.nodes.expression_nodes.MethodCallNode;
 
 import java.util.List;
 import java.util.Map;
@@ -62,6 +62,19 @@ public class LsString extends RuntimeValue implements Indexable {
         return new LsChar(buffer[index]);
     }
 
+    @Override
+    public RuntimeValue callMethod(String methodName, List<RuntimeValue> arguments,
+                                   MethodCallNode node, String filename) {
+
+        MethodCallable<LsString> method = methods.get(methodName);
+
+        if (method == null) {
+            return super.callMethod(methodName, arguments, node, filename);
+        }
+
+        return method.callMethod(this, arguments);
+    }
+
     public void set(int index, char value) {
         if (index < 0 || index >= length) {
             throw new IndexOutOfBoundError("String index out of range");
@@ -103,5 +116,10 @@ public class LsString extends RuntimeValue implements Indexable {
             if (this.buffer[i] != other.buffer[i]) return false;
         }
         return true;
+    }
+
+    @Override
+    public int hashCode() {
+        return this.toString().hashCode();
     }
 }

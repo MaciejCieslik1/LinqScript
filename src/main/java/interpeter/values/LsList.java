@@ -7,6 +7,7 @@ import interpeter.interfaces.LsIterable;
 import interpeter.interfaces.MethodCallable;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import parser.nodes.expression_nodes.MethodCallNode;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -70,6 +71,18 @@ public class LsList extends RuntimeValue implements Indexable, LsIterable {
     @Override
     public LsList asList() {
         return this;
+    }
+
+    @Override
+    public RuntimeValue callMethod(String methodName, List<RuntimeValue> arguments, MethodCallNode node,
+               String filename) {
+        MethodCallable<LsList> method = methods.get(methodName);
+
+        if (method == null) {
+            return super.callMethod(methodName, arguments, node, filename);
+        }
+
+        return method.callMethod(this, arguments);
     }
 
     private RuntimeValue executeSize(List<RuntimeValue> arguments) {

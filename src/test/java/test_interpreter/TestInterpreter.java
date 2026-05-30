@@ -916,9 +916,9 @@ public class TestInterpreter {
     @Test
     public void visitLinqAggregateCount() {
         AggregateFunctionNode aggregate = new AggregateFunctionNode(
-                position, TokenType.T_COUNT, id("v"));
+                position, TokenType.T_COUNT, id("value"));
         LinqQueryNode query = new LinqQueryNode(
-                position, id("k"), id("v"),
+                position, id("key"), id("value"),
                 gradeDict(), null, null, true, null, aggregate);
         RuntimeValue result = interpreter.visit(query);
 

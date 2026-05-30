@@ -676,7 +676,7 @@ public class Interpreter implements Visitor<RuntimeValue> {
         for (ExpressionNode expression : node.getExpressions()) {
             results.add(expression.accept(this));
         }
-        return new LsList(results);
+        return new LsTuple(results);
     }
 
     @Override

@@ -174,18 +174,20 @@ public class Interpreter implements Visitor<RuntimeValue> {
 
     @Override
     public RuntimeValue visit(FunctionCallNode node) throws InvalidFunctionCallError, InvalidFunctionCallArgumentNumberError {
-        RuntimeValue target = node.getTarget().accept(this);
         String functionName;
 
-        if (target instanceof LsFuncid funcid) {
-            functionName = funcid.getValue();
-        }
-        else if (node.getTarget() instanceof IdentifierNode identifier) {
+        if (node.getTarget() instanceof IdentifierNode identifier) {
             functionName = identifier.getName();
         }
         else {
-            throw new InvalidFunctionCallError(filename, node.getPosition(),
-                "Invalid element as function call");
+            RuntimeValue target = node.getTarget().accept(this);
+            if (target instanceof LsFuncid funcid) {
+                functionName = funcid.getValue();
+            }
+            else {
+                throw new InvalidFunctionCallError(filename, node.getPosition(),
+                        "Invalid element as function call");
+            }
         }
 
         FunctionDefinitionNode function = symbolTable.getFunction(functionName);
@@ -667,13 +669,7 @@ public class Interpreter implements Visitor<RuntimeValue> {
             return executeDictSort(dict, arguments.get(0), node);
         }
 
-        if (object instanceof MethodCallable) {
-            return object.callMethod(methodName, arguments, node, filename);
-        }
-        else {
-            throw new InvalidObjectToMethodCallError(filename, node.getPosition(),
-                "Cannot call method on " + object.getTypeName());
-        }
+        return object.callMethod(methodName, arguments, node, filename);
     }
 
     @Override

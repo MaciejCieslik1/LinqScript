@@ -254,8 +254,9 @@ public class Interpreter implements Visitor<RuntimeValue> {
                 return new LsFloat(left.asFloat() + right.asFloat());
             }
             else if (left.isString() && right.isString()) {
-                return new LsString(String.valueOf(left.asString().getBuffer()) +
-                        String.valueOf(right.asString().getBuffer()));
+                LsString lsLeftString = left.asString();
+                LsString lsRightString = right.asString();
+                return lsLeftString.concat(lsRightString);
             }
             else {
                 throw new TypeMismatchError(filename, node.getPosition(),

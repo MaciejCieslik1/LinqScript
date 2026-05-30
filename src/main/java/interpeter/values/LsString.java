@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.Map;
 
 @Getter
-@EqualsAndHashCode(callSuper = false)
 public class LsString extends RuntimeValue implements Indexable {
     private char[] buffer;
     private int length;
@@ -91,5 +90,18 @@ public class LsString extends RuntimeValue implements Indexable {
     @Override
     public String toString() {
         return new String(buffer, 0, length);
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (this == object) return true;
+        if (object == null || getClass() != object.getClass()) return false;
+        LsString other = (LsString) object;
+
+        if (this.length != other.length) return false;
+        for (int i = 0; i < length; i++) {
+            if (this.buffer[i] != other.buffer[i]) return false;
+        }
+        return true;
     }
 }

@@ -1,10 +1,12 @@
 package interpeter.values;
 
 import interpeter.exceptions.InvalidObjectToMethodCallError;
+import lombok.EqualsAndHashCode;
 import parser.nodes.expression_nodes.MethodCallNode;
 
 import java.util.List;
 
+@EqualsAndHashCode(callSuper=false)
 public abstract class RuntimeValue {
     public abstract String getTypeName();
 

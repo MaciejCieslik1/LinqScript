@@ -124,7 +124,7 @@ public class LsDict extends RuntimeValue implements Indexable, LsIterable {
 
     @Override
     public RuntimeValue get(RuntimeValue key) {
-        if (!map.containsKey(key)) {
+        if (!hasKey(key)) {
             throw new KeyNotFoundError("Key does not exist in dict: " + key);
         }
         return map.get(key);

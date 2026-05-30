@@ -64,6 +64,7 @@ public class TestInterpreter {
     private BoolLitNode boolLit(boolean value){ return new BoolLitNode(position, value); }
     private CharLitNode charLit(char value)   { return new CharLitNode(position, value); }
     private StringLitNode strLit(String value) { return new StringLitNode(position, value); }
+    private FuncidLitNode funcidLit(String value) { return new FuncidLitNode(position, value); }
 
     private VariableDeclarationNode declare(TypeNode type, String name, ExpressionNode init) {
         return new VariableDeclarationNode(position, type, id(name), init);
@@ -415,7 +416,7 @@ public class TestInterpreter {
 
     @Test
     public void visitVariableDeclarationFuncid() {
-        runInMain(declare(funcidType(), "label", strLit("main")));
+        runInMain(declare(funcidType(), "label", funcidLit("main")));
     }
 
 

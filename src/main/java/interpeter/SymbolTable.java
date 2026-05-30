@@ -46,7 +46,7 @@ public class SymbolTable {
             RuntimeValue arg = args.get(0);
             if (arg.isInt())   return new LsInt(arg.asInt());
             if (arg.isFloat()) return new LsInt((int) arg.asFloat());
-            if (arg.isChar())  return new LsInt((int) arg.asChar());
+            if (arg.isChar())  return new LsInt(arg.asChar() - '0');
             if (arg.isString()) {
                 try {
                     return new LsInt(Integer.parseInt(arg.asString().toString()));
@@ -79,7 +79,7 @@ public class SymbolTable {
         return new BuiltInFunctionNode("toChar", args -> {
             RuntimeValue arg = args.get(0);
             if (arg.isChar()) return new LsChar(arg.asChar());
-            if (arg.isInt())  return new LsChar((char) arg.asInt());
+            if (arg.isInt()) return new LsChar((char) (arg.asInt() + '0'));
             if (arg.isString()) {
                 String str = arg.asString().toString();
                 if (str.length() != 1)

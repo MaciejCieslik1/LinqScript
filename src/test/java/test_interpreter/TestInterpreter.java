@@ -34,7 +34,7 @@ public class TestInterpreter {
     private void runInMain(StatementNode statement) {
         BlockNode body = new BlockNode(position, List.of(statement));
         FunctionDefinitionNode main = new FunctionDefinitionNode(position, new PrimaryTypeNode(position, "void"),
-            new IdentifierNode(position, "main"), List.of(), body);
+                new IdentifierNode(position, "main"), List.of(), body);
         ProgramNode program = new ProgramNode(List.of(main));
 
         interpreter.interpret(program, "test");

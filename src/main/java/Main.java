@@ -1,45 +1,47 @@
+import interpeter.Interpreter;
 import lexer.Lexer;
-import lexer.exceptions.LexicalError;
 import parser.ErrorHandler;
 import parser.Parser;
-import parser.exceptions.ErrorHandlerError;
-import parser.exceptions.ParserError;
 import parser.nodes.ProgramNode;
 import source_reader.SourceReader;
-import source_reader.exceptions.SourceReaderError;
 
-import java.io.IOException;
-import java.io.StringReader;
+import java.io.BufferedReader;
+import java.io.FileReader;
 
 public class Main {
-    public static void main(String[] args) {
-        Main app = new Main();
 
-        String program = "func void main() {List<Tuple<String, int>> x=from name, grade in grades where grade > 2 orderBy grade desc take 1 select name, grade, grade * 2;}";
+    public static void main(String[] args) {
+        if (args.length != 1) {
+            System.err.println("Usage: java Main <source file>");
+            System.exit(1);
+        }
+
+        String filePath = args[0];
+        int MAX_IDENTIFIER_LENGTH = 32;
+        int MAX_STRING_LENGTH = 32;
+        int MAX_FRACTION_LENGTH = 6;
 
         try {
-            app.run(program);
+            BufferedReader reader = new BufferedReader(new FileReader(filePath));
+
+            SourceReader sourceReader = new SourceReader(filePath, reader);
+
+            Lexer lexer = new Lexer(sourceReader, filePath, MAX_IDENTIFIER_LENGTH,
+                    MAX_STRING_LENGTH, MAX_FRACTION_LENGTH);
+
+            ErrorHandler errorHandler = new ErrorHandler();
+            Parser parser = new Parser(filePath, lexer, errorHandler);
+
+            ProgramNode program = parser.parse();
+
+            Interpreter interpreter = new Interpreter();
+
+            interpreter.interpret(program, args[0]);
+
         }
         catch (Exception e) {
             System.err.println(e.getMessage());
+            System.exit(1);
         }
-    }
-
-    public void run(String program) throws SourceReaderError, IOException, LexicalError, ParserError, ErrorHandlerError {
-        String filename = "test.ls";
-        StringReader reader = new StringReader(program);
-        SourceReader sourceReader = new SourceReader(filename, reader);
-        int maxIdentifierLength = 10;
-        int maxStringLength = 10;
-        int maxFractionLength = 6;
-        Lexer lexer = new Lexer(sourceReader, filename, maxIdentifierLength, maxStringLength, maxFractionLength);
-        ErrorHandler errorHandler = new ErrorHandler();
-        Parser parser = new Parser(filename, lexer, errorHandler);
-
-        ProgramNode programNode = parser.parse();
-
-        System.out.println("################################################################");
-        System.out.println(programNode.toString());
-        System.out.println(errorHandler);
     }
 }

@@ -568,20 +568,6 @@ public class Interpreter implements Visitor<RuntimeValue> {
         return dict;
     }
 
-    private RuntimeValue executeDictMethod(LsDict dict, String methodName,
-            List<RuntimeValue> arguments, MethodCallNode node) {
-        if (methodName.equals("sort")) {
-            return executeDictSort(dict, arguments.get(0), node);
-        }
-
-        MethodCallable<LsDict> method = dict.getMethods().get(methodName);
-        if (method == null) {
-            throw new InvalidMethodNameError(filename, node.getPosition(),
-                "Dict has no method: " + methodName);
-        }
-        return method.callMethod(dict, arguments);
-    }
-
     private RuntimeValue executeDictSort(LsDict dict, RuntimeValue comparatorArgument, MethodCallNode node) {
         if (!comparatorArgument.isFuncid()) {
             throw new TypeMismatchError(filename, node.getPosition(),

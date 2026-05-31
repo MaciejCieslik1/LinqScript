@@ -604,10 +604,9 @@ public class Interpreter implements Visitor<RuntimeValue> {
             symbolTable.declareVariable(parameters.get(0).getName().getName(), tuple1);
             symbolTable.declareVariable(parameters.get(1).getName().getName(), tuple2);
 
-            comparator.accept(this);
+            RuntimeValue result = comparator.accept(this);
             symbolTable.popScope();
 
-            RuntimeValue result = returnValue;
             returnValue = null;
             isReturning = false;
 

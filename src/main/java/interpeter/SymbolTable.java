@@ -44,9 +44,9 @@ public class SymbolTable {
     private BuiltInFunctionNode createToInt() {
         return new BuiltInFunctionNode("toInt", args -> {
             RuntimeValue arg = args.get(0);
-            if (arg.isInt())   return new LsInt(arg.asInt());
+            if (arg.isInt()) return new LsInt(arg.asInt());
             if (arg.isFloat()) return new LsInt((int) arg.asFloat());
-            if (arg.isChar())  return new LsInt(arg.asChar() - '0');
+            if (arg.isChar()) return new LsInt(arg.asChar() - '0');
             if (arg.isString()) {
                 try {
                     return new LsInt(Integer.parseInt(arg.asString().toString()));
@@ -62,8 +62,8 @@ public class SymbolTable {
         return new BuiltInFunctionNode("toFloat", args -> {
             RuntimeValue arg = args.get(0);
             if (arg.isFloat()) return new LsFloat(arg.asFloat());
-            if (arg.isInt())   return new LsFloat((float) arg.asInt());
-            if (arg.isChar())  return new LsFloat((float) arg.asChar());
+            if (arg.isInt()) return new LsFloat((float) arg.asInt());
+            if (arg.isChar()) return new LsFloat((float) arg.asChar());
             if (arg.isString()) {
                 try {
                     return new LsFloat(Float.parseFloat(arg.asString().toString()));
@@ -95,7 +95,7 @@ public class SymbolTable {
             RuntimeValue arg = args.get(0);
             if (arg.isString()) {
                 String str = arg.asString().toString();
-                if (str.equals("true"))  return new LsBool(true);
+                if (str.equals("true")) return new LsBool(true);
                 if (str.equals("false")) return new LsBool(false);
                 throw new InvalidConversionError("Cannot convert string to bool");
             }
@@ -173,9 +173,5 @@ public class SymbolTable {
             throw new UndeclaredFunctionError("Function with name: " + name + " is not declared");
         }
         return functions.get(name);
-    }
-
-    public boolean hasFunction(String name) {
-        return functions.containsKey(name);
     }
 }

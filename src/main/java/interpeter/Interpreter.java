@@ -482,15 +482,16 @@ public class Interpreter implements Visitor<RuntimeValue> {
 
         if (!condition.isBool())
             throw new TypeMismatchError(filename, node.getPosition(),
-                "Expected bool condition in while statement, got " + condition.getTypeName());
+                    "Expected bool condition in while statement, got " + condition.getTypeName());
 
-        while (!condition.asBool() || isReturning) {
+        while (true) {
             condition = node.getCondition().accept(this);
 
-            if (!condition.isBool()) {
+            if (!condition.isBool())
                 throw new TypeMismatchError(filename, node.getPosition(),
-                "Expected bool condition in while statement, got " + condition.getTypeName());
-            }
+                        "Expected bool condition in while statement, got " + condition.getTypeName());
+
+            if (!condition.asBool() || isReturning) break;
 
             node.getBody().accept(this);
         }

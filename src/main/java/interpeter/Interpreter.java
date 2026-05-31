@@ -653,6 +653,12 @@ public class Interpreter implements Visitor<RuntimeValue> {
     }
 
     @Override
+    public RuntimeValue visit(FunctionCallStatementNode node) {
+        node.getCall().accept(this);
+        return null;
+    }
+
+    @Override
     public RuntimeValue visit(MethodCallNode node) {
         RuntimeValue object = node.getObject().accept(this);
         String methodName = node.getMethodIdentifier().getName();

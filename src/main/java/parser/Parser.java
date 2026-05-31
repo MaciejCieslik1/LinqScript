@@ -385,14 +385,11 @@ public class Parser {
                 elifBlockNodes.add(elifBlockNode);
             }
 
-            if (lastToken.type() != TokenType.T_ELSE) {
-                errorHandler.addError(new MissingElseStatementError(filename, lastToken.position(),
-                    "Missing else keyword after elif block. Found: '" +  lastToken.value() + "'"));
+            if (lastToken.type() == TokenType.T_ELSE) {
+                consumeToken();
+                elseBlockNode = parseBlockNode();
+                if (elseBlockNode == null) {return Optional.empty();}
             }
-            consumeToken();
-
-            elseBlockNode = parseBlockNode();
-            if (elseBlockNode == null) {return Optional.empty();}
         }
 
         return Optional.of(new IfStatementNode(position, ifConditionNode, ifBlockNode, elifConditionNodes,
@@ -913,10 +910,15 @@ public class Parser {
         Position position = lastToken.position();
         consumeToken();
 
+        if (lastToken.type() == TokenType.T_SEMICOLON) {
+            consumeToken();
+            return Optional.of(new ReturnStatementNode(position, null));
+        }
+
         ExpressionNode expressionNode = parseConditionBody();
         if (expressionNode == null) {return Optional.empty();}
 
-        if(!Utils.isCorrectToken(TokenType.T_SEMICOLON ,";", lastToken, errorHandler, filename)) {
+        if (!Utils.isCorrectToken(TokenType.T_SEMICOLON, ";", lastToken, errorHandler, filename)) {
             return Optional.empty();
         }
         consumeToken();
@@ -929,6 +931,16 @@ public class Parser {
 
         ExpressionNode leftNode = parseIdentifierOrSuffixOperations();
         if (leftNode == null) {return Optional.empty();}
+
+        if (lastToken.type() == TokenType.T_SEMICOLON) {
+            consumeToken();
+            if (!(leftNode instanceof FunctionCallNode call)) {
+                errorHandler.addError(new UnexpectedTokenError(filename, position,
+                        "Only function calls can be used as standalone statements."));
+                return Optional.empty();
+            }
+            return Optional.of(new FunctionCallStatementNode(position, call));
+        }
 
         ExpressionNode rightNode = extractRightSide();
         if (rightNode == null) {return Optional.empty();}

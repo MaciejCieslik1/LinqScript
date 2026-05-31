@@ -1574,7 +1574,7 @@ public class TestInterpreter {
     }
 
     @Test
-    public void integration_chainedReassignments() {
+    public void integrationChainedReassignments() {
         BlockNode body = new BlockNode(position, List.of(
                 declare(intType(), "x", intLit(10)),
                 new AssignmentNode(position, id("x"), add(id("x"), intLit(5))),
@@ -1585,7 +1585,7 @@ public class TestInterpreter {
     }
 
     @Test
-    public void integration_complexExpressionAsArgument() {
+    public void integrationComplexExpressionAsArgument() {
         ParameterNode paramX = new ParameterNode(position, intType(), id("x"));
         FunctionDefinitionNode doubleFn = new FunctionDefinitionNode(
                 position, intType(), id("doubleIt"), List.of(paramX),

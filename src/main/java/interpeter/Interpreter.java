@@ -383,7 +383,7 @@ public class Interpreter implements Visitor<RuntimeValue> {
             }
             else {
                 throw new TypeMismatchError(filename, node.getPosition(),
-                        "Invalid types. Cannot apply '>' to " + left.getTypeName() + " and " +
+                        "Invalid types. Cannot apply '<=' to " + left.getTypeName() + " and " +
                                 right.getTypeName());
             }
         }
@@ -396,7 +396,7 @@ public class Interpreter implements Visitor<RuntimeValue> {
             }
             else {
                 throw new TypeMismatchError(filename, node.getPosition(),
-                        "Invalid types. Cannot apply '>' to " + left.getTypeName() + " and " +
+                        "Invalid types. Cannot apply '>=' to " + left.getTypeName() + " and " +
                                 right.getTypeName());
             }
         }
@@ -478,14 +478,8 @@ public class Interpreter implements Visitor<RuntimeValue> {
 
     @Override
     public RuntimeValue visit(WhileStatementNode node) throws TypeMismatchError {
-        RuntimeValue condition = node.getCondition().accept(this);
-
-        if (!condition.isBool())
-            throw new TypeMismatchError(filename, node.getPosition(),
-                    "Expected bool condition in while statement, got " + condition.getTypeName());
-
         while (true) {
-            condition = node.getCondition().accept(this);
+            RuntimeValue condition = node.getCondition().accept(this);
 
             if (!condition.isBool())
                 throw new TypeMismatchError(filename, node.getPosition(),

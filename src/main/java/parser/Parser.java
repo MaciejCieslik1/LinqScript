@@ -450,13 +450,25 @@ public class Parser {
         ExpressionNode orderByClauseNode = null;
         boolean ascending = true;
         if (lastToken.type() == TokenType.T_ORDER_BY) {
+            Position orderByPosition = lastToken.position();
             consumeToken();
-            orderByClauseNode = parseLogicalOr();
+
+            ExpressionNode orderByColumn = parseLogicalOr();
 
             if (lastToken.type() == TokenType.T_DESC) {
                 ascending = false;
+                consumeToken();
             }
-            consumeToken();
+            else if (lastToken.type() == TokenType.T_ASC) {
+                consumeToken();
+            }
+
+            if (!(orderByColumn instanceof IdentifierNode identifierColumn)) {
+                errorHandler.addError(new UnexpectedTokenError(filename, orderByPosition,
+                        "OrderBy column must be an identifier."));
+                return null;
+            }
+            orderByClauseNode = new OrderByNode(orderByPosition, identifierColumn, ascending);
         }
 
         IntLitNode takeNode = checkTakeOption();

@@ -4,7 +4,6 @@ import interpeter.exceptions.*;
 import interpeter.exceptions.symbol_table_exceptions.InvalidConversionError;
 import interpeter.interfaces.Indexable;
 import interpeter.interfaces.LsIterable;
-import interpeter.interfaces.MethodCallable;
 import interpeter.interfaces.Visitor;
 import interpeter.values.*;
 import lexer.TokenType;

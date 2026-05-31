@@ -40,8 +40,8 @@ public class LinqQueryNode extends ExpressionNode {
     @Override
     public String toString() {
         return "LinQuery(FirstColumn(" + keyName.toString() + "), SecondColumn(" + valueName.toString() +
-            "), Source(" + source.toString() + "), Condition(" + condition.toString() + "), OrderBy(" +
-            orderBy.toString() + "), IsAscending(" + isAsc + "), TakeAmount(" + takeAmount.toString() +
+            "), Source(" + source.toString() + "), Condition(" + condition.toString() + "), " +
+            orderBy.toString() + ", TakeAmount(" + takeAmount.toString() +
             "), SelectResult(" + selectResult.toString() + "))";
     }
 }

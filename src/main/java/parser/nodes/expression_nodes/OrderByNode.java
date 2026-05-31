@@ -24,6 +24,6 @@ public class OrderByNode extends ExpressionNode{
 
     @Override
     public String toString() {
-        return "OrderBy(" + orderColumn.toString() + ", isAscending(" + isAscending + "))";
+        return "OrderBy(" + orderColumn.toString() + "), IsAscending(" + isAscending + ")";
     }
 }

@@ -336,23 +336,33 @@ public class Parser {
     }
 
     private Optional<StatementNode> tryParseStatement() throws LexicalError, SourceReaderError, IOException {
-        TokenType type = lastToken.type();
+        ParseFunction[] functions = {
+            this::tryParseIfStatement,
+            this::tryParseWhileStatement,
+            this::tryParseForEachStatement,
+            this::tryParseReturnStatement,
+            this::tryParseAssignment,
+            this::tryParseDeclaration
+        };
 
-        switch(type) {
-            case T_IF: return tryParseIfStatement();
-            case T_WHILE: return tryParseWhileStatement();
-            case T_FOREACH: return tryParseForEachStatement();
-            case T_RETURN: return tryParseReturnStatement();
-            case T_IDENTIFIER: return tryParseAssignment();
-            case T_INT: case T_FLOAT: case T_BOOL: case T_CHAR: case T_FUNCID:
-            case T_STRING: case T_LIST: case T_DICT: case T_TUPLE:
-                return tryParseDeclaration();
-            default: errorHandler.addError(new UnexpectedTokenError(filename, lastToken.position(),
-                "Statement expected. Found: '" + lastToken.value() + "'")); return Optional.empty();
+        for (ParseFunction function : functions) {
+            Optional<StatementNode> result = function.call();
+            if (result.isPresent()) {
+                return result;
+            }
         }
+
+        errorHandler.addError(new UnexpectedTokenError(
+                filename,
+                lastToken.position(),
+                "Statement expected. Found: '" + lastToken.value() + "'"
+        ));
+
+        return Optional.empty();
     }
 
     private Optional<StatementNode> tryParseIfStatement() throws LexicalError, SourceReaderError, IOException {
+        if (lastToken.type() != TokenType.T_IF) { return Optional.empty(); }
         Position position = lastToken.position();
         consumeToken();
 
@@ -874,6 +884,7 @@ public class Parser {
     }
 
     private Optional<StatementNode> tryParseWhileStatement() throws LexicalError, SourceReaderError, IOException {
+        if (lastToken.type() != TokenType.T_WHILE) { return Optional.empty(); }
         Position position = lastToken.position();
         consumeToken();
 
@@ -887,6 +898,7 @@ public class Parser {
     }
 
     private Optional<StatementNode> tryParseForEachStatement() throws LexicalError, SourceReaderError, IOException {
+        if (lastToken.type() != TokenType.T_FOREACH) { return Optional.empty(); }
         Position position = lastToken.position();
         consumeToken();
 
@@ -919,6 +931,7 @@ public class Parser {
     }
 
     private Optional<StatementNode> tryParseReturnStatement() throws LexicalError, SourceReaderError, IOException {
+        if (lastToken.type() != TokenType.T_RETURN) { return Optional.empty(); }
         Position position = lastToken.position();
         consumeToken();
 
@@ -939,6 +952,7 @@ public class Parser {
     }
 
     private Optional<StatementNode> tryParseAssignment() throws LexicalError, SourceReaderError, IOException {
+        if (lastToken.type() != TokenType.T_IDENTIFIER) { return Optional.empty(); }
         Position position = lastToken.position();
 
         ExpressionNode leftNode = parseIdentifierOrSuffixOperations();
@@ -961,6 +975,7 @@ public class Parser {
     }
 
     private Optional<StatementNode> tryParseDeclaration() throws LexicalError, SourceReaderError, IOException {
+        if (!isTokenAType()) { return Optional.empty(); }
         Position position = lastToken.position();
 
         TypeNode typeNode = parseTypeNode();
@@ -973,6 +988,15 @@ public class Parser {
         if (rightNode == null) {return Optional.empty();}
 
         return Optional.of(new VariableDeclarationNode(position, typeNode, identifierNode, rightNode));
+    }
+
+    private boolean isTokenAType() {
+        if (lastToken.type() == TokenType.T_INT || lastToken.type() == TokenType.T_FLOAT ||
+            lastToken.type() == TokenType.T_BOOL || lastToken.type() == TokenType.T_CHAR ||
+            lastToken.type() == TokenType.T_FUNCID || lastToken.type() == TokenType.T_STRING ||
+            lastToken.type() == TokenType.T_LIST || lastToken.type() == TokenType.T_DICT ||
+            lastToken.type() == TokenType.T_TUPLE) { return true; }
+        return false;
     }
 
     private ExpressionNode extractRightSide() throws LexicalError, SourceReaderError, IOException {

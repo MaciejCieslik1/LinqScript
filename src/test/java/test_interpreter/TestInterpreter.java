@@ -96,15 +96,6 @@ public class TestInterpreter {
         interpreter.interpret(new ProgramNode(List.of(main)), "test");
     }
 
-    private void runWithHelpers(List<FunctionDefinitionNode> helpers, StatementNode statementInMain) {
-        BlockNode mainBody = new BlockNode(position, List.of(statementInMain));
-        FunctionDefinitionNode main = new FunctionDefinitionNode(
-                position, voidType(), id("main"), List.of(), mainBody);
-        var all = new java.util.ArrayList<>(helpers);
-        all.add(main);
-        interpreter.interpret(new ProgramNode(all), "test");
-    }
-
     @Test
     public void visitIntLitReturnsLsInt() {
         RuntimeValue result = interpreter.visit(intLit(1));

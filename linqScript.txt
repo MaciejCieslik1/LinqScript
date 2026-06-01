@@ -1,0 +1,21 @@
+func int main() {
+    print(calcSth(1, 2, 3));
+    Dict<String, int> grades = {"Bob": 1, "Sue": 2, "Tim": 3, "Mia": 4};
+    List<Tuple<String, int>> results = useLinq(grades);
+    print(results);
+    return 0;
+}
+
+func List<int> calcSth(int a, int b, int c) {
+    List<int> result = [a, b, c];
+    int i = 0;
+    while (i < result.size()) {
+        result[i] = result[i] + 1;
+        i = i + 1;
+    }
+    return result;
+}
+
+func List<Tuple<String, int>> useLinq(Dict<String, int> grades) {
+    return from name, grade in grades where grade > 1 orderBy grade desc take 2 select name, grade;
+}

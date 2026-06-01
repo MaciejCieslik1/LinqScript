@@ -230,6 +230,20 @@ public class Interpreter implements Visitor<RuntimeValue> {
 
             symbolTable.pushScope();
             for (int i = 0; i < parameters.size(); i++) {
+                ParameterNode parameter = parameters.get(i);
+                RuntimeValue argumentValue = evaluatedArguments.get(i);
+
+                String expectedType = parameter.getType().toString();
+                String actualType = argumentValue.getTypeName();
+
+                if (!expectedType.equals(actualType)) {
+                    symbolTable.popScope();
+
+                    throw new InvalidFunctionCallError(filename, node.getPosition(),
+                            "Type mismatch for parameter '" + parameter.getName().getName() +
+                                    "'. Expected " + expectedType + " but got " + actualType);
+                }
+
                 symbolTable.declareVariable(parameters.get(i).getName().getName(), evaluatedArguments.get(i));
             }
             RuntimeValue result = function.accept(this);

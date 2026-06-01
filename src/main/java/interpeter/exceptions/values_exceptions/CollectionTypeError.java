@@ -1,6 +1,8 @@
 package interpeter.exceptions.values_exceptions;
 
-public class CollectionTypeError extends RuntimeException {
+import interpeter.exceptions.LinqScriptError;
+
+public class CollectionTypeError extends LinqScriptError {
     public CollectionTypeError(String message) {
         super(message);
     }

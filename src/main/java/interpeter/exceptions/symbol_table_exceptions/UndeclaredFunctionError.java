@@ -1,6 +1,8 @@
 package interpeter.exceptions.symbol_table_exceptions;
 
-public class UndeclaredFunctionError extends RuntimeException {
+import interpeter.exceptions.LinqScriptError;
+
+public class UndeclaredFunctionError extends LinqScriptError {
     public UndeclaredFunctionError(String message) {
         super(message);
     }

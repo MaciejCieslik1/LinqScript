@@ -1,6 +1,8 @@
 package interpeter.exceptions.symbol_table_exceptions;
 
-public class InvalidConversionError extends RuntimeException {
+import interpeter.exceptions.LinqScriptError;
+
+public class InvalidConversionError extends LinqScriptError {
     public InvalidConversionError(String message) {
         super(message);
     }

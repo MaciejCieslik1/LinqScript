@@ -1,6 +1,8 @@
 package interpeter.exceptions.values_exceptions;
 
-public class KeyNotFoundError extends RuntimeException {
+import interpeter.exceptions.LinqScriptError;
+
+public class KeyNotFoundError extends LinqScriptError {
     public KeyNotFoundError(String message) {
         super(message);
     }

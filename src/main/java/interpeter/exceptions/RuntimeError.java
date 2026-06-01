@@ -2,13 +2,14 @@ package interpeter.exceptions;
 
 import source_reader.Position;
 
-public abstract class RuntimeError extends RuntimeException {
+public abstract class RuntimeError extends LinqScriptError {
     protected final String filename;
     protected final int line;
     protected final int column;
     protected final String communicate;
 
     public RuntimeError(String filename, Position position, String communicate) {
+        super(communicate);
         this.filename = filename;
         this.line = position.line();
         this.column = position.column();

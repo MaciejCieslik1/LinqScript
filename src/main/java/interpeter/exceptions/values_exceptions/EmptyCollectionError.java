@@ -1,6 +1,8 @@
 package interpeter.exceptions.values_exceptions;
 
-public class EmptyCollectionError extends RuntimeException {
+import interpeter.exceptions.LinqScriptError;
+
+public class EmptyCollectionError extends LinqScriptError {
     public EmptyCollectionError(String communicate) {
         super(communicate);
     }

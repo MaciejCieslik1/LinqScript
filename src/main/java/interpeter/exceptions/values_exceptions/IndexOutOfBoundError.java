@@ -1,6 +1,8 @@
 package interpeter.exceptions.values_exceptions;
 
-public class IndexOutOfBoundError extends RuntimeException {
+import interpeter.exceptions.LinqScriptError;
+
+public class IndexOutOfBoundError extends LinqScriptError {
     public IndexOutOfBoundError(String message) {
         super(message);
     }

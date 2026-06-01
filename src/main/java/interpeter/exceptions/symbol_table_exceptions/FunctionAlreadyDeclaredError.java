@@ -1,6 +1,8 @@
 package interpeter.exceptions.symbol_table_exceptions;
 
-public class FunctionAlreadyDeclaredError extends RuntimeException {
+import interpeter.exceptions.LinqScriptError;
+
+public class FunctionAlreadyDeclaredError extends LinqScriptError {
     public FunctionAlreadyDeclaredError(String message) {
         super(message);
     }

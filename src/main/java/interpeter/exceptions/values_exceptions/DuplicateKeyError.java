@@ -1,6 +1,8 @@
 package interpeter.exceptions.values_exceptions;
 
-public class DuplicateKeyError extends RuntimeException {
+import interpeter.exceptions.LinqScriptError;
+
+public class DuplicateKeyError extends LinqScriptError {
     public DuplicateKeyError(String message) {
         super(message);
     }

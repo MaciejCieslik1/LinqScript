@@ -1947,8 +1947,7 @@ public class TestLexer {
 
         InvalidLiteralError error = assertThrows(InvalidLiteralError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
-        String correctMessage = "[InvalidLiteralError] line: 1 column: 1 communicate:"
-                + " char must have exactly one symbol. Found: 'b'";
+        String correctMessage = "[InvalidLiteralError] communicate: char must have exactly one symbol. Found: 'b' line: 1 column: 1";
 
         assertEquals(correctMessage, expectedMessage);
     }
@@ -1961,8 +1960,7 @@ public class TestLexer {
 
         UnterminatedElementError error = assertThrows(UnterminatedElementError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
-        String correctMessage = "[UnterminatedElementError] line: 1 column: 1 "
-                + "communicate: Missing ' symbol as char ending. Found: 'EOF'";
+        String correctMessage = "[UnterminatedElementError] communicate: Missing ' symbol as char ending. Found: 'EOF' line: 1 column: 1";
 
         assertEquals(correctMessage, expectedMessage);
     }
@@ -1975,8 +1973,7 @@ public class TestLexer {
 
         UnterminatedElementError error = assertThrows(UnterminatedElementError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
-        String correctMessage = "[UnterminatedElementError] line: 1 column: 1 "
-                + "communicate: Missing \" symbol as String ending. Found: 'EOF'";
+        String correctMessage = "[UnterminatedElementError] communicate: Missing \" symbol as String ending. Found: 'EOF' line: 1 column: 1";
 
         assertEquals(correctMessage, expectedMessage);
     }
@@ -1989,8 +1986,7 @@ public class TestLexer {
 
         InvalidLiteralError error = assertThrows(InvalidLiteralError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
-        String correctMessage = "[InvalidLiteralError] line: 1 column: 1 "
-                + "communicate: Invalid symbol. Found: '&'";
+        String correctMessage = "[InvalidLiteralError] communicate: Invalid symbol. Found: '&' line: 1 column: 1";
 
         assertEquals(correctMessage, expectedMessage);
     }
@@ -2003,8 +1999,7 @@ public class TestLexer {
 
         NumberStructureError error = assertThrows(NumberStructureError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
-        String correctMessage = "[NumberStructureError] line: 1 column: 1 "
-                + "communicate: Number cannot contain letters. Found: 't'";
+        String correctMessage = "[NumberStructureError] communicate: Number cannot contain letters. Found: 't' line: 1 column: 1";
 
         assertEquals(correctMessage, expectedMessage);
     }
@@ -2017,8 +2012,7 @@ public class TestLexer {
 
         IdentifierTooLongError error = assertThrows(IdentifierTooLongError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
-        String correctMessage = "[IdentifierTooLongError] line: 1 column: 1 "
-                + "communicate: Identifier cannot be longer than 128 chars. Current length: 129";
+        String correctMessage = "[IdentifierTooLongError] communicate: Identifier cannot be longer than 128 chars. Current length: 129 line: 1 column: 1";
 
         assertEquals(correctMessage, expectedMessage);
     }
@@ -2031,8 +2025,7 @@ public class TestLexer {
 
         NumberStructureError error = assertThrows(NumberStructureError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
-        String correctMessage = "[NumberStructureError] line: 1 column: 1 "
-                + "communicate: int cannot contain leading zero before other number. Found: '1'";
+        String correctMessage = "[NumberStructureError] communicate: int cannot contain leading zero before other number. Found: '1' line: 1 column: 1";
 
         assertEquals(correctMessage, expectedMessage);
     }
@@ -2045,8 +2038,7 @@ public class TestLexer {
 
         NumberOverflowError error = assertThrows(NumberOverflowError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
-        String correctMessage = "[NumberOverflowError] line: 1 column: 1 "
-                + "communicate: int overflow, value of the number is too big. Found: '" + input + "'";
+        String correctMessage = "[NumberOverflowError] communicate: int overflow, value of the number is too big. Found: '" + input + "' line: 1 column: 1";
 
         assertEquals(correctMessage, expectedMessage);
     }
@@ -2059,8 +2051,7 @@ public class TestLexer {
 
         NumberOverflowError error = assertThrows(NumberOverflowError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
-        String correctMessage = "[NumberOverflowError] line: 1 column: 1 "
-                + "communicate: int overflow, value of the number is too big. Found: '21242442347'" ;
+        String correctMessage = "[NumberOverflowError] communicate: int overflow, value of the number is too big. Found: '21242442347' line: 1 column: 1" ;
 
         assertEquals(correctMessage, expectedMessage);
     }
@@ -2073,8 +2064,7 @@ public class TestLexer {
 
         NumberStructureError error = assertThrows(NumberStructureError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
-        String correctMessage = "[NumberStructureError] line: 1 column: 1 "
-                + "communicate: Number cannot contain letters. Found: 't'";
+        String correctMessage = "[NumberStructureError] communicate: Number cannot contain letters. Found: 't' line: 1 column: 1";
 
         assertEquals(correctMessage, expectedMessage);
     }
@@ -2087,8 +2077,7 @@ public class TestLexer {
 
         NumberStructureError error = assertThrows(NumberStructureError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
-        String correctMessage = "[NumberStructureError] line: 1 column: 1 "
-                + "communicate: Missing fractional part of number. Found: EOF";
+        String correctMessage = "[NumberStructureError] communicate: Missing fractional part of number. Found: EOF line: 1 column: 1";
 
         assertEquals(correctMessage, expectedMessage);
     }
@@ -2101,8 +2090,7 @@ public class TestLexer {
 
         FractionTooLongError error = assertThrows(FractionTooLongError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
-        String correctMessage = "[FractionTooLongError] line: 1 column: 1 "
-                + "communicate: Fraction cannot be longer than 6 digits. Current length: 7";
+        String correctMessage = "[FractionTooLongError] communicate: Fraction cannot be longer than 6 digits. Current length: 7 line: 1 column: 1";
 
         assertEquals(correctMessage, expectedMessage);
     }
@@ -2115,8 +2103,7 @@ public class TestLexer {
 
         NumberStructureError error = assertThrows(NumberStructureError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
-        String correctMessage = "[NumberStructureError] line: 1 column: 1 "
-                + "communicate: Missing fractional part of number. Found: 'a'";
+        String correctMessage = "[NumberStructureError] communicate: Missing fractional part of number. Found: 'a' line: 1 column: 1";
 
         assertEquals(correctMessage, expectedMessage);
     }
@@ -2129,8 +2116,7 @@ public class TestLexer {
 
         NumberStructureError error = assertThrows(NumberStructureError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
-        String correctMessage = "[NumberStructureError] line: 1 column: 1 "
-                + "communicate: Multiple dots are forbidden. Found: '.'";
+        String correctMessage = "[NumberStructureError] communicate: Multiple dots are forbidden. Found: '.' line: 1 column: 1";
 
         assertEquals(correctMessage, expectedMessage);
     }
@@ -2143,8 +2129,7 @@ public class TestLexer {
 
         NumberStructureError error = assertThrows(NumberStructureError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
-        String correctMessage = "[NumberStructureError] line: 1 column: 1 "
-                + "communicate: int cannot contain leading zero before other number. Found: '1'";
+        String correctMessage = "[NumberStructureError] communicate: int cannot contain leading zero before other number. Found: '1' line: 1 column: 1";
 
         assertEquals(correctMessage, expectedMessage);
     }
@@ -2157,8 +2142,7 @@ public class TestLexer {
 
         StringTooLongError error = assertThrows(StringTooLongError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
-        String correctMessage = "[StringTooLongError] line: 1 column: 1 "
-                + "communicate: String cannot be longer than 1024 chars. Current length: 1025";
+        String correctMessage = "[StringTooLongError] communicate: String cannot be longer than 1024 chars. Current length: 1025 line: 1 column: 1";
 
         assertEquals(correctMessage, expectedMessage);
     }
@@ -2171,8 +2155,7 @@ public class TestLexer {
 
         UnknownEscapeSequenceError error = assertThrows(UnknownEscapeSequenceError.class, lexer::nextToken);
         String expectedMessage = error.getMessage();
-        String correctMessage = "[UnknownEscapeSequenceError] line: 1 column: 1 "
-                + "communicate: Unknown escape sequence. Found: '\\c'";
+        String correctMessage = "[UnknownEscapeSequenceError] communicate: Unknown escape sequence. Found: '\\c' line: 1 column: 1";
 
         assertEquals(correctMessage, expectedMessage);
     }

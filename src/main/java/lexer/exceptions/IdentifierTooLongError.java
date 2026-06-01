@@ -15,11 +15,10 @@ public class IdentifierTooLongError extends LexicalError {
     @Override
     public String getMessage() {
         String errorCategory = "IdentifierTooLongError";
-        String message = "[" + errorCategory + "] " + "line: " + line + " column: " + column +
-                " communicate: Identifier cannot be longer than " + maxLength + " chars. " + "Current length: "
-                + currentLength;
+        String message = "[" + errorCategory + "] communicate: Identifier cannot be longer than " + maxLength +
+                " chars. " + "Current length: " + currentLength + " line: " + line + " column: " + column;
         if (filename != null) {
-            message += "filename: " + filename + message;
+            message += " filename: " + filename + message;
         }
         return message;
     }

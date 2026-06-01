@@ -29,6 +29,8 @@ public class Interpreter implements Visitor<RuntimeValue> {
     private String filename;
     private boolean isReturning = false;
     private RuntimeValue returnValue = null;
+    private int callDepth = 0;
+    private static final int MAX_CALL_DEPTH = 100;
 
     public void interpret(ProgramNode program, String filename) {
         this.filename = filename;
@@ -37,6 +39,12 @@ public class Interpreter implements Visitor<RuntimeValue> {
         }
         catch (LinqScriptError e) {
             System.err.println(e.getMessage());
+        }
+        catch (StackOverflowError e) {
+            System.err.println("Runtime error: Stack overflow, infinite recursion");
+        }
+        catch (RuntimeException e) {
+            System.err.println("Unexpected runtime error: " + e.getMessage());
         }
     }
 
@@ -173,57 +181,68 @@ public class Interpreter implements Visitor<RuntimeValue> {
 
     @Override
     public RuntimeValue visit(FunctionCallNode node) throws InvalidFunctionCallError, InvalidFunctionCallArgumentNumberError {
-        String functionName;
-
-        if (node.getTarget() instanceof IdentifierNode identifier) {
-            functionName = identifier.getName();
+        if (callDepth >= MAX_CALL_DEPTH) {
+            throw new RuntimeError(filename, node.getPosition(),
+            "Stack overflow: maximum call depth of " + MAX_CALL_DEPTH + " exceeded") {};
         }
-        else {
-            RuntimeValue target = node.getTarget().accept(this);
-            if (target instanceof LsFuncid funcid) {
-                functionName = funcid.getValue();
+        callDepth++;
+
+        try {
+            String functionName;
+
+            if (node.getTarget() instanceof IdentifierNode identifier) {
+                functionName = identifier.getName();
             }
             else {
-                throw new InvalidFunctionCallError(filename, node.getPosition(),
-                        "Invalid element as function call");
+                RuntimeValue target = node.getTarget().accept(this);
+                if (target instanceof LsFuncid funcid) {
+                    functionName = funcid.getValue();
+                }
+                else {
+                    throw new InvalidFunctionCallError(filename, node.getPosition(),
+                            "Invalid element as function call");
+                }
             }
-        }
-        FunctionDefinitionNode function = symbolTable.getFunction(functionName);
+            FunctionDefinitionNode function = symbolTable.getFunction(functionName);
 
-        if (function instanceof BuiltInFunctionNode builtIn) {
+            if (function instanceof BuiltInFunctionNode builtIn) {
+                List<RuntimeValue> evaluatedArguments = new ArrayList<>();
+                for (ExpressionNode argument : node.getArguments()) {
+                    evaluatedArguments.add(argument.accept(this));
+                }
+
+                return executeBuiltIn(builtIn, evaluatedArguments, node);
+            }
+
+            List<ParameterNode> parameters = function.getParameters();
+            List<ExpressionNode> arguments = node.getArguments();
+
+            if (parameters.size() != arguments.size()) {
+                throw new InvalidFunctionCallArgumentNumberError(filename, node.getPosition(),
+                        "Expected " + parameters.size() + " arguments in function call but got " +
+                                arguments.size());
+            }
+
             List<RuntimeValue> evaluatedArguments = new ArrayList<>();
-            for (ExpressionNode argument : node.getArguments()) {
+            for (ExpressionNode argument : arguments) {
                 evaluatedArguments.add(argument.accept(this));
             }
 
-            return executeBuiltIn(builtIn, evaluatedArguments, node);
+            symbolTable.pushScope();
+            for (int i = 0; i < parameters.size(); i++) {
+                symbolTable.declareVariable(parameters.get(i).getName().getName(), evaluatedArguments.get(i));
+            }
+            RuntimeValue result = function.accept(this);
+
+            symbolTable.popScope();
+
+            returnValue = null;
+            isReturning = false;
+            return result;
         }
-
-        List<ParameterNode> parameters = function.getParameters();
-        List<ExpressionNode> arguments = node.getArguments();
-
-        if (parameters.size() != arguments.size()) {
-            throw new InvalidFunctionCallArgumentNumberError(filename, node.getPosition(),
-                "Expected " + parameters.size() + " arguments in function call but got " +
-                    arguments.size());
+        finally {
+            callDepth--;
         }
-
-        List<RuntimeValue> evaluatedArguments = new ArrayList<>();
-        for (ExpressionNode argument : arguments) {
-            evaluatedArguments.add(argument.accept(this));
-        }
-
-        symbolTable.pushScope();
-        for (int i = 0; i < parameters.size(); i++) {
-            symbolTable.declareVariable(parameters.get(i).getName().getName(), evaluatedArguments.get(i));
-        }
-        RuntimeValue result = function.accept(this);
-
-        symbolTable.popScope();
-
-        returnValue = null;
-        isReturning = false;
-        return result;
     }
 
     private RuntimeValue executeBuiltIn(BuiltInFunctionNode builtIn,

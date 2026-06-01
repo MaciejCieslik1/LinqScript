@@ -37,6 +37,7 @@ public interface Visitor<T> {
     T visit(AssignmentNode node) throws InvalidObjectToIndexError;
     T visit(ForEachStatementNode node);
     T visit(FunctionCallStatementNode node);
+    T visit(MethodCallStatementNode node);
     T visit(IfStatementNode node) throws TypeMismatchError;
     T visit(ReturnStatementNode node);
     T visit(VariableDeclarationNode node);

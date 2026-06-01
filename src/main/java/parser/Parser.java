@@ -45,7 +45,7 @@ public class Parser {
         this.isParsingTuple = false;
     }
 
-    public ProgramNode parse() throws IOException, SourceReaderError, LexicalError, ParserError,
+    public ProgramNode parse() throws IOException, SourceReaderError, LexicalError,
             ErrorHandlerError {
         List<FunctionDefinitionNode> functions = new ArrayList<>();
         Optional<FunctionDefinitionNode> function;
@@ -960,12 +960,18 @@ public class Parser {
 
         if (lastToken.type() == TokenType.T_SEMICOLON) {
             consumeToken();
-            if (!(leftNode instanceof FunctionCallNode call)) {
+
+            if (leftNode instanceof FunctionCallNode call) {
+                return Optional.of(new FunctionCallStatementNode(position, call));
+            }
+            else if (leftNode instanceof MethodCallNode methodCall) {
+                return Optional.of(new MethodCallStatementNode(position, methodCall));
+            }
+            else {
                 errorHandler.addError(new UnexpectedTokenError(filename, position,
-                        "Only function calls can be used as standalone statements."));
+                        "Only function or method calls can be used as standalone statements."));
                 return Optional.empty();
             }
-            return Optional.of(new FunctionCallStatementNode(position, call));
         }
 
         ExpressionNode rightNode = extractRightSide();
@@ -991,12 +997,11 @@ public class Parser {
     }
 
     private boolean isTokenAType() {
-        if (lastToken.type() == TokenType.T_INT || lastToken.type() == TokenType.T_FLOAT ||
+        return (lastToken.type() == TokenType.T_INT || lastToken.type() == TokenType.T_FLOAT ||
             lastToken.type() == TokenType.T_BOOL || lastToken.type() == TokenType.T_CHAR ||
             lastToken.type() == TokenType.T_FUNCID || lastToken.type() == TokenType.T_STRING ||
             lastToken.type() == TokenType.T_LIST || lastToken.type() == TokenType.T_DICT ||
-            lastToken.type() == TokenType.T_TUPLE) { return true; }
-        return false;
+            lastToken.type() == TokenType.T_TUPLE);
     }
 
     private ExpressionNode extractRightSide() throws LexicalError, SourceReaderError, IOException {

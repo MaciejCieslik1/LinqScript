@@ -154,6 +154,13 @@ public class SymbolTable {
     public void reassignVariable(String name, RuntimeValue value) {
         for (Map<String, RuntimeValue> scope : scopes) {
             if (scope.containsKey(name)) {
+                RuntimeValue existingValue = scope.get(name);
+
+                if (!existingValue.getTypeName().equals(value.getTypeName())) {
+                    throw new InvalidConversionError("Cannot assign value of type " + value.getTypeName() +
+                            " to variable '" + name + "' of type " + existingValue.getTypeName());
+                }
+
                 scope.put(name, value);
                 return;
             }

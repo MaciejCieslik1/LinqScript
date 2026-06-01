@@ -22,6 +22,6 @@ public class ListTypeNode extends TypeNode {
 
     @Override
     public String toString() {
-        return "Type(List<" + elementType.toString() + ">)";
+        return "List<" + elementType.toString() + ">";
     }
 }

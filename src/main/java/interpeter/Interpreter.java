@@ -107,7 +107,8 @@ public class Interpreter implements Visitor<RuntimeValue> {
         RuntimeValue value = node.getInitializer().accept(this);
         String expectedType = node.getType().accept(this).getTypeName();
 
-        if (!expectedType.equals(value.getTypeName())) {
+        if (!expectedType.equals(value.getTypeName()) &&
+                !(expectedType.equals("funcid") && value.getTypeName().equals("String"))) {
             throw new TypeMismatchError(filename, node.getPosition(),
                     "Type mismatch: Cannot assign " + value.getTypeName() +
                             " to a variable of type " + expectedType);
@@ -616,6 +617,10 @@ public class Interpreter implements Visitor<RuntimeValue> {
     }
 
     private RuntimeValue executeDictSort(LsDict dict, RuntimeValue comparatorArgument, MethodCallNode node) {
+        if (comparatorArgument.isString()) {
+            comparatorArgument = new LsFuncid(comparatorArgument.toString());
+        }
+
         if (!comparatorArgument.isFuncid()) {
             throw new TypeMismatchError(filename, node.getPosition(),
                     "Dict method 'sort' expects a funcid argument, got " +

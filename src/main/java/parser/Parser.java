@@ -42,6 +42,9 @@ public class Parser {
         this.lexer = lexer;
         this.errorHandler = errorHandler;
         this.lastToken = lexer.nextToken();
+        while (this.lastToken.type() == TokenType.T_COMMENT) {
+            this.lastToken = lexer.nextToken();
+        }
         this.isParsingTuple = false;
     }
 
@@ -103,6 +106,10 @@ public class Parser {
 
     private void consumeToken() throws LexicalError, SourceReaderError, IOException {
         lastToken = lexer.nextToken();
+
+        while (lastToken.type() == TokenType.T_COMMENT) {
+            lastToken = lexer.nextToken();
+        }
     }
 
     private TypeNode parseTypeNode() throws LexicalError, SourceReaderError, IOException {

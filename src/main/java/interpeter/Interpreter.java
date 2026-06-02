@@ -172,6 +172,21 @@ public class Interpreter implements Visitor<RuntimeValue> {
     public RuntimeValue visit(FunctionDefinitionNode node) {
         node.getBody().accept(this);
         RuntimeValue result = returnValue;
+        String declaredReturnType = node.getReturnType().accept(this).getTypeName();
+
+        if (!declaredReturnType.equals("void")) {
+            if (result == null) {
+                throw new TypeMismatchError(filename, node.getPosition(),
+                        "Function '" + node.getName().getName() + "' declares return type '" +
+                                declaredReturnType + "' but no value was returned");
+            }
+            if (!result.getTypeName().equals(declaredReturnType)) {
+                throw new TypeMismatchError(filename, node.getPosition(),
+                        "Function '" + node.getName().getName() + "' declares return type '" +
+                                declaredReturnType + "' but returned '" + result.getTypeName() + "'");
+            }
+        }
+
 
         returnValue = null;
         isReturning = false;

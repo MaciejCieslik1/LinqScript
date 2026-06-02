@@ -9,7 +9,7 @@ public class InvalidFunctionCallArgumentNumberError extends RuntimeError {
 
     @Override
     public String getMessage() {
-        String errorCategory = "InvalidObjectToIndexError";
+        String errorCategory = "InvalidFunctionCallArgumentError";
         return "[" + errorCategory + "] " + super.getMessage();
     }
 }

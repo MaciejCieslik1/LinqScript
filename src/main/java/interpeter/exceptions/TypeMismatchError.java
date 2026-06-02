@@ -9,7 +9,7 @@ public class TypeMismatchError extends RuntimeError {
 
     @Override
     public String getMessage() {
-        String errorCategory = "InvalidObjectToIndexError";
+        String errorCategory = "TypeMismatchError";
         return "[" + errorCategory + "] " + super.getMessage();
     }
 }

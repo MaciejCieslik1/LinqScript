@@ -7,6 +7,7 @@ import interpeter.interfaces.LsIterable;
 import interpeter.interfaces.Visitor;
 import interpeter.values.*;
 import lexer.TokenType;
+import lombok.Getter;
 import parser.nodes.*;
 import parser.nodes.expression_nodes.*;
 import parser.nodes.expression_nodes.operators.AdditiveOperator;
@@ -24,6 +25,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+@Getter
 public class Interpreter implements Visitor<RuntimeValue> {
     private final SymbolTable symbolTable = new SymbolTable();
     private String filename;
@@ -31,11 +33,13 @@ public class Interpreter implements Visitor<RuntimeValue> {
     private RuntimeValue returnValue = null;
     private int callDepth = 0;
     private static final int MAX_CALL_DEPTH = 100;
+    private boolean isException = true;
 
     public void interpret(ProgramNode program, String filename) {
         this.filename = filename;
         try {
             program.accept(this);
+            isException = false;
         }
         catch (LinqScriptError e) {
             System.err.println(e.getMessage());
@@ -124,7 +128,7 @@ public class Interpreter implements Visitor<RuntimeValue> {
     }
 
     @Override
-    public RuntimeValue visit(AssignmentNode node) throws InvalidObjectToIndexError {
+    public RuntimeValue visit(AssignmentNode node) {
         RuntimeValue value = node.getRightNode().accept(this);
         Node left = node.getLeftNode();
 

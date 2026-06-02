@@ -9,7 +9,7 @@ public class DivisionByZeroError extends RuntimeError {
 
     @Override
     public String getMessage() {
-        String errorCategory = "InvalidObjectToIndexError";
+        String errorCategory = "DivisionByZeroError";
         return "[" + errorCategory + "] " + super.getMessage();
     }
 }

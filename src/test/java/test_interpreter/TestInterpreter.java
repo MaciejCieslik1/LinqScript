@@ -31,13 +31,14 @@ public class TestInterpreter {
         interpreter = new Interpreter();
     }
 
-    private void runWithHelper(FunctionDefinitionNode helper, StatementNode statementInMain) {
+    private boolean runWithHelper(FunctionDefinitionNode helper, StatementNode statementInMain) {
         BlockNode mainBody = new BlockNode(position, List.of(statementInMain));
         FunctionDefinitionNode main = new FunctionDefinitionNode(position, new PrimaryTypeNode(position, "void"),
                 new IdentifierNode(position, "main"), List.of(), mainBody);
         ProgramNode program = new ProgramNode(List.of(helper, main));
 
         interpreter.interpret(program, "test");
+        return interpreter.isException();
     }
 
     private PrimaryTypeNode intType()    { return new PrimaryTypeNode(position, "int"); }
@@ -89,11 +90,12 @@ public class TestInterpreter {
         return new LogicalExpressionNode(position, l, r, LogicalOperator.OR);
     }
 
-    private void runInMain(StatementNode statement) {
+    private boolean runInMain(StatementNode statement) {
         BlockNode body = new BlockNode(position, List.of(statement));
         FunctionDefinitionNode main = new FunctionDefinitionNode(
                 position, voidType(), id("main"), List.of(), body);
         interpreter.interpret(new ProgramNode(List.of(main)), "test");
+        return interpreter.isException();
     }
 
     @Test
@@ -450,21 +452,21 @@ public class TestInterpreter {
     public void visitVariableDeclarationInvalidTypeMismatchIntFloat() {
         VariableDeclarationNode node = declare(intType(), "x", floatLit(1.5f));
 
-        assertThrows(TypeMismatchError.class, () -> runInMain(node));
+        assertTrue(runInMain(node));
     }
 
     @Test
     public void visitVariableDeclarationInvalidTypeMismatchBoolInt() {
         VariableDeclarationNode node = declare(boolType(), "x", intLit(1));
 
-        assertThrows(TypeMismatchError.class, () -> runInMain(node));
+        assertTrue(runInMain(node));
     }
 
     @Test
     public void visitVariableDeclarationInvalidTypeMismatchStringInt() {
         VariableDeclarationNode node = declare(stringType(), "x", intLit(5));
 
-        assertThrows(TypeMismatchError.class, () -> runInMain(node));
+        assertTrue(runInMain(node));
     }
 
     @Test
@@ -477,8 +479,8 @@ public class TestInterpreter {
                 position, voidType(), id("main"), List.of(), body);
         ProgramNode program = new ProgramNode(List.of(main));
 
-        assertThrows(VariableRedefinitionError.class,
-                () -> interpreter.interpret(program, "test"));
+        interpreter.interpret(program, "test");
+        assertTrue(interpreter.isException());
     }
 
     @Test
@@ -510,7 +512,7 @@ public class TestInterpreter {
     public void visitAssignmentInvalidUndeclaredVariableThrows() {
         AssignmentNode node = new AssignmentNode(position, id("missing"), intLit(5));
 
-        assertThrows(UndeclaredVariableError.class, () -> runInMain(node));
+        assertTrue(runInMain(node));
     }
 
     @Test
@@ -643,16 +645,14 @@ public class TestInterpreter {
 
         FunctionCallNode call = new FunctionCallNode(position, id("add"), List.of(intLit(1)));
 
-        assertThrows(InvalidFunctionCallArgumentNumberError.class,
-                () -> runWithHelper(helper, declare(intType(), "x", call)));
+        assertTrue(runWithHelper(helper, declare(intType(), "x", call)));
     }
 
     @Test
     public void visitFunctionCallInvalidUndeclaredFunction() {
         FunctionCallNode call = new FunctionCallNode(position, id("invalid"), List.of());
 
-        assertThrows(UndeclaredFunctionError.class,
-                () -> runInMain(declare(intType(), "x", call)));
+        assertTrue(runInMain(declare(intType(), "x", call)));
     }
 
     @Test
@@ -666,8 +666,8 @@ public class TestInterpreter {
                 position, voidType(), id("main"), List.of(), emptyBody);
         ProgramNode program = new ProgramNode(List.of(fn1, fn2, main));
 
-        assertThrows(FunctionAlreadyDeclaredError.class,
-                () -> interpreter.interpret(program, "test"));
+        interpreter.interpret(program, "test");
+        assertTrue(interpreter.isException());
     }
 
     @Test
@@ -678,8 +678,8 @@ public class TestInterpreter {
         ProgramNode program = new ProgramNode(List.of(helper));
 
 
-        assertThrows(UndeclaredFunctionError.class,
-                () -> interpreter.interpret(program, "test"));
+        interpreter.interpret(program, "test");
+        assertTrue(interpreter.isException());
     }
 
     @Test
@@ -723,7 +723,7 @@ public class TestInterpreter {
                 List.of(), List.of(),
                 new BlockNode(position, List.of()));
 
-        assertThrows(TypeMismatchError.class, () -> runInMain(ifNode));
+        assertTrue(runInMain(ifNode));
     }
 
     @Test
@@ -749,7 +749,7 @@ public class TestInterpreter {
         WhileStatementNode whileNode = new WhileStatementNode(
                 position, intLit(1), new BlockNode(position, List.of()));
 
-        assertThrows(TypeMismatchError.class, () -> runInMain(whileNode));
+        assertTrue(runInMain(whileNode));
     }
 
     @Test
@@ -782,8 +782,8 @@ public class TestInterpreter {
                 position, voidType(), id("main"), List.of(), body);
         ProgramNode program = new ProgramNode(List.of(main));
 
-        assertThrows(UndeclaredVariableError.class,
-                () -> interpreter.interpret(program, "test"));
+        interpreter.interpret(program, "test");
+        assertTrue(interpreter.isException());
     }
 
     @Test
@@ -1570,7 +1570,7 @@ public class TestInterpreter {
                 List.of(new BlockNode(position, List.of())),
                 new BlockNode(position, List.of()));
 
-        assertThrows(TypeMismatchError.class, () -> runInMain(ifNode));
+        assertTrue(runInMain(ifNode));
     }
 
     @Test

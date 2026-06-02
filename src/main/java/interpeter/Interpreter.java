@@ -922,10 +922,10 @@ public class Interpreter implements Visitor<RuntimeValue> {
         if (aggregateNode.getFunctionType() == TokenType.T_MIN) {
             RuntimeValue min = columnValues.get(0);
 
-            for (RuntimeValue v : columnValues) {
-                if ((v.isInt() && v.asInt() < min.asInt()) ||
-                        (v.isFloat() && v.asFloat() < min.asFloat())) {
-                    min = v;
+            for (RuntimeValue value : columnValues) {
+                if ((value.isInt() && value.asInt() < min.asInt()) ||
+                        (value.isFloat() && value.asFloat() < min.asFloat())) {
+                    min = value;
                 }
             }
             return min;

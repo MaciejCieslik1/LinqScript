@@ -43,12 +43,15 @@ public class Interpreter implements Visitor<RuntimeValue> {
         }
         catch (LinqScriptError e) {
             System.err.println(e.getMessage());
+            isException = true;
         }
         catch (StackOverflowError e) {
             System.err.println("Runtime error: Stack overflow, infinite recursion");
+            isException = true;
         }
         catch (RuntimeException e) {
             System.err.println("Unexpected runtime error: " + e.getMessage());
+            isException = true;
         }
     }
 

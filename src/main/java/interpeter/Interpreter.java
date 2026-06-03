@@ -36,6 +36,7 @@ public class Interpreter implements Visitor<RuntimeValue> {
     private boolean isException = true;
 
     public void interpret(ProgramNode program, String filename) {
+        isException = false;
         this.filename = filename;
         try {
             program.accept(this);

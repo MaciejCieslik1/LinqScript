@@ -1431,7 +1431,7 @@ public class TestInterpreter {
         LinqQueryNode query = new LinqQueryNode(position,
                 id("key"), id("value"), dict, where, null, true, null, select);
 
-        assertThrows(UndeclaredVariableError.class, () -> interpreter.visit(query));
+        assertThrows(RuntimeSymbolTableError.class, () -> interpreter.visit(query));
     }
 
     @Test

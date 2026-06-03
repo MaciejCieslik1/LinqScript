@@ -2,6 +2,8 @@ package interpeter;
 
 import interpeter.exceptions.*;
 import interpeter.exceptions.symbol_table_exceptions.InvalidConversionError;
+import interpeter.exceptions.symbol_table_exceptions.UndeclaredFunctionError;
+import interpeter.exceptions.symbol_table_exceptions.UndeclaredVariableError;
 import interpeter.interfaces.Indexable;
 import interpeter.interfaces.LsIterable;
 import interpeter.interfaces.Visitor;
@@ -42,16 +44,16 @@ public class Interpreter implements Visitor<RuntimeValue> {
             program.accept(this);
             isException = false;
         }
-        catch (LinqScriptError e) {
-            System.err.println(e.getMessage());
+        catch (LinqScriptError error) {
+            System.err.println(error.getMessage());
             isException = true;
         }
-        catch (StackOverflowError e) {
+        catch (StackOverflowError error) {
             System.err.println("Runtime error: Stack overflow, infinite recursion");
             isException = true;
         }
-        catch (RuntimeException e) {
-            System.err.println("Unexpected runtime error: " + e.getMessage());
+        catch (RuntimeException error) {
+            System.err.println("Unexpected runtime error: " + error.getMessage());
             isException = true;
         }
     }
@@ -88,12 +90,19 @@ public class Interpreter implements Visitor<RuntimeValue> {
 
     @Override
     public RuntimeValue visit(ProgramNode node) {
-        for (FunctionDefinitionNode function : node.getFunctions()) {
-            symbolTable.declareFunction(function.getName().getName(), function);
+        try {
+            for (FunctionDefinitionNode function : node.getFunctions()) {
+                symbolTable.declareFunction(function.getName().getName(), function);
+            }
+            FunctionDefinitionNode main = symbolTable.getFunction("main");
+            return main.accept(this);
         }
-
-        FunctionDefinitionNode main = symbolTable.getFunction("main");
-        return main.accept(this);
+        catch (RuntimeError error) {
+            throw error;
+        }
+        catch (LinqScriptError error) {
+            throw new RuntimeSymbolTableError(filename, node.getPosition(), error.getMessage());
+        }
     }
 
     @Override
@@ -121,14 +130,25 @@ public class Interpreter implements Visitor<RuntimeValue> {
                     "Type mismatch: Cannot assign " + value.getTypeName() +
                             " to a variable of type " + expectedType);
         }
-        symbolTable.declareVariable(node.getIdentifier().getName(), value);
+
+        try {
+            symbolTable.declareVariable(node.getIdentifier().getName(), value);
+        }
+        catch (LinqScriptError error) {
+            throw new RuntimeSymbolTableError(filename, node.getPosition(), error.getMessage()) {};
+        }
 
         return null;
     }
 
     @Override
     public RuntimeValue visit(IdentifierNode node) {
-        return symbolTable.getVariable(node.getName());
+        try {
+            return symbolTable.getVariable(node.getName());
+        }
+        catch (UndeclaredVariableError error) {
+            throw new RuntimeSymbolTableError(filename, node.getPosition(), error.getMessage());
+        }
     }
 
     @Override
@@ -137,33 +157,34 @@ public class Interpreter implements Visitor<RuntimeValue> {
         Node left = node.getLeftNode();
 
         if (left instanceof IdentifierNode identifier) {
-            symbolTable.reassignVariable(identifier.getName(), value);
-
+            try {
+                symbolTable.reassignVariable(identifier.getName(), value);
+            }
+            catch (LinqScriptError error) {
+                throw new RuntimeSymbolTableError(filename, node.getPosition(), error.getMessage());
+            }
         }
         else if (left instanceof IndexCallNode indexCall) {
             RuntimeValue object = indexCall.getObject().accept(this);
             RuntimeValue index = indexCall.getIndex().accept(this);
 
-            if (object instanceof LsList list) {
-                list.set(index.asInt(), value);
+            try {
+                if (object instanceof LsList list) list.set(index.asInt(), value);
+                else if (object instanceof LsTuple tuple) tuple.set(index.asInt(), value);
+                else if (object instanceof LsDict dict) dict.set(index, value);
+                else if (object instanceof LsString string) string.set(index.asInt(), value.asChar());
+                else throw new InvalidObjectToIndexError(filename, indexCall.getPosition(),
+                            "Cannot perform index operation on this object");
             }
-            else if (object instanceof LsTuple tuple) {
-                tuple.set(index.asInt(), value);
+            catch (InvalidObjectToIndexError error) {
+                throw error;
             }
-            else if (object instanceof LsDict dict) {
-                dict.set(index, value);
-            }
-            else if (object instanceof LsString string) {
-                string.set(index.asInt(), value.asChar());
-            }
-            else {
-                throw new InvalidObjectToIndexError(filename, indexCall.getPosition(),
-                    "Cannot perform index operation on this object");
+            catch (LinqScriptError error) {
+                throw new RuntimeValueError(filename, indexCall.getPosition(), error.getMessage());
             }
         }
         return null;
     }
-
     @Override
     public RuntimeValue visit(ReturnStatementNode node) {
         if (node.getExpression() != null) {
@@ -227,7 +248,12 @@ public class Interpreter implements Visitor<RuntimeValue> {
                             "Invalid element as function call");
                 }
             }
-            FunctionDefinitionNode function = symbolTable.getFunction(functionName);
+            FunctionDefinitionNode function;
+            try {
+                function = symbolTable.getFunction(functionName);
+            } catch (UndeclaredFunctionError error) {
+                throw new RuntimeSymbolTableError(filename, node.getPosition(), error.getMessage());
+            }
 
             if (function instanceof BuiltInFunctionNode builtIn) {
                 List<RuntimeValue> evaluatedArguments = new ArrayList<>();
@@ -659,13 +685,16 @@ public class Interpreter implements Visitor<RuntimeValue> {
     public RuntimeValue visit(IndexCallNode node) {
         RuntimeValue object = node.getObject().accept(this);
         RuntimeValue index = node.getIndex().accept(this);
-
         if (object instanceof Indexable indexableObject) {
-            return indexableObject.get(index);
+            try {
+                return indexableObject.get(index);
+            }
+            catch (LinqScriptError error) {
+                throw new RuntimeValueError(filename, node.getPosition(), error.getMessage());
+            }
         }
-
         throw new InvalidObjectToIndexError(filename, node.getPosition(),
-            "Cannot perform index operation on " + object.getTypeName());
+                "Cannot perform index operation on " + object.getTypeName());
     }
 
     @Override

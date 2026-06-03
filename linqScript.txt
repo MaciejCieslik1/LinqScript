@@ -50,5 +50,5 @@ func String escapeChars() {
 }
 
 func int invalidFunction() {
-    return 2;
+    return x;
 }

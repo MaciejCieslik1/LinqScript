@@ -1,0 +1,54 @@
+func int main() {
+    //print(calcSth(1, 2, 3));
+    //Dict<String, int> grades = {"Bob": 1, "Sue": 2, "Tim": 3, "Mia": 4};
+    //List<Tuple<String, int>> results = useLinq(grades);
+    //print(results);
+    //print(factorial(5));
+
+    String word = escapeChars();
+    invalidFunction();
+
+    //Dict<String, int> grades2 = {"Bob": 1, "Tim": 4, "Mia": 3, "Sue": 2};
+    //funcid sortRule = "checkPrices";
+    //List<Tuple<String, int>> sorted = grades2.sort(sortRule);
+    //print(sorted);
+
+    return 0;
+}
+
+func List<int> calcSth(int a, int b, int c) {
+    List<int> result = [a, b, c];
+    int i = 0;
+    while (i < result.size()) {
+        result[i] = result[i] + 1;
+        i = i + 1;
+    }
+    return result;
+}
+
+func int factorial(int n) {
+    if (n <= 1) {
+        return n;
+    }
+    return n * factorial(n - 1);
+}
+
+func List<Tuple<String, int>> useLinq(Dict<String, int> grades) {
+    return from name, grade in grades where grade > 1 orderBy grade desc take 2 select name, grade;
+}
+
+func bool checkPrices(Tuple<String, int> pair1, Tuple<String, int> pair2) {
+    int value1 = pair1[1];
+    int value2 = pair2[1];
+    return value1 < value2;
+}
+
+func String escapeChars() {
+    String word = "\'abc\\\"";
+    print(word);
+    return word;
+}
+
+func int invalidFunction() {
+    return 2;
+}

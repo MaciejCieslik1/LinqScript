@@ -1,10 +1,12 @@
 package parser.nodes.expression_nodes;
 
-import interpeter.visitor.Visitor;
+import interpeter.interfaces.Visitor;
 import lombok.EqualsAndHashCode;
+import lombok.Getter;
 import parser.nodes.Node;
 import source_reader.Position;
 
+@Getter
 @EqualsAndHashCode(callSuper = true)
 public class UnaryExpressionNode extends ExpressionNode {
     private final Node operand;

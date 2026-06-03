@@ -1,6 +1,6 @@
 package parser.nodes.expression_nodes;
 
-import interpeter.visitor.Visitor;
+import interpeter.interfaces.Visitor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import parser.nodes.literal_nodes.IntLitNode;
@@ -40,8 +40,8 @@ public class LinqQueryNode extends ExpressionNode {
     @Override
     public String toString() {
         return "LinQuery(FirstColumn(" + keyName.toString() + "), SecondColumn(" + valueName.toString() +
-            "), Source(" + source.toString() + "), Condition(" + condition.toString() + "), OrderBy(" +
-            orderBy.toString() + "), IsAscending(" + isAsc + "), TakeAmount(" + takeAmount.toString() +
+            "), Source(" + source.toString() + "), Condition(" + condition.toString() + "), " +
+            orderBy.toString() + ", TakeAmount(" + takeAmount.toString() +
             "), SelectResult(" + selectResult.toString() + "))";
     }
 }

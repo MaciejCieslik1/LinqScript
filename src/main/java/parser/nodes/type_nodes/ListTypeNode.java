@@ -1,6 +1,6 @@
 package parser.nodes.type_nodes;
 
-import interpeter.visitor.Visitor;
+import interpeter.interfaces.Visitor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import source_reader.Position;
@@ -22,6 +22,6 @@ public class ListTypeNode extends TypeNode {
 
     @Override
     public String toString() {
-        return "Type(List<" + elementType.toString() + ">)";
+        return "List<" + elementType.toString() + ">";
     }
 }

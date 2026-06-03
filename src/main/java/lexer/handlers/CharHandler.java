@@ -79,6 +79,7 @@ public class CharHandler extends TypeHandler {
             case 'n' -> '\n';
             case 't' -> '\t';
             case 'r' -> '\r';
+            case '\'' -> '\'';
             case '\"' -> '\"';
             case '\\' -> '\\';
             default -> throw new UnknownEscapeSequenceError(filename, position,

@@ -1,6 +1,6 @@
 package parser.nodes.type_nodes;
 
-import interpeter.visitor.Visitor;
+import interpeter.interfaces.Visitor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import source_reader.Position;
@@ -28,6 +28,6 @@ public class TupleTypeNode extends TypeNode {
         for (TypeNode expression : elementTypes) {
             listRepresentation.append(expression.toString()).append(", ");
         }
-        return "Type(Tuple<" + listRepresentation.substring(0, listRepresentation.length() - 2) + ">)";
+        return "Tuple<" + listRepresentation.substring(0, listRepresentation.length() - 2) + ">";
     }
 }

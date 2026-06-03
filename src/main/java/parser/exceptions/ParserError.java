@@ -17,9 +17,9 @@ public abstract class ParserError extends Exception {
 
     @Override
     public String getMessage() {
-        String message = "line: " + line + " column: " + column + " communicate: " + communicate;
+        String message = "communicate: " + communicate + "line: " + line + " column: " + column;
         if (filename != null) {
-            message = "filename: " + filename + " " + message;
+            message += " filename: " + filename;
         }
         return message;
     }

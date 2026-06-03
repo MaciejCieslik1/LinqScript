@@ -15,11 +15,10 @@ public class StringTooLongError extends LexicalError {
     @Override
     public String getMessage() {
         String errorCategory = "StringTooLongError";
-        String message = "[" + errorCategory + "] " + "line: " + line + " column: " + column +
-                " communicate: String cannot be longer than " + maxLength + " chars. " + "Current length: " +
-                currentLength;
+        String message = "[" + errorCategory + "] communicate: String cannot be longer than " + maxLength +
+                " chars. " + "Current length: " +  currentLength + " line: " + line + " column: " + column;
         if (filename != null) {
-            message += "filename: " + filename + message;
+            message += " filename: " + filename;
         }
         return message;
     }

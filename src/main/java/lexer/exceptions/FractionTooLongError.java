@@ -15,11 +15,10 @@ public class FractionTooLongError extends LexicalError {
     @Override
     public String getMessage() {
         String errorCategory = "FractionTooLongError";
-        String message = "[" + errorCategory + "] " + "line: " + line + " column: " + column +
-                " communicate: Fraction cannot be longer than " + maxLength + " digits. " + "Current length: " +
-                currentLength;
+        String message = "[" + errorCategory + "] communicate: Fraction cannot be longer than " + maxLength +
+                " digits. " + "Current length: " + currentLength + " line: " + line + " column: " + column;
         if (filename != null) {
-            message += "filename: " + filename + message;
+            message += " filename: " + filename + message;
         }
         return message;
     }

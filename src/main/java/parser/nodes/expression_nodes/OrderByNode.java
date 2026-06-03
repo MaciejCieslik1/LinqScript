@@ -1,6 +1,6 @@
 package parser.nodes.expression_nodes;
 
-import interpeter.visitor.Visitor;
+import interpeter.interfaces.Visitor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import source_reader.Position;
@@ -24,6 +24,6 @@ public class OrderByNode extends ExpressionNode{
 
     @Override
     public String toString() {
-        return "OrderBy(" + orderColumn.toString() + ", isAscending(" + isAscending + "))";
+        return "OrderBy(" + orderColumn.toString() + "), IsAscending(" + isAscending + ")";
     }
 }

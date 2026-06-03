@@ -14,12 +14,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class TestBlockStatements {
     @Test
-    public void parseBlockMultipleStatements() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
+    public void parseBlockMultipleStatements() throws LexicalError, SourceReaderError, IOException, ErrorHandlerError {
         String input = "func void main() {int x=1; float y=2.0;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(ReturnType(Type(void)), Identifier(main), Parameters([]), Block([Statement(Declaration(Type(int), Identifier(x), Expression(int(1)))), Statement(Declaration(Type(float), Identifier(y), Expression(float(2.0))))]))]";
+        String correctVisualization = "Program[Function(ReturnType(void), Identifier(main), Parameters([]), Block([Statement(Declaration(int, Identifier(x), Expression(int(1)))), Statement(Declaration(float, Identifier(y), Expression(float(2.0))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -27,12 +27,12 @@ public class TestBlockStatements {
     }
 
     @Test
-    public void parseBlockEmpty() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
+    public void parseBlockEmpty() throws LexicalError, SourceReaderError, IOException, ErrorHandlerError {
         String input = "func void main() {}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(ReturnType(Type(void)), Identifier(main), Parameters([]), Block([]))]";
+        String correctVisualization = "Program[Function(ReturnType(void), Identifier(main), Parameters([]), Block([]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -40,12 +40,12 @@ public class TestBlockStatements {
     }
 
     @Test
-    public void parseBlockIfInside() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
+    public void parseBlockIfInside() throws LexicalError, SourceReaderError, IOException, ErrorHandlerError {
         String input = "func void main() {if(2 > 1) {}}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(ReturnType(Type(void)), Identifier(main), Parameters([]), Block([Statement(If(Condition(Relational(GREATER, int(2), int(1))), Elifs([]), Block([]))))]))]";
+        String correctVisualization = "Program[Function(ReturnType(void), Identifier(main), Parameters([]), Block([Statement(If(Condition(Relational(GREATER, int(2), int(1))), Elifs([]), Block([]))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -53,12 +53,12 @@ public class TestBlockStatements {
     }
 
     @Test
-    public void parseBlockIfInsideWithElifs() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
+    public void parseBlockIfInsideWithElifs() throws LexicalError, SourceReaderError, IOException, ErrorHandlerError {
         String input = "func void main() {if(2 > 1) {} elif(3 < 2) {} elif(true == false) {} else {}}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(ReturnType(Type(void)), Identifier(main), Parameters([]), Block([Statement(If(Condition(Relational(GREATER, int(2), int(1))), Elifs([Condition(Relational(LESS, int(3), int(2))), Block([])), Condition(Relational(EQUAL, bool(true), bool(false))), Block([])), ]), Block([]))))]))]";
+        String correctVisualization = "Program[Function(ReturnType(void), Identifier(main), Parameters([]), Block([Statement(If(Condition(Relational(GREATER, int(2), int(1))), Elifs([Condition(Relational(LESS, int(3), int(2))), Block([])), Condition(Relational(EQUAL, bool(true), bool(false))), Block([])), ]), Block([]))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -66,12 +66,12 @@ public class TestBlockStatements {
     }
 
     @Test
-    public void parseBlockWhileInside() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
+    public void parseBlockWhileInside() throws LexicalError, SourceReaderError, IOException, ErrorHandlerError {
         String input = "func void main() {while(2 > 1) {}}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(ReturnType(Type(void)), Identifier(main), Parameters([]), Block([Statement(While(Condition(Relational(GREATER, int(2), int(1))), Block([])))]))]";
+        String correctVisualization = "Program[Function(ReturnType(void), Identifier(main), Parameters([]), Block([Statement(While(Condition(Relational(GREATER, int(2), int(1))), Block([])))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -79,12 +79,12 @@ public class TestBlockStatements {
     }
 
     @Test
-    public void parseBlockForEachInside() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
+    public void parseBlockForEachInside() throws LexicalError, SourceReaderError, IOException, ErrorHandlerError {
         String input = "func void main() {List<int> nums=[1, 2]; forEach(int i in nums) {}}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(ReturnType(Type(void)), Identifier(main), Parameters([]), Block([Statement(Declaration(Type(List<Type(int)>), Identifier(nums), Expression(List[int(1), int(2)]))), Statement(ForEach(Iterator(Type(int), Identifier(i)), Collection(Expression(Identifier(nums))), Block([])))]))]";
+        String correctVisualization = "Program[Function(ReturnType(void), Identifier(main), Parameters([]), Block([Statement(Declaration(List<int>, Identifier(nums), Expression(List[int(1), int(2)]))), Statement(ForEach(Iterator(int, Identifier(i)), Collection(Expression(Identifier(nums))), Block([])))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -92,12 +92,12 @@ public class TestBlockStatements {
     }
 
     @Test
-    public void parseBlockReturnInside() throws LexicalError, SourceReaderError, IOException, ParserError, ErrorHandlerError {
+    public void parseBlockReturnInside() throws LexicalError, SourceReaderError, IOException, ErrorHandlerError {
         String input = "func int main() {return 0;}";
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(ReturnType(Type(int)), Identifier(main), Parameters([]), Block([Statement(Return(Expression(int(0))))]))]";
+        String correctVisualization = "Program[Function(ReturnType(int), Identifier(main), Parameters([]), Block([Statement(Return(Expression(int(0))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());

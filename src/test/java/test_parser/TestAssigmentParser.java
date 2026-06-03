@@ -19,7 +19,7 @@ public class TestAssigmentParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(ReturnType(Type(void)), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(Identifier(x)), ExpressionRight(int(1))))]))]";
+        String correctVisualization = "Program[Function(ReturnType(void), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(Identifier(x)), ExpressionRight(int(1))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -32,7 +32,7 @@ public class TestAssigmentParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(ReturnType(Type(void)), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(Identifier(x)), ExpressionRight(List[int(1), int(2)])))]))]";
+        String correctVisualization = "Program[Function(ReturnType(void), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(Identifier(x)), ExpressionRight(List[int(1), int(2)])))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -45,7 +45,7 @@ public class TestAssigmentParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(ReturnType(Type(void)), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(Identifier(x)), ExpressionRight(Identifier(y))))]))]";
+        String correctVisualization = "Program[Function(ReturnType(void), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(Identifier(x)), ExpressionRight(Identifier(y))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -58,7 +58,7 @@ public class TestAssigmentParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(ReturnType(Type(void)), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(IndexCall(Object(Identifier(x)), Index(int(0)))), ExpressionRight(int(2))))]))]";
+        String correctVisualization = "Program[Function(ReturnType(void), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(IndexCall(Object(Identifier(x)), Index(int(0)))), ExpressionRight(int(2))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -71,7 +71,7 @@ public class TestAssigmentParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(ReturnType(Type(void)), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(IndexCall(Object(Identifier(x)), Index(String(Bob)))), ExpressionRight(int(2))))]))]";
+        String correctVisualization = "Program[Function(ReturnType(void), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(IndexCall(Object(Identifier(x)), Index(String(Bob)))), ExpressionRight(int(2))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -84,7 +84,7 @@ public class TestAssigmentParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(ReturnType(Type(void)), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(Identifier(x)), ExpressionRight(FunctionCall(LeftSide(Identifier(getName)), Arguments([])))))]))]";
+        String correctVisualization = "Program[Function(ReturnType(void), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(Identifier(x)), ExpressionRight(FunctionCall(LeftSide(Identifier(getName)), Arguments([])))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -97,7 +97,7 @@ public class TestAssigmentParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(ReturnType(Type(void)), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(Identifier(x)), ExpressionRight(IndexCall(Object(Identifier(names)), Index(int(0))))))]))]";
+        String correctVisualization = "Program[Function(ReturnType(void), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(Identifier(x)), ExpressionRight(IndexCall(Object(Identifier(names)), Index(int(0))))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -110,7 +110,7 @@ public class TestAssigmentParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(ReturnType(Type(void)), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(Identifier(x)), ExpressionRight(MethodCall(Object(Identifier(names)), Identifier(size), ArgumentsList([])))))]))]";
+        String correctVisualization = "Program[Function(ReturnType(void), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(Identifier(x)), ExpressionRight(MethodCall(Object(Identifier(names)), Identifier(size), ArgumentsList([])))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -123,7 +123,7 @@ public class TestAssigmentParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(ReturnType(Type(void)), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(Identifier(x)), ExpressionRight(FunctionCall(LeftSide(Identifier(toInt)), Arguments([char(3)])))))]))]";
+        String correctVisualization = "Program[Function(ReturnType(void), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(Identifier(x)), ExpressionRight(FunctionCall(LeftSide(Identifier(toInt)), Arguments([char(3)])))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -136,7 +136,7 @@ public class TestAssigmentParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(ReturnType(Type(void)), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(Identifier(x)), ExpressionRight(LinQuery(FirstColumn(Identifier(name)), SecondColumn(Identifier(grade)), Source(Identifier(grades)), Condition(Relational(GREATER, Identifier(grade), int(2))), OrderBy(Identifier(grade)), IsAscending(false), TakeAmount(int(1)), SelectResult(ExpressionList([Identifier(name), Identifier(grade)]))))))]))]";
+        String correctVisualization = "Program[Function(ReturnType(void), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(Identifier(x)), ExpressionRight(LinQuery(FirstColumn(Identifier(name)), SecondColumn(Identifier(grade)), Source(Identifier(grades)), Condition(Relational(GREATER, Identifier(grade), int(2))), OrderBy(Identifier(grade)), IsAscending(false), TakeAmount(int(1)), SelectResult(ExpressionList([Identifier(name), Identifier(grade)]))))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -149,7 +149,7 @@ public class TestAssigmentParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(ReturnType(Type(void)), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(Identifier(x)), ExpressionRight(Additive(PLUS, int(4), int(3)))))]))]";
+        String correctVisualization = "Program[Function(ReturnType(void), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(Identifier(x)), ExpressionRight(Additive(PLUS, int(4), int(3)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -162,7 +162,7 @@ public class TestAssigmentParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(ReturnType(Type(void)), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(Identifier(x)), ExpressionRight(Multiplicative(MULTIPLICATION, int(4), int(3)))))]))]";
+        String correctVisualization = "Program[Function(ReturnType(void), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(Identifier(x)), ExpressionRight(Multiplicative(MULTIPLICATION, int(4), int(3)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -175,7 +175,7 @@ public class TestAssigmentParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(ReturnType(Type(void)), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(Identifier(x)), ExpressionRight(Logical(AND, bool(true), bool(false)))))]))]";
+        String correctVisualization = "Program[Function(ReturnType(void), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(Identifier(x)), ExpressionRight(Logical(AND, bool(true), bool(false)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
@@ -188,7 +188,7 @@ public class TestAssigmentParser {
         Parser parser = Utils.createParser(input);
 
         ProgramNode result = parser.parse();
-        String correctVisualization = "Program[Function(ReturnType(Type(void)), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(Identifier(x)), ExpressionRight(Relational(GREATER, int(1), int(2)))))]))]";
+        String correctVisualization = "Program[Function(ReturnType(void), Identifier(main), Parameters([]), Block([Statement(Assignment(ExpressionLeft(Identifier(x)), ExpressionRight(Relational(GREATER, int(1), int(2)))))]))]";
         ErrorHandler correctErrorHandler = new ErrorHandler();
 
         assertEquals(correctVisualization, result.toString());
